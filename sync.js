@@ -1,0 +1,131 @@
+/* WAZO V2 — secure personal cloud sync via Supabase Auth + RLS */
+(function(){
+  'use strict';
+  const SUPABASE_URL='https://qwdmifxsqhjuvpivwede.supabase.co';
+  const SUPABASE_KEY='sb_publishable_kIxT6as5o0t_2SQNW0orsA_xQzYD_gl';
+  const TABLE='wazo_user_data';
+  const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+  let currentUser=null,ready=false,hydrating=false,pending=null,lastUserId=null;
+  const originalSave=save;
+  function status(message,kind){
+    const el=document.getElementById('wazoCloudStatus');
+    if(el){el.textContent=message;el.dataset.kind=kind||'info';}
+    const local=document.querySelector('.local-status small');
+    if(local)local.textContent=currentUser?'Conta protegida · sincronização em nuvem':'Backup local disponível';
+  }
+  function message(text){
+    const el=document.getElementById('wazoAuthMessage');
+    if(el)el.textContent=text;
+    else if(typeof toast==='function')toast(text);
+  }
+  function localData(){
+    try{return JSON.parse(localStorage.getItem('wazo_v2_data')||'{}')}catch(_){return {}}
+  }
+  async function push(){
+    if(!currentUser||!ready||hydrating)return;
+    const snapshot=localData();
+    status('Sincronizando dados…','loading');
+    const {error}=await client.from(TABLE).upsert({
+      user_id:currentUser.id,
+      data:snapshot,
+      updated_at:new Date().toISOString()
+    },{onConflict:'user_id'});
+    if(error){status('Falha ao sincronizar. Seus dados locais continuam salvos.','error');console.error('WAZO cloud sync:',error);return}
+    status('Sincronizado · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),'success');
+  }
+  function schedule(){
+    clearTimeout(pending);
+    if(currentUser&&ready)pending=setTimeout(push,900);
+  }
+  save=function(){
+    originalSave();
+    schedule();
+  };
+  async function loadAccount(user){
+    if(!user||hydrating)return;
+    hydrating=true;ready=false;currentUser=user;
+    status('Carregando seus dados protegidos…','loading');
+    try{
+      const {data,error}=await client.from(TABLE).select('data,updated_at').eq('user_id',user.id).maybeSingle();
+      if(error)throw error;
+      if(data&&data.data&&typeof data.data==='object'){
+        state={...seed(),...data.data};
+        originalSave();
+        status('Dados da nuvem carregados · '+new Date(data.updated_at).toLocaleString('pt-BR'),'success');
+      }else{
+        originalSave();
+        ready=true;
+        await push();
+      }
+      ready=true;
+      lastUserId=user.id;
+      render();
+    }catch(err){
+      status('Não foi possível carregar a nuvem. Os dados locais foram preservados.','error');
+      console.error('WAZO cloud load:',err);
+    }finally{hydrating=false;}
+  }
+  async function authAction(action){
+    const form=document.getElementById('wazoAuthForm');
+    if(!form)return;
+    const email=String(form.email.value||'').trim();
+    const password=String(form.password.value||'');
+    if(!email||!password){message('Informe e-mail e senha.');return}
+    if(password.length<8){message('Use uma senha com pelo menos 8 caracteres.');return}
+    message('Conectando com segurança…');
+    let result;
+    if(action==='signup'){
+      result=await client.auth.signUp({
+        email,password,
+        options:{emailRedirectTo:location.origin+location.pathname}
+      });
+      if(!result.error&&!result.data.session){
+        message('Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre no WAZO.');
+        return;
+      }
+    }else{
+      result=await client.auth.signInWithPassword({email,password});
+    }
+    if(result.error){message(result.error.message==='Invalid login credentials'?'E-mail ou senha incorretos.':result.error.message);return}
+    message('Autenticação concluída. Preparando seus dados…');
+  }
+  function cloudPanel(){
+    const email=currentUser?.email||'Não conectado';
+    return '<section class="panel section wazo-cloud-panel"><div class="panel-head"><div><div class="eyebrow">WAZO CLOUD · MOTOTRACK</div><div class="panel-title">Sua conta e sincronização</div></div><span class="tag">ACESSO PRIVADO</span></div>'+
+      '<p class="muted small">Crie sua conta ou entre para manter treinos, corridas, medidas, fichas e preferências sincronizados entre dispositivos. Cada conta só acessa os próprios dados.</p>'+
+      '<div class="cloud-account"><b>Estado da conta</b><span id="wazoCloudStatus" data-kind="info">'+(currentUser?'Conectado: '+email:'Ainda não conectado')+'</span></div>'+
+      (currentUser?'<div class="field"><label>Conta conectada</label><input value="'+String(email).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'" readonly></div><button class="btn ghost" type="button" data-wazo-signout>SAIR DA CONTA</button>':
+      '<form id="wazoAuthForm" class="wazo-auth-form"><div class="field"><label>E-mail</label><input name="email" type="email" autocomplete="email" placeholder="seu@email.com" required></div><div class="field"><label>Senha (mínimo 8 caracteres)</label><input name="password" type="password" autocomplete="current-password" minlength="8" required></div><div class="modal-actions"><button class="btn primary" type="submit" data-wazo-auth="login">ENTRAR</button><button class="btn ghost" type="button" data-wazo-auth="signup">CRIAR CONTA</button></div></form>')+
+      '<p id="wazoAuthMessage" class="muted small" aria-live="polite"></p><p class="muted small">A chave pública do aplicativo não concede acesso aos dados de outras contas. O banco aplica políticas RLS por usuário. Não compartilhe sua senha.</p></section>';
+  }
+  const originalConfig=views.config;
+  views.config=function(){return originalConfig()+cloudPanel()};
+  document.addEventListener('click',async function(e){
+    const b=e.target.closest('[data-wazo-auth]');
+    if(b){e.preventDefault();await authAction(b.dataset.wazoAuth);return}
+    if(e.target.closest('[data-wazo-signout]')){
+      const {error}=await client.auth.signOut();
+      if(error){message(error.message);return}
+      currentUser=null;ready=false;lastUserId=null;status('Sessão encerrada. Dados locais preservados.','info');render();
+    }
+  });
+  document.addEventListener('submit',function(e){
+    if(e.target.id==='wazoAuthForm'){e.preventDefault();authAction('login')}
+  });
+  if(!client){console.error('Supabase JS client indisponível.');return}
+  client.auth.onAuthStateChange((event,session)=>{
+    const user=session?.user||null;
+    if(user&&user.id!==lastUserId&&!hydrating){
+      setTimeout(()=>loadAccount(user),0);
+    }else if(!user){
+      currentUser=null;ready=false;lastUserId=null;
+      status('Ainda não conectado · dados salvos neste dispositivo','info');
+    }
+  });
+  client.auth.getSession().then(({data,error})=>{
+    if(error){status('Não foi possível verificar a sessão.','error');return}
+    if(data.session?.user)loadAccount(data.session.user);
+    else status('Ainda não conectado · dados salvos neste dispositivo','info');
+  });
+  window.WAZOCloud={syncNow:push,client};
+})();
