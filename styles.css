@@ -477,3 +477,8 @@ body{background:#050607;color:#f4f5f5}
   .exercise-card-meta{font-size:8px}
   .exercise-demo-btn{font-size:8px;padding:8px}
 }
+
+/* WAZO — ilustrações vetoriais próprias da biblioteca */
+.exercise-visual-wrap{background:radial-gradient(ellipse at 35% 45%,#263238,#090c0e 72%)}
+.exercise-visual{object-fit:contain!important;padding:0!important;filter:none!important;transition:transform .3s ease}
+.exercise-card:hover .exercise-visual{transform:scale(1.02)}
