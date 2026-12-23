@@ -16,12 +16,65 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b
 function render(){document.getElementById('sideName').textContent=state.profile.name;document.getElementById('topAvatar').textContent=(state.profile.name||'W').trim()[0].toUpperCase();document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}).toUpperCase();let root=document.getElementById('content');root.innerHTML=views[page]();if(page==='performance')drawChart();if(page==='inicio')drawMiniChart()}
 const panel=(title,body,extra='')=>`<section class="panel ${extra}"><div class="panel-head"><div class="panel-title">${title}</div></div>${body}</section>`;
 function metric(label,value,foot,icon='↗'){return `<div class="panel metric"><span class="metric-icon">${icon}</span><div class="metric-label">${label}</div><div class="metric-value">${value}</div><div class="metric-foot">${foot}</div></div>`}
-function viewsInicio(){let p=state.profile,done=state.sessions.length,last=state.sessions[0],week=state.sessions.filter(s=>(Date.now()-new Date(s.date).getTime())<7*86400000).length;let w=state.workouts[0];return `
-<div class="hero"><div class="hero-copy"><div class="eyebrow lime">SEU PRÓXIMO NÍVEL COMEÇA AQUI</div><h2>CONSISTÊNCIA CONSTRÓI<br>PERFORMANCE.</h2><p>Treine com intenção. Registre sua evolução. Ajuste sua estratégia.</p><button class="btn primary" data-action="start-workout" data-id="${w.id}">INICIAR TREINO <span>↗</span></button></div><div class="hero-right"><strong>${week}<span class="lime">/ 3</span></strong><span>SESSÕES NA SEMANA</span></div></div>
-<div class="grid grid-4 section">${metric('PESO ATUAL',`${p.weight} <small>kg</small>`,'Peso de referência','⌁')}${metric('SESSÕES REGISTRADAS',done,'Histórico total','↗')}${metric('FREQUÊNCIA SEMANAL',`${week} <small>/ 3</small>`,'Meta inicial','◷')}${metric('TEMPO DE TREINO','—','Registre sessões para acompanhar','◴')}</div>
-<div class="grid grid-2 section">${panel('TREINO PROGRAMADO',state.workouts.map(w=>`<div class="workout-row"><div class="exercise-thumb">↗</div><div class="row-main"><b>${w.name}</b><small>${w.focus} · ${w.items.length} exercícios</small></div><button class="btn ghost" data-action="start-workout" data-id="${w.id}">INICIAR</button></div>`).join(''))}
-${panel('EVOLUÇÃO RECENTE',`<div class="metric-label">PESO REGISTRADO</div><div class="metric-value">${state.measurements.length?state.measurements[state.measurements.length-1].weight+' kg':'Ainda sem registros'}</div><div class="muted small">${state.measurements.length?'Último registro: '+dateBR(state.measurements[state.measurements.length-1].date):'Adicione suas medidas para visualizar tendências.'}</div><div class="stat-line"><span>Histórico de peso</span><span class="lime">${state.measurements.length} registros</span></div><div class="progress"><span style="width:${Math.min(100,state.measurements.length*15)}%"></span></div><button class="btn ghost" style="margin-top:14px" data-page="performance">VER PERFORMANCE</button>`)}
-</div><div class="grid grid-2 section">${panel('ÚLTIMO TREINO',last?`<b>${esc(last.name)}</b><p class="muted small">${dateBR(last.date)} · ${last.duration||'—'} min · ${last.exercises?.length||0} exercícios</p>`:`<div class="empty">Seu histórico começa quando você concluir o primeiro treino.</div>`)}${panel('RECUPERAÇÃO',`<div class="notice">O retorno ao treino deve ser progressivo. Priorize técnica, recuperação e regularidade. Não é necessário treinar até a falha.</div><div class="stat-line"><span>Último registro de sono</span><b>${state.recovery.length?state.recovery[state.recovery.length-1].sleep+' h':'—'}</b></div><button class="btn ghost" data-page="nutricao">REGISTRAR RECUPERAÇÃO</button>`)}</div>`}
+function viewsInicio(){
+  const p=state.profile, now=new Date(), monday=new Date(now);
+  monday.setHours(0,0,0,0); monday.setDate(now.getDate()-((now.getDay()+6)%7));
+  const sunday=new Date(monday); sunday.setDate(monday.getDate()+7);
+  const weekSessions=state.sessions.filter(s=>{const d=new Date((s.date||today())+'T12:00:00');return d>=monday&&d<sunday});
+  const goal=Math.max(1,Number(p.trainingDays)||3), count=weekSessions.length, pct=Math.min(100,Math.round(count/goal*100));
+  const last=state.sessions[0], latestMeasure=state.measurements.at(-1), previousMeasure=state.measurements.at(-2);
+  const weight=latestMeasure?.weight ?? p.weight;
+  const delta=latestMeasure&&previousMeasure?(latestMeasure.weight-previousMeasure.weight):null;
+  const totalMinutes=weekSessions.reduce((n,s)=>n+(Number(s.duration)||0),0);
+  const fmtDelta=delta===null?'Sem comparação':(delta>0?'+':'')+delta.toFixed(1)+' kg desde a medição anterior';
+  const dayLabels=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
+  const bars=dayLabels.map((d,i)=>{const day=new Date(monday);day.setDate(monday.getDate()+i);const iso=day.toISOString().slice(0,10);const n=weekSessions.filter(s=>s.date===iso).length;return '<div class="week-day"><div class="week-bar-track"><span style="height:'+(n?100:8)+'%;opacity:'+(n?1:.25)+'"></span></div><small>'+d+'</small><b>'+(n||'·')+'</b></div>'}).join('');
+  const next=state.workouts[0];
+  const workoutCards=state.workouts.slice(0,3).map(w=>'<article class="dash-workout"><div class="dash-workout-mark">W</div><div class="row-main"><b>'+esc(w.name)+'</b><small>'+esc(w.focus)+' · '+w.items.length+' exercícios</small></div><button class="btn ghost" data-action="start-workout" data-id="'+esc(w.id)+'">INICIAR ↗</button></article>').join('');
+  return `
+  <section class="overview-hero">
+    <div class="overview-hero-copy">
+      <div class="eyebrow">WAZO PERFORMANCE SYSTEM · ${now.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}).toUpperCase()}</div>
+      <h2>EVOLUÇÃO NÃO É ACASO.<br><span>É CONSTRUÍDA.</span></h2>
+      <p>Um treino de cada vez. Registre, acompanhe e supere seus próprios limites.</p>
+      <div class="overview-hero-actions"><button class="btn primary" data-action="start-workout" data-id="${esc(next?.id||'A')}">▶ INICIAR TREINO</button><button class="btn ghost" data-page="performance">VER MEU PROGRESSO</button></div>
+    </div>
+    <div class="overview-week-ring" style="--progress:${pct}%"><div><strong>${count}<small>/ ${goal}</small></strong><span>TREINOS NA SEMANA</span></div></div>
+  </section>
+  <div class="overview-metrics">
+    <article class="panel overview-metric"><span class="overview-icon">↗</span><small>PESO DE REFERÊNCIA</small><strong>${weight} <i>kg</i></strong><span>${esc(fmtDelta)}</span></article>
+    <article class="panel overview-metric"><span class="overview-icon">◷</span><small>TEMPO TREINADO</small><strong>${totalMinutes} <i>min</i></strong><span>Nesta semana</span></article>
+    <article class="panel overview-metric"><span class="overview-icon">▦</span><small>SESSÕES CONCLUÍDAS</small><strong>${state.sessions.length}</strong><span>Desde o primeiro registro</span></article>
+    <article class="panel overview-metric"><span class="overview-icon">◎</span><small>CONSISTÊNCIA SEMANAL</small><strong>${pct}<i>%</i></strong><span>${count} de ${goal} sessões planejadas</span></article>
+  </div>
+  <div class="overview-columns">
+    <section class="panel overview-activity">
+      <div class="panel-head"><div><div class="eyebrow">REGULARIDADE</div><div class="panel-title">Sua semana de treino</div></div><span class="tag">${count}/${goal} concluídos</span></div>
+      <div class="week-chart">${bars}</div>
+      <div class="overview-progress-line"><div class="progress"><span style="width:${pct}%"></span></div><b>${pct}%</b></div>
+      <p class="muted small">A meta considera suas sessões registradas de segunda a domingo. Dias sem registro não são contabilizados como treino.</p>
+    </section>
+    <section class="panel overview-focus">
+      <div class="eyebrow">PRÓXIMA SESSÃO</div><div class="focus-title">${esc(next?.name||'Monte sua primeira ficha')}</div>
+      <p class="muted small">${esc(next?.focus||'Crie uma rotina para começar a acompanhar sua evolução.')}</p>
+      <div class="focus-detail"><span>EXERCÍCIOS</span><b>${next?.items.length||0}</b></div>
+      <button class="btn primary" data-action="start-workout" data-id="${esc(next?.id||'A')}">${next?'COMEÇAR AGORA':'ABRIR TREINAMENTO'} ↗</button>
+      <button class="btn ghost" data-page="treino">VER TODAS AS FICHAS</button>
+    </section>
+  </div>
+  <div class="overview-columns section">
+    <section class="panel">
+      <div class="panel-head"><div><div class="eyebrow">PLANO DE AÇÃO</div><div class="panel-title">Seus treinos</div></div><button class="btn ghost" data-page="treino">VER TODOS</button></div>
+      <div class="dash-workout-list">${workoutCards||'<div class="empty">Nenhuma ficha cadastrada.</div>'}</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><div class="eyebrow">ACOMPANHAMENTO</div><div class="panel-title">Última atividade</div></div><span class="tag lime-tag">DADOS REAIS</span></div>
+      ${last?'<div class="last-session"><div class="last-session-date">'+dateBR(last.date)+'</div><h3>'+esc(last.name)+'</h3><div class="last-session-stats"><span><b>'+(last.duration||'—')+'</b> min</span><span><b>'+(last.exercises?.length||0)+'</b> exercícios</span><span><b>'+(last.rpe||'—')+'</b> RPE</span></div><p class="muted small">'+esc(last.notes||'Sem observações nesta sessão.')+'</p></div>':'<div class="overview-empty"><div class="empty-symbol">＋</div><b>Seu histórico começa aqui.</b><p>Conclua uma sessão para visualizar sua atividade recente.</p><button class="btn ghost" data-page="treino">ABRIR TREINAMENTO</button></div>'}
+    </section>
+  </div>
+  <div class="overview-quick-links"><button class="quick-link" data-page="biblioteca"><span>▦</span><b>Biblioteca</b><small>Explore exercícios</small></button><button class="quick-link" data-page="performance"><span>⌁</span><b>Performance</b><small>Medidas e evolução</small></button><button class="quick-link" data-page="nutricao"><span>◒</span><b>Nutrição & recuperação</b><small>Registre seus hábitos</small></button><button class="quick-link" data-page="config"><span>⚙</span><b>Meu perfil</b><small>Dados e backup</small></button></div>
+  `;
+}
 function viewsTreino(){return `<div class="panel-head"><div><div class="eyebrow">PLANEJAMENTO E EXECUÇÃO</div><div class="panel-title" style="font-size:23px">Sua rotina de treinamento</div><div class="muted small">Programa inicial de retorno · 3 sessões por semana</div></div><button class="btn primary" data-action="new-workout">+ NOVA FICHA</button></div><div class="grid grid-3">${state.workouts.map(w=>`<div class="panel"><div class="eyebrow lime">FICHA ${w.id}</div><div class="panel-title" style="font-size:21px;margin:9px 0">${esc(w.name)}</div><p class="muted small">${esc(w.focus)}</p><div class="stat-line"><span>EXERCÍCIOS</span><b>${w.items.length}</b></div>${w.items.map(x=>`<div class="workout-row"><div class="row-main"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div></div>`).join('')}<button class="btn primary" style="width:100%;margin-top:12px" data-action="start-workout" data-id="${w.id}">INICIAR SESSÃO</button><button class="btn ghost" style="width:100%;margin-top:7px" data-action="edit-workout" data-id="${w.id}">EDITAR FICHA</button></div>`).join('')}</div><div class="grid grid-2 section">${panel('CRONÔMETRO DE DESCANSO',`<div class="timer-box"><div class="timer" id="timerDisplay">00:00</div><div class="muted small">TEMPO DE DESCANSO</div><div class="tabs" style="justify-content:center;margin-top:14px"><button class="tab" data-action="timer-30">30 s</button><button class="tab" data-action="timer-60">60 s</button><button class="tab" data-action="timer-90">90 s</button><button class="tab" data-action="timer-stop">PARAR</button></div></div>`)}${panel('HISTÓRICO DE SESSÕES',state.sessions.length?state.sessions.slice(0,6).map(s=>`<div class="history-row"><div class="row-main"><b>${esc(s.name)}</b><small>${dateBR(s.date)} · ${s.duration||'—'} min</small></div><span class="tag lime-tag">${s.exercises?.length||0} exercícios</span></div>`).join(''):`<div class="empty">Nenhuma sessão concluída ainda.</div>`)}</div>`}
 const exercises=[['Agachamento goblet','Quadríceps · glúteos','Halter','Agachamento com peso corporal'],['Supino com halteres','Peitoral · tríceps','Halteres','Flexão inclinada'],['Remada baixa','Costas · bíceps','Polia','Remada com elástico'],['Levantamento terra romeno','Posterior · glúteos','Halteres','Bom dia sem carga'],['Prancha','Core','Colchonete','Dead bug'],['Leg press','Quadríceps · glúteos','Máquina','Agachamento assistido'],['Puxada frontal','Dorsais · bíceps','Polia','Remada elástica'],['Desenvolvimento','Ombros · tríceps','Halteres','Elevação lateral leve'],['SkiErg','Cardiorrespiratório · dorsais','SkiErg','Remada + cardio adaptado'],['Sled Push','Quadríceps · glúteos','Trenó','Empurrar trenó leve / caminhada inclinada'],['Sled Pull','Costas · pernas','Trenó + corda','Remada baixa'],['Burpee Broad Jumps','Corpo inteiro','Espaço livre','Step-back burpee + salto curto'],['Rowing','Cardiorrespiratório · costas','Remo ergômetro','Bike / elíptico'],['Farmers Carry','Pegada · core · trapézio','Halteres / kettlebells','Caminhada com carga leve'],['Sandbag Lunges','Quadríceps · glúteos','Saco de areia','Avanço sem carga'],['Wall Balls','Pernas · ombros','Medicine ball + alvo','Agachamento + passe na parede']];
 function viewsBiblioteca(){return `<div class="panel-head"><div><div class="eyebrow">MOVIMENTO COM QUALIDADE</div><div class="panel-title" style="font-size:23px">Biblioteca de exercícios</div><div class="muted small">Pesquise movimentos, músculos e alternativas.</div></div><input id="exerciseSearch" placeholder="Buscar exercício..." style="max-width:220px;background:#111719;border:1px solid #344047;color:white;padding:10px;border-radius:8px"></div><div class="grid grid-2" id="exerciseList">${exerciseCards(exercises)}</div>`}
