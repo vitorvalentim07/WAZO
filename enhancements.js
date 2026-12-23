@@ -182,12 +182,12 @@
       const muscle=String(x[1]||'').toLowerCase();
       const kind=/mobilidade|alongamento|respiração|recuperação/.test((x[0]+' '+muscle).toLowerCase())?'conditioning':/peito|peitoral/.test(muscle)?'chest':/costas|dorsais/.test(muscle)?'back':/ombro|deltoide/.test(muscle)?'shoulders':/bíceps|tríceps|braquial/.test(muscle)?'arms':/cardio|corrida|cardiorrespiratório|hyrox/.test(muscle+' '+x[0].toLowerCase())?'conditioning':'legs';
       const photoMap={
-        chest:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=760&q=82',
-        back:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=760&q=82',
-        shoulders:'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=760&q=82',
-        arms:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=760&q=82',
-        legs:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=760&q=82',
-        conditioning:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=760&q=82'
+        chest:'https://images.unsplash.com/photo-1649789248266-ef1c7f744f6f?auto=format&fit=crop&fm=jpg&q=82&w=900',
+        back:'https://images.unsplash.com/photo-1758875570080-331859e7418f?auto=format&fit=crop&fm=jpg&q=82&w=900',
+        shoulders:'https://images.unsplash.com/photo-1567598508481-65985588e295?auto=format&fit=crop&fm=jpg&q=82&w=900',
+        arms:'https://images.unsplash.com/photo-1639653818737-7e884dc84954?auto=format&fit=crop&fm=jpg&q=82&w=900',
+        legs:'https://images.unsplash.com/photo-1561402811-8cf986c35eec?auto=format&fit=crop&fm=jpg&q=82&w=900',
+        conditioning:'https://images.unsplash.com/photo-1758875570600-8daf8d2f05f3?auto=format&fit=crop&fm=jpg&q=82&w=900'
       };
       const img=photoMap[kind]||photoMap.conditioning;
       const fallback='./assets/exercise-'+kind+'.svg';
@@ -195,21 +195,6 @@
     }).join('');
     return '<div class="panel-head"><div><div class="eyebrow">MOVIMENTO COM QUALIDADE</div><div class="panel-title" style="font-size:23px">Biblioteca de exercícios</div><div class="muted small">'+exercises.length+' movimentos · filtros por grupo, busca e demonstrações.</div></div><input id="exerciseSearch" placeholder="Buscar exercício..." style="max-width:220px;background:#111719;border:1px solid #344047;color:white;padding:10px;border-radius:8px"></div><div class="tabs">'+groups.map(g=>'<button class="tab" data-exgroup="'+g+'">'+g+'</button>').join('')+'</div><div class="grid grid-2" id="exerciseList">'+cards+'</div>';
   };
-  views.nutricao=(function(original){
-    return function(){
-      const html=original();
-      const recipes=[
-        ['Omelete WAZO','Ovos, tomate, espinafre e aveia salgada.','Misture os ovos, acrescente os vegetais e prepare em frigideira antiaderente.','Café da manhã · sem lactose'],
-        ['Bowl de frango','Frango grelhado, arroz, feijão e legumes.','Monte o prato com uma fonte de proteína, arroz, feijão e vegetais variados.','Almoço · preparo simples'],
-        ['Panqueca de banana','Banana, ovos e aveia.','Amasse a banana, misture com ovos e aveia e doure pequenas porções.','Lanche · sem leite'],
-        ['Peixe com batata','Peixe assado, batata e salada.','Tempere o peixe, asse até estar completamente cozido e sirva com batata e salada.','Jantar · sem lactose'],
-        ['Iogurte vegetal com fruta','Iogurte de soja fortificado, fruta e chia.','Combine o iogurte vegetal com fruta picada e chia. Confira o rótulo para evitar ingredientes com lactose.','Lanche · conferir rótulo'],
-        ['Marmita de carne moída','Carne moída, purê de abóbora e brócolis.','Refogue a carne, cozinhe a abóbora e sirva com brócolis no vapor.','Almoço ou jantar']
-      ];
-      const cards='<section class="panel section"><div class="panel-head"><div><div class="eyebrow lime">COZINHA WAZO</div><div class="panel-title">Receitas e ideias práticas</div><div class="muted small">Sugestões gerais; ajuste porções às suas necessidades.</div></div><span class="tag">SEM FOCO EM LACTOSE</span></div><div class="grid grid-2">'+recipes.map(r=>'<article class="recipe-card"><div class="eyebrow lime">'+r[3]+'</div><h3>'+r[0]+'</h3><p class="muted small">'+r[1]+'</p><details><summary>Ver preparo</summary><p class="small">'+r[2]+'</p></details></article>').join('')+'</div></section><div class="grid grid-2 section"><div class="panel"><div class="panel-title">DICA DO WAZO</div><p class="muted small">Monte refeições com proteína, carboidrato, vegetais e uma fonte de gordura. A consistência importa mais do que uma receita isolada.</p></div><div class="panel"><div class="panel-title">ATENÇÃO À LACTOSE</div><p class="muted small">Prefira opções naturalmente sem leite ou produtos identificados como zero lactose. Leia os rótulos e observe sua tolerância individual.</p></div></div>';
-      return html+cards;
-    };
-  })(views.nutricao);
   const originalOpenWorkout=openWorkout;
   openWorkout=function(w){
     const rows=w.items.map((x,i)=>{
