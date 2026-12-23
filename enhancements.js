@@ -181,8 +181,17 @@
       const hay=[...x,category].join(' ').toLowerCase();
       const muscle=String(x[1]||'').toLowerCase();
       const kind=/mobilidade|alongamento|respiração|recuperação/.test((x[0]+' '+muscle).toLowerCase())?'conditioning':/peito|peitoral/.test(muscle)?'chest':/costas|dorsais/.test(muscle)?'back':/ombro|deltoide/.test(muscle)?'shoulders':/bíceps|tríceps|braquial/.test(muscle)?'arms':/cardio|corrida|cardiorrespiratório|hyrox/.test(muscle+' '+x[0].toLowerCase())?'conditioning':'legs';
-      const img='./assets/exercise-'+kind+'.svg';
-      return '<article class="panel exercise-card" data-category="'+category+'" data-search="'+hay+'"><div class="exercise-visual-wrap"><img class="exercise-visual" src="'+img+'" alt="Ilustração demonstrativa de '+x[0]+'" loading="lazy" onerror="this.onerror=null;this.src='./assets/exercise-conditioning.svg'"><span class="exercise-visual-tag">'+category+'</span></div><div class="exercise-card-body"><div class="exercise-card-title"><b>'+x[0]+'</b><small>'+x[1]+'</small></div><div class="exercise-card-meta"><span>Equipamento: '+x[2]+'</span><span>Alternativa: '+x[3]+'</span></div><button class="btn ghost exercise-demo-btn" data-demo="'+encodeURIComponent(x[0])+'">VER DEMONSTRAÇÃO ↗</button></div></article>';
+      const photoMap={
+        chest:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=760&q=82',
+        back:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=760&q=82',
+        shoulders:'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=760&q=82',
+        arms:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=760&q=82',
+        legs:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=760&q=82',
+        conditioning:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=760&q=82'
+      };
+      const img=photoMap[kind]||photoMap.conditioning;
+      const fallback='./assets/exercise-'+kind+'.svg';
+      return '<article class="panel exercise-card" data-category="'+category+'" data-search="'+hay+'"><div class="exercise-visual-wrap"><img class="exercise-visual" src="'+img+'" alt="Atleta demonstrando exercício de '+category+'" loading="lazy" onerror="this.onerror=null;this.src=&quot;'+fallback+'&quot;"><span class="exercise-visual-tag">'+category+'</span></div><div class="exercise-card-body"><div class="exercise-card-title"><b>'+x[0]+'</b><small>'+x[1]+'</small></div><div class="exercise-card-meta"><span>Equipamento: '+x[2]+'</span><span>Alternativa: '+x[3]+'</span></div><button class="btn ghost exercise-demo-btn" data-demo="'+encodeURIComponent(x[0])+'">VER DEMONSTRAÇÃO ↗</button></div></article>';
     }).join('');
     return '<div class="panel-head"><div><div class="eyebrow">MOVIMENTO COM QUALIDADE</div><div class="panel-title" style="font-size:23px">Biblioteca de exercícios</div><div class="muted small">'+exercises.length+' movimentos · filtros por grupo, busca e demonstrações.</div></div><input id="exerciseSearch" placeholder="Buscar exercício..." style="max-width:220px;background:#111719;border:1px solid #344047;color:white;padding:10px;border-radius:8px"></div><div class="tabs">'+groups.map(g=>'<button class="tab" data-exgroup="'+g+'">'+g+'</button>').join('')+'</div><div class="grid grid-2" id="exerciseList">'+cards+'</div>';
   };
