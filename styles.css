@@ -573,3 +573,89 @@ body{background:#050607;color:#f4f5f5}
   .home-hero-copy{max-width:88%}
   .run-live-stat{width:78px;height:78px;right:9px;bottom:10px}
 }
+
+/* WAZO — fotografia de performance: atletas negros, sem retratos em close.
+   Aplicado aos componentes reais gerados pelo app.js. */
+.home-hero-reference{
+  background-image:
+    linear-gradient(90deg,rgba(3,5,7,.97) 0%,rgba(3,5,7,.84) 30%,rgba(3,5,7,.24) 68%,rgba(3,5,7,.08) 100%),
+    linear-gradient(0deg,rgba(3,5,7,.62),transparent 62%),
+    url("./assets/wazo-sprint.webp") !important;
+  background-size:cover,cover,cover !important;
+  background-position:center,center,68% 44% !important;
+  background-repeat:no-repeat !important;
+  background-color:#050607 !important;
+}
+.page-visual-head{
+  background-image:
+    linear-gradient(90deg,rgba(3,5,7,.96) 0%,rgba(3,5,7,.82) 38%,rgba(3,5,7,.30) 76%,rgba(3,5,7,.16) 100%),
+    linear-gradient(0deg,rgba(3,5,7,.52),transparent 72%),
+    url("https://images.unsplash.com/photo-1520536194455-348162e0fe90?auto=format&fit=crop&fm=jpg&q=88&w=1800") !important;
+  background-size:cover,cover,cover !important;
+  background-position:center,center,66% 48% !important;
+  background-repeat:no-repeat !important;
+  background-color:#050607 !important;
+}
+.run-hero{
+  background-image:
+    linear-gradient(90deg,rgba(3,5,7,.94) 0%,rgba(3,5,7,.70) 42%,rgba(3,5,7,.18) 100%),
+    linear-gradient(0deg,rgba(3,5,7,.56),transparent 70%),
+    url("./assets/wazo-sprint.webp") !important;
+  background-size:cover,cover,cover !important;
+  background-position:center,center,64% 45% !important;
+  background-repeat:no-repeat !important;
+  background-color:#050607 !important;
+}
+.overview-hero-elite{
+  background-image:
+    linear-gradient(90deg,rgba(3,5,7,.94) 0%,rgba(3,5,7,.68) 44%,rgba(3,5,7,.12) 100%),
+    linear-gradient(0deg,rgba(3,5,7,.48),transparent 68%),
+    url("./assets/wazo-back.webp") !important;
+  background-size:cover,cover,cover !important;
+  background-position:center,center,54% 42% !important;
+  background-repeat:no-repeat !important;
+  background-color:#050607 !important;
+}
+.overview-modality-card{
+  background-repeat:no-repeat !important;
+  background-size:cover !important;
+  border-color:#343b40 !important;
+}
+.overview-modality-card:nth-child(1){
+  background-image:linear-gradient(90deg,rgba(4,7,9,.94),rgba(4,7,9,.54)),url("https://images.unsplash.com/photo-1520536194455-348162e0fe90?auto=format&fit=crop&fm=jpg&q=84&w=1000") !important;
+  background-position:center,65% 48% !important;
+}
+.overview-modality-card:nth-child(2){
+  background-image:linear-gradient(90deg,rgba(4,7,9,.94),rgba(4,7,9,.50)),url("./assets/wazo-sprint.webp") !important;
+  background-position:center,68% 45% !important;
+}
+.overview-modality-card:nth-child(3){
+  background-image:linear-gradient(90deg,rgba(4,7,9,.94),rgba(4,7,9,.52)),url("./assets/wazo-back.webp") !important;
+  background-position:center,52% 40% !important;
+}
+.overview-modality-card:nth-child(4){
+  background-image:linear-gradient(90deg,rgba(4,7,9,.94),rgba(4,7,9,.52)),url("./assets/wazo-sprint.webp") !important;
+  background-position:center,35% 48% !important;
+}
+@media(max-width:720px){
+  .home-hero-reference{
+    background-position:center,center,70% 46% !important;
+    background-size:cover,cover,cover !important;
+  }
+  .page-visual-head{
+    background-position:center,center,68% 48% !important;
+    background-size:cover,cover,cover !important;
+  }
+  .run-hero{
+    background-position:center,center,62% 44% !important;
+    background-size:cover,cover,cover !important;
+  }
+  .overview-hero-elite{
+    background-position:center,center,54% 42% !important;
+  }
+  .overview-modality-card{background-size:cover !important}
+}
+@media(max-width:390px){
+  .home-hero-reference{background-position:center,center,72% 46% !important}
+  .page-visual-head{background-position:center,center,70% 48% !important}
+}
