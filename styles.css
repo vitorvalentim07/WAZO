@@ -407,3 +407,47 @@ body{background:#050607;color:#f4f5f5}
 .home-hero-reference{background-image:linear-gradient(90deg,#050607f4 0%,#050607c9 40%,#05060722 100%),url('./assets/hero-athlete.svg');background-size:cover;background-position:center 38%}
 .home-hero-shade{background:linear-gradient(0deg,#050607a8,transparent 55%)}
 @media(max-width:720px){.exercise-visual-wrap{height:128px}.exercise-card-body{padding:10px}.exercise-card-title b{font-size:12px}.exercise-card-meta{font-size:8px}}
+
+
+
+/* WAZO — fotografia esportiva premium (fontes: Unsplash License) */
+.home-hero-reference{
+  background-image:linear-gradient(90deg,#050607f5 0%,#050607cf 34%,#05060730 100%),url("https://images.unsplash.com/photo-1637651684506-07e16fcf7b06?auto=format&fit=crop&fm=jpg&q=82&w=1800") !important;
+  background-size:cover !important;
+  background-position:center,72% 38% !important;
+}
+.page-visual-head{
+  background-image:linear-gradient(90deg,#050607f2 0%,#050607b8 48%,#05060720 100%),url("https://images.unsplash.com/photo-1532382985866-992f283c4b33?auto=format&fit=crop&fm=jpg&q=82&w=1400") !important;
+  background-size:cover !important;
+  background-position:center,70% 34% !important;
+}
+.run-hero{
+  background-image:linear-gradient(90deg,#050607ed 0%,#050607a8 50%,#05060718 100%),url("https://images.unsplash.com/photo-1637712901929-a30440e1bb28?auto=format&fit=crop&fm=jpg&q=82&w=1400") !important;
+  background-size:cover !important;
+  background-position:center,68% center !important;
+}
+.overview-hero-elite{
+  background-image:linear-gradient(90deg,#050607f0 0%,#050607bd 46%,#05060720 100%),url("https://images.unsplash.com/photo-1637651684506-07e16fcf7b06?auto=format&fit=crop&fm=jpg&q=82&w=1800") !important;
+  background-size:cover !important;
+  background-position:center,70% 38% !important;
+}
+.overview-modality-card{
+  background-size:cover !important;
+  background-position:center !important;
+  border-color:#596267 !important;
+}
+.overview-modality-card:nth-child(1){
+  background-image:linear-gradient(90deg,#07090bea 0%,#07090b9c 64%,#07090b35 100%),url("https://images.unsplash.com/photo-1532382985866-992f283c4b33?auto=format&fit=crop&fm=jpg&q=82&w=1400") !important;
+}
+.overview-modality-card:nth-child(2){
+  background-image:linear-gradient(90deg,#07090bea 0%,#07090b9c 64%,#07090b35 100%),url("https://images.unsplash.com/photo-1637712901929-a30440e1bb28?auto=format&fit=crop&fm=jpg&q=82&w=1400") !important;
+}
+.overview-modality-card:nth-child(3),
+.overview-modality-card:nth-child(4){
+  background-image:linear-gradient(90deg,#07090bea 0%,#07090b9c 64%,#07090b35 100%),url("https://images.unsplash.com/photo-1637651684506-07e16fcf7b06?auto=format&fit=crop&fm=jpg&q=82&w=1800") !important;
+}
+@media(max-width:720px){
+  .home-hero-reference{background-position:center,68% center !important}
+  .page-visual-head{background-position:center,70% center !important}
+  .run-hero{background-position:center,65% center !important}
+}
