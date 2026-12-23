@@ -13,93 +13,68 @@ function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.c
 function dateBR(d=today()){return new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})}
 function nav(p){page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('pageTitle').textContent=({inicio:'Visão geral',treino:'Treinamento',corrida:'WAZO Running',biblioteca:'Biblioteca de exercícios',modalidades:'Modalidades',adaptive:'WAZO Adaptive Training',performance:'Performance',nutricao:'Nutrição & recuperação',config:'Configurações'})[p];render()}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)nav(b.dataset.page);let go=e.target.closest('[data-go]');if(go)nav(go.dataset.go);let act=e.target.closest('[data-action]');if(act)action(act.dataset.action,act.dataset.id)});
-function render(){document.getElementById('sideName').textContent=state.profile.name;document.getElementById('topAvatar').textContent=(state.profile.name||'W').trim()[0].toUpperCase();document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}).toUpperCase();let root=document.getElementById('content');const intros={treino:['TREINAMENTO','Seu treino, do seu jeito.','Planeje, execute e registre cada série.'],biblioteca:['BIBLIOTECA','Aprenda. Execute. Evolua.','Movimentos organizados para treinar com qualidade.'],modalidades:['MODALIDADES','Escolha sua modalidade.','Força, resistência e condicionamento em um só sistema.'],adaptive:['ADAPTIVE TRAINING','Treinos inteligentes. Resultados reais.','Ajustes baseados no seu histórico, com sua aprovação.'],performance:['PERFORMANCE','Acompanhe sua evolução.','Dados reais para enxergar sua consistência.'],nutricao:['NUTRIÇÃO & RECUPERAÇÃO','Cuide do seu corpo.','Sono, hidratação e hábitos que sustentam sua performance.'],config:['MEU WAZO','Seu perfil. Seus dados. Sua evolução.','Personalize sua experiência e mantenha seu histórico seguro.']};const intro=intros[page];const head=intro?'<section class="page-visual-head"><div><div class="eyebrow">'+intro[0]+'</div><h2>'+intro[1]+'</h2><p>'+intro[2]+'</p></div><img src="./assets/wazo-logo.webp" alt="WAZO"></section>':'';root.innerHTML=head+views[page]();document.querySelectorAll('.bottom-nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='performance')drawChart();if(page==='inicio')drawMiniChart()}
+function render(){document.getElementById('sideName').textContent=state.profile.name;document.getElementById('topAvatar').textContent=(state.profile.name||'W').trim()[0].toUpperCase();document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}).toUpperCase();let root=document.getElementById('content');root.dataset.page=page;const intros={treino:['TREINAMENTO','Seu treino, do seu jeito.','Planeje, execute e registre cada série.'],biblioteca:['BIBLIOTECA','Aprenda. Execute. Evolua.','Movimentos organizados para treinar com qualidade.'],modalidades:['MODALIDADES','Escolha sua modalidade.','Força, resistência e condicionamento em um só sistema.'],adaptive:['ADAPTIVE TRAINING','Treinos inteligentes. Resultados reais.','Ajustes baseados no seu histórico, com sua aprovação.'],performance:['PERFORMANCE','Acompanhe sua evolução.','Dados reais para enxergar sua consistência.'],nutricao:['NUTRIÇÃO & RECUPERAÇÃO','Cuide do seu corpo.','Sono, hidratação e hábitos que sustentam sua performance.'],config:['MEU WAZO','Seu perfil. Seus dados. Sua evolução.','Personalize sua experiência e mantenha seu histórico seguro.']};const intro=intros[page];const head=intro?'<section class="page-visual-head"><div><div class="eyebrow">'+intro[0]+'</div><h2>'+intro[1]+'</h2><p>'+intro[2]+'</p></div><img src="./assets/wazo-logo.webp" alt="WAZO"></section>':'';root.innerHTML=head+views[page]();document.querySelectorAll('.bottom-nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='performance')drawChart();if(page==='inicio')drawMiniChart()}
 const panel=(title,body,extra='')=>`<section class="panel ${extra}"><div class="panel-head"><div class="panel-title">${title}</div></div>${body}</section>`;
 function metric(label,value,foot,icon='↗'){return `<div class="panel metric"><span class="metric-icon">${icon}</span><div class="metric-label">${label}</div><div class="metric-value">${value}</div><div class="metric-foot">${foot}</div></div>`}
 function viewsInicio(){
-  const p=state.profile, now=new Date(), monday=new Date(now);
-  monday.setHours(0,0,0,0); monday.setDate(now.getDate()-((now.getDay()+6)%7));
-  const sunday=new Date(monday); sunday.setDate(monday.getDate()+7);
+  const p=state.profile,now=new Date(),runs=Array.isArray(state.runs)?state.runs:[];
+  const isoLocal=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  const monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));
+  const sunday=new Date(monday);sunday.setDate(monday.getDate()+7);
   const inWeek=item=>{const d=new Date((item.date||today())+'T12:00:00');return d>=monday&&d<sunday};
-  const weekSessions=state.sessions.filter(inWeek);
-  const runs=Array.isArray(state.runs)?state.runs:[];
-  const weekRuns=runs.filter(inWeek);
-  const goal=Math.max(1,Number(p.trainingDays)||3);
-  const count=weekSessions.length+weekRuns.length;
-  const pct=Math.min(100,Math.round(count/goal*100));
-  const last=state.sessions[0], latestMeasure=state.measurements.at(-1), previousMeasure=state.measurements.at(-2);
-  const weight=latestMeasure?.weight ?? p.weight;
-  const delta=latestMeasure&&previousMeasure?(Number(latestMeasure.weight)-Number(previousMeasure.weight)):null;
-  const fmtDelta=delta===null?'Registre outra medição para comparar':(delta>0?'+':'')+delta.toFixed(1)+' kg desde a medição anterior';
-  const strengthMinutes=weekSessions.reduce((n,s)=>n+(Number(s.duration)||0),0);
-  const runMinutes=Math.round(weekRuns.reduce((n,r)=>n+(Number(r.duration)||0),0)/60);
-  const totalMinutes=strengthMinutes+runMinutes;
-  const weekKm=weekRuns.reduce((n,r)=>n+(Number(r.distance)||0),0);
+  const weekSessions=state.sessions.filter(inWeek),weekRuns=runs.filter(inWeek);
+  const goal=Math.max(1,Number(p.trainingDays)||3),count=weekSessions.length+weekRuns.length,pct=Math.min(100,Math.round(count/goal*100));
+  const totalMinutes=state.sessions.reduce((n,s)=>n+(Number(s.duration)||0),0)+Math.round(runs.reduce((n,r)=>n+(Number(r.duration)||0),0)/60);
   const totalKm=runs.reduce((n,r)=>n+(Number(r.distance)||0),0);
-  const dayLabels=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
-  const bars=dayLabels.map((d,i)=>{const day=new Date(monday);day.setDate(monday.getDate()+i);const iso=day.toISOString().slice(0,10);const n=weekSessions.filter(s=>s.date===iso).length+weekRuns.filter(r=>r.date===iso).length;return '<div class="week-day"><div class="week-bar-track"><span style="height:'+(n?100:8)+'%;opacity:'+(n?1:.25)+'"></span></div><small>'+d+'</small><b>'+(n||'·')+'</b></div>'}).join('');
   let next=state.workouts[0];
   if(state.workouts.length>1&&state.sessions[0]?.name){const idx=state.workouts.findIndex(w=>w.name===state.sessions[0].name||w.id===state.sessions[0].id);if(idx>=0)next=state.workouts[(idx+1)%state.workouts.length]}
   const latestRecovery=state.recovery?.at(-1);
-  const recoveryAlert=latestRecovery?.pain==='Sim'?'Você registrou dor ou desconforto. Priorize recuperação e evite movimentos dolorosos.':latestRecovery&&Number(latestRecovery.sleep)<6?'Seu último registro indica sono abaixo de 6 horas. Considere uma sessão leve.':'';
-  const recommendation=recoveryAlert||(!state.sessions.length&&!runs.length?'Comece com uma sessão de força leve e registre como se sentiu.':weekRuns.length>weekSessions.length?'Alterne a corrida com força e recuperação para manter equilíbrio.':weekSessions.length>0?'Sua próxima sessão sugerida é '+(next?.name||'uma sessão leve')+'. Ajuste a carga conforme sua recuperação.':'Inclua uma sessão de força complementar à corrida, respeitando sua recuperação.');
-  const modalityCard=(title,desc,total,week,target,icon,unit,emptyText)=>'<button class="overview-modality-card" data-page="'+target+'"><span class="overview-modality-symbol">'+icon+'</span><span class="overview-modality-title">'+title+'</span><span class="overview-modality-desc">'+desc+'</span><span class="overview-modality-bottom"><b>'+total+'</b><small>'+unit+' no histórico</small><em>'+(week?week+' NESTA SEMANA':emptyText)+'</em></span></button>';
-  const modalityHtml=[
-    modalityCard('MUSCULAÇÃO','Força e desenvolvimento muscular',state.sessions.length,weekSessions.length,'treino','▥','sessões','SEM REGISTROS'),
-    modalityCard('RUNNING','Corrida e resistência aeróbica',runs.length,weekRuns.length,'corrida','⌁','corridas',runs.length?'SEM REGISTROS NA SEMANA':'SEM REGISTROS'),
-    modalityCard('HYROX','Força + resistência em estações',0,0,'modalidades','◎','sessões','MÓDULO DISPONÍVEL'),
-    modalityCard('FUNCIONAL','Mobilidade e condicionamento',0,0,'modalidades','◇','sessões','MÓDULO DISPONÍVEL')
-  ].join('');
-  const workoutCards=state.workouts.slice(0,3).map(w=>'<article class="dash-workout"><div class="dash-workout-mark">W</div><div class="row-main"><b>'+esc(w.name)+'</b><small>'+esc(w.focus)+' · '+w.items.length+' exercícios</small></div><button class="btn ghost" data-action="start-workout" data-id="'+esc(w.id)+'">INICIAR ↗</button></article>').join('');
-  const weekTargetKm=Number(state.runPlan?.weeklyDistance)||0;
-  const kmGoalHtml=weekTargetKm?'<div class="overview-goal-row"><span>Meta de corrida</span><b>'+weekKm.toFixed(1)+' / '+weekTargetKm.toFixed(1)+' km</b></div><div class="progress"><span style="width:'+Math.min(100,weekKm/weekTargetKm*100)+'%"></span></div>':'';
-  return `
-  <section class="overview-hero overview-hero-elite">
-    <div class="overview-hero-copy">
-      <div class="eyebrow">WAZO PERFORMANCE SYSTEM · ${now.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}).toUpperCase()}</div>
-      <h2>EVOLUÇÃO NÃO É ACASO.<br><span>É CONSTRUÍDA.</span></h2>
-      <p>Força. Resistência. Consistência. Cada sessão constrói a sua próxima evolução.</p>
-      <div class="overview-hero-actions"><button class="btn primary" data-action="start-workout" data-id="${esc(next?.id||'A')}">▶ INICIAR TREINO</button><button class="btn ghost" data-page="performance">VER MINHA EVOLUÇÃO</button></div>
-      <div class="overview-hero-proof"><span>01 · TREINE COM INTENÇÃO</span><span>02 · ACOMPANHE SEUS DADOS</span><span>03 · EVOLUA COM CONSISTÊNCIA</span></div>
-    </div>
-    <div class="overview-hero-visual"><img class="overview-brand-art" src="./assets/wazo-logo.webp" alt="WAZO — Strength, Endurance, Performance"><div class="overview-week-ring" style="--progress:${pct}%"><div><strong>${count}<small>/ ${goal}</small></strong><span>SESSÕES NA SEMANA</span></div></div><span class="overview-visual-caption">STRENGTH · ENDURANCE · PERFORMANCE</span></div>
+  const recoveryAlert=latestRecovery?.pain==='Sim'?'Você registrou desconforto. Priorize recuperação e evite movimentos dolorosos.':latestRecovery&&Number(latestRecovery.sleep)<6?'Seu último registro indica sono abaixo de 6 horas. Considere uma sessão leve.':'';
+  const recommendation=recoveryAlert||(!state.sessions.length&&!runs.length?'Comece com uma sessão leve e registre como se sentiu.':weekRuns.length>weekSessions.length?'Alterne corrida, força e recuperação para manter equilíbrio.':'Sua próxima sessão sugerida é '+(next?.name||'uma sessão leve')+'. Ajuste a carga conforme sua recuperação.');
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const iso=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');return {label:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i],date:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),force:weekSessions.filter(s=>s.date===iso).length,run:weekRuns.filter(s=>s.date===iso).length}});
+  const max=Math.max(1,...days.flatMap(d=>[d.force,d.run]));
+  const pts=key=>days.map((d,i)=>(48+i*84)+','+(190-(d[key]/max)*132)).join(' ');
+  const dots=key=>days.map((d,i)=>'<circle cx="'+(48+i*84)+'" cy="'+(190-(d[key]/max)*132)+'" r="4.5"/>').join('');
+  const monthRuns=runs.filter(r=>(r.date||'').slice(0,7)===today().slice(0,7)).reduce((n,r)=>n+(Number(r.distance)||0),0);
+  const totalActivities=state.sessions.length+runs.length;
+  const achievements=[
+    {icon:'♜',value:'5 treinos',label:'no histórico',ok:state.sessions.length>=5,progress:Math.min(100,state.sessions.length/5*100)},
+    {icon:'⌁',value:'10 km',label:'corridos no mês',ok:monthRuns>=10,progress:Math.min(100,monthRuns/10*100)},
+    {icon:'✦',value:'10 sessões',label:'força + corrida',ok:totalActivities>=10,progress:Math.min(100,totalActivities/10*100)},
+    {icon:'↗',value:'25 km',label:'distância acumulada',ok:totalKm>=25,progress:Math.min(100,totalKm/25*100)}
+  ];
+  const achievementHtml=achievements.map(a=>'<article class="achievement-card '+(a.ok?'is-earned':'')+'"><span class="achievement-check">'+(a.ok?'✓':'○')+'</span><span class="achievement-icon">'+a.icon+'</span><b>'+a.value+'</b><small>'+a.label+'</small><span class="achievement-progress"><i style="width:'+a.progress+'%"></i></span></article>').join('');
+  const firstName=(p.name||'Atleta').trim().split(/\s+/)[0];
+  return \`
+  <section class="home-hero-reference">
+    <div class="home-hero-shade"></div>
+    <div class="home-hero-brand"><img src="./assets/wazo-logo.webp" alt="WAZO — Strength · Endurance · Performance"><span class="home-hero-user">\${esc(firstName.slice(0,1).toUpperCase())}</span></div>
+    <div class="home-hero-copy"><div class="home-hero-kicker">STRENGTH · ENDURANCE · PERFORMANCE</div><h2>Olá, \${esc(firstName)}!</h2><p>Sua evolução continua.</p><span class="home-date-chip">▣ \${now.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}</span></div>
   </section>
-  <div class="overview-metrics overview-metrics-elite">
-    <article class="panel overview-metric"><span class="overview-icon">↗</span><small>PESO DE REFERÊNCIA</small><strong>${weight} <i>kg</i></strong><span>${esc(fmtDelta)}</span></article>
-    <article class="panel overview-metric"><span class="overview-icon">◷</span><small>TEMPO EM ATIVIDADE</small><strong>${totalMinutes} <i>min</i></strong><span>${strengthMinutes} min força · ${runMinutes} min corrida</span></article>
-    <article class="panel overview-metric"><span class="overview-icon">▦</span><small>TREINOS REGISTRADOS</small><strong>${state.sessions.length+runs.length}</strong><span>${state.sessions.length} força · ${runs.length} corrida</span></article>
-    <article class="panel overview-metric"><span class="overview-icon">⌁</span><small>DISTÂNCIA CORRIDA</small><strong>${totalKm.toFixed(1)} <i>km</i></strong><span>${weekKm.toFixed(1)} km nesta semana</span></article>
-  </div>
-  <div class="overview-section-heading"><div><div class="eyebrow">PERFORMANCE INTEGRADA</div><h3>Suas modalidades</h3></div><span class="muted small">Histórico real · sem métricas simuladas</span></div>
-  <div class="overview-modality-grid">${modalityHtml}</div>
-  <div class="overview-columns overview-columns-elite">
-    <section class="panel overview-activity">
-      <div class="panel-head"><div><div class="eyebrow">CONSISTÊNCIA</div><div class="panel-title">Sua semana de performance</div></div><span class="tag">${count}/${goal} sessões</span></div>
-      <div class="week-chart">${bars}</div>
-      <div class="overview-progress-line"><div class="progress"><span style="width:${pct}%"></span></div><b>${pct}%</b></div>
-      <p class="muted small">Meta semanal considera sessões de musculação e corridas registradas, de segunda a domingo.</p>
-      ${kmGoalHtml}
-    </section>
-    <section class="panel overview-focus overview-focus-elite">
-      <div class="eyebrow">PRÓXIMO TREINO RECOMENDADO</div><div class="focus-title">${esc(next?.name||'Defina sua primeira ficha')}</div>
-      <p class="muted small">${esc(recommendation)}</p>
-      <div class="focus-detail"><span>EXERCÍCIOS NA FICHA</span><b>${next?.items.length||0}</b></div>
-      <button class="btn primary" data-action="start-workout" data-id="${esc(next?.id||'A')}">${next?'COMEÇAR TREINO':'ABRIR TREINAMENTO'} ↗</button>
-      <button class="btn ghost" data-page="corrida">REGISTRAR CORRIDA</button>
-    </section>
-  </div>
-  <div class="overview-columns section">
-    <section class="panel">
-      <div class="panel-head"><div><div class="eyebrow">PLANO DE AÇÃO</div><div class="panel-title">Suas fichas</div></div><button class="btn ghost" data-page="treino">VER TODAS</button></div>
-      <div class="dash-workout-list">${workoutCards||'<div class="empty">Nenhuma ficha cadastrada.</div>'}</div>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><div><div class="eyebrow">ÚLTIMO REGISTRO</div><div class="panel-title">Atividade recente</div></div><span class="tag">DADOS REAIS</span></div>
-      ${last?'<div class="last-session"><div class="last-session-date">'+dateBR(last.date)+'</div><h3>'+esc(last.name)+'</h3><div class="last-session-stats"><span><b>'+(last.duration||'—')+'</b> min</span><span><b>'+(last.exercises?.length||0)+'</b> exercícios</span><span><b>'+(last.rpe||'—')+'</b> RPE</span></div><p class="muted small">'+esc(last.notes||'Sem observações nesta sessão.')+'</p></div>':runs[0]?'<div class="last-session"><div class="last-session-date">'+dateBR(runs[0].date)+'</div><h3>'+esc(runs[0].type||'Corrida')+'</h3><div class="last-session-stats"><span><b>'+Number(runs[0].distance||0).toFixed(2)+'</b> km</span><span><b>'+Math.round(Number(runs[0].duration||0)/60)+'</b> min</span><span><b>'+ (runs[0].paceSecPerKm?Math.floor(runs[0].paceSecPerKm/60)+':'+String(Math.round(runs[0].paceSecPerKm%60)).padStart(2,'0'):'—')+'</b> /km</span></div><p class="muted small">Última corrida registrada.</p></div>':'<div class="overview-empty"><div class="empty-symbol">＋</div><b>Seu histórico começa aqui.</b><p>Conclua um treino ou registre uma corrida para acompanhar sua evolução.</p><button class="btn ghost" data-page="treino">COMEÇAR AGORA</button></div>'}
-    </section>
-  </div>
-  <div class="overview-quick-links"><button class="quick-link" data-page="biblioteca"><span>▦</span><b>Biblioteca</b><small>Explore exercícios</small></button><button class="quick-link" data-page="performance"><span>⌁</span><b>Performance</b><small>Medidas e evolução</small></button><button class="quick-link" data-page="nutricao"><span>◒</span><b>Nutrição & recuperação</b><small>Registre seus hábitos</small></button><button class="quick-link" data-page="config"><span>⚙</span><b>Meu perfil</b><small>Dados e backup</small></button></div>
-  `;
+  <section class="home-performance-card">
+    <div class="home-goal-block"><span class="home-stat-label">↗ &nbsp; Seu desempenho hoje</span><strong>\${pct}<small>%</small></strong><span class="home-stat-caption">da sua meta semanal</span><div class="home-progress"><i style="width:\${pct}%"></i></div><small class="home-goal-foot">\${count} de \${goal} sessões nesta semana</small></div>
+    <div class="home-ring-block"><div class="home-ring" style="--ring:\${pct}%"><div><b>\${count}</b><small>sessões</small></div></div><span>Meta semanal</span></div>
+    <div class="home-quick-stats"><div><span>◷</span><b>\${Math.floor(totalMinutes/60)}h \${totalMinutes%60}min</b><small>Tempo total</small></div><div><span>⌁</span><b>\${totalKm.toFixed(1).replace('.',',')} km</b><small>Corrida acumulada</small></div><div><span>♜</span><b>\${totalActivities}</b><small>Atividades registradas</small></div></div>
+  </section>
+  <section class="panel home-chart-panel">
+    <div class="home-section-head"><div><span class="home-section-icon">▥</span><div><h3>Seu progresso</h3><small>Atividade registrada nos últimos 7 dias</small></div></div><span class="home-period">Últimos 7 dias⌄</span></div>
+    <div class="home-chart-legend"><span><i class="legend-force"></i> Treino</span><span><i class="legend-run"></i> Running</span></div>
+    <svg class="home-progress-chart" viewBox="0 0 620 245" role="img" aria-label="Gráfico de treinos e corridas registrados na semana">
+      <g class="chart-grid-lines"><line x1="40" y1="58" x2="600" y2="58"/><line x1="40" y1="102" x2="600" y2="102"/><line x1="40" y1="146" x2="600" y2="146"/><line x1="40" y1="190" x2="600" y2="190"/></g>
+      <g class="chart-y-labels"><text x="4" y="62">\${max}</text><text x="4" y="106">\${Math.ceil(max*.75)}</text><text x="4" y="150">\${Math.ceil(max*.5)}</text><text x="4" y="194">0</text></g>
+      <polyline class="chart-line-force" points="\${pts('force')}"/><polyline class="chart-line-run" points="\${pts('run')}"/>
+      <g class="chart-dots-force">\${dots('force')}</g><g class="chart-dots-run">\${dots('run')}</g>
+      \${days.map((d,i)=>'<text class="chart-x-label" x="'+(48+i*84)+'" y="218">'+d.label+'<tspan x="'+(48+i*84)+'" dy="15">'+d.date+'</tspan></text>').join('')}
+    </svg>
+    \${!totalActivities?'<p class="home-chart-empty">Seus registros aparecerão aqui conforme você concluir treinos e corridas.</p>':''}
+  </section>
+  <section class="home-achievements-section"><div class="home-section-head"><div><span class="home-section-icon lime">★</span><div><h3>Suas conquistas</h3><small>Marcos calculados a partir dos seus registros</small></div></div><button class="home-text-link" data-page="performance">Ver evolução ›</button></div><div class="home-achievement-grid">\${achievementHtml}</div></section>
+  <section class="panel home-next-panel">
+    <div class="home-section-head"><div><span class="home-section-icon">▣</span><div><h3>Próximo treino</h3><small>Seu plano de força</small></div></div><button class="home-text-link" data-page="treino">Ver treinos ›</button></div>
+    <div class="home-next-content"><div class="home-next-art"><span>W</span><small>STRENGTH</small></div><div class="home-next-info"><b>\${esc(next?.name||'Monte sua primeira ficha')}</b><span>\${esc(next?.focus||'Força e hipertrofia')}</span><div class="home-next-meta"><small>◷ 45–60 min</small><small>♜ \${next?.items.length||0} exercícios</small><small>▥ \${esc(p.level||'Seu nível')}</small></div><button class="btn primary home-start-btn" data-action="start-workout" data-id="\${esc(next?.id||'A')}">▶ &nbsp; Iniciar treino</button></div></div>
+    <p class="home-recommendation">\${esc(recommendation)}</p>
+  </section>
+  <section class="home-modality-strip"><button data-page="treino"><b>♜</b><span>Musculação</span><small>\${state.sessions.length} sessões</small></button><button data-page="corrida"><b>⌁</b><span>Running</span><small>\${runs.length} corridas</small></button><button data-page="modalidades"><b>◈</b><span>HYROX</span><small>Preparação</small></button><button data-page="modalidades"><b>✦</b><span>Funcional</span><small>Preparação</small></button></section>\`;
 }
 function viewsTreino(){return `<div class="panel-head"><div><div class="eyebrow">PLANEJAMENTO E EXECUÇÃO</div><div class="panel-title" style="font-size:23px">Sua rotina de treinamento</div><div class="muted small">Programa inicial de retorno · 3 sessões por semana</div></div><button class="btn primary" data-action="new-workout">+ NOVA FICHA</button></div><div class="grid grid-3">${state.workouts.map(w=>`<div class="panel"><div class="eyebrow lime">FICHA ${w.id}</div><div class="panel-title" style="font-size:21px;margin:9px 0">${esc(w.name)}</div><p class="muted small">${esc(w.focus)}</p><div class="stat-line"><span>EXERCÍCIOS</span><b>${w.items.length}</b></div>${w.items.map(x=>`<div class="workout-row"><div class="row-main"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div></div>`).join('')}<button class="btn primary" style="width:100%;margin-top:12px" data-action="start-workout" data-id="${w.id}">INICIAR SESSÃO</button><button class="btn ghost" style="width:100%;margin-top:7px" data-action="edit-workout" data-id="${w.id}">EDITAR FICHA</button></div>`).join('')}</div><div class="grid grid-2 section">${panel('CRONÔMETRO DE DESCANSO',`<div class="timer-box"><div class="timer" id="timerDisplay">00:00</div><div class="muted small">TEMPO DE DESCANSO</div><div class="tabs" style="justify-content:center;margin-top:14px"><button class="tab" data-action="timer-30">30 s</button><button class="tab" data-action="timer-60">60 s</button><button class="tab" data-action="timer-90">90 s</button><button class="tab" data-action="timer-stop">PARAR</button></div></div>`)}${panel('HISTÓRICO DE SESSÕES',state.sessions.length?state.sessions.slice(0,6).map(s=>`<div class="history-row"><div class="row-main"><b>${esc(s.name)}</b><small>${dateBR(s.date)} · ${s.duration||'—'} min</small></div><span class="tag lime-tag">${s.exercises?.length||0} exercícios</span></div>`).join(''):`<div class="empty">Nenhuma sessão concluída ainda.</div>`)}</div>`}
 const exercises=[['Agachamento goblet','Quadríceps · glúteos','Halter','Agachamento com peso corporal'],['Supino com halteres','Peitoral · tríceps','Halteres','Flexão inclinada'],['Remada baixa','Costas · bíceps','Polia','Remada com elástico'],['Levantamento terra romeno','Posterior · glúteos','Halteres','Bom dia sem carga'],['Prancha','Core','Colchonete','Dead bug'],['Leg press','Quadríceps · glúteos','Máquina','Agachamento assistido'],['Puxada frontal','Dorsais · bíceps','Polia','Remada elástica'],['Desenvolvimento','Ombros · tríceps','Halteres','Elevação lateral leve'],['SkiErg','Cardiorrespiratório · dorsais','SkiErg','Remada + cardio adaptado'],['Sled Push','Quadríceps · glúteos','Trenó','Empurrar trenó leve / caminhada inclinada'],['Sled Pull','Costas · pernas','Trenó + corda','Remada baixa'],['Burpee Broad Jumps','Corpo inteiro','Espaço livre','Step-back burpee + salto curto'],['Rowing','Cardiorrespiratório · costas','Remo ergômetro','Bike / elíptico'],['Farmers Carry','Pegada · core · trapézio','Halteres / kettlebells','Caminhada com carga leve'],['Sandbag Lunges','Quadríceps · glúteos','Saco de areia','Avanço sem carga'],['Wall Balls','Pernas · ombros','Medicine ball + alvo','Agachamento + passe na parede']];
