@@ -682,3 +682,14 @@ body{background:#050607;color:#f4f5f5}
   .recipe-open{min-height:44px;font-size:10px;padding:12px}
   .recipe-prep{font-size:13px;line-height:1.6}
 }
+
+/* Native disclosure: recipe opens inline without JavaScript dependency */
+.recipe-details{width:100%;margin-top:5px}
+.recipe-details>summary{list-style:none}
+.recipe-details>summary::-webkit-details-marker{display:none}
+.recipe-details>summary::marker{content:""}
+.recipe-details[open]>summary span{transform:rotate(45deg)}
+.recipe-details .recipe-prep{display:block}
+.recipe-details:not([open]) .recipe-prep{display:none}
+.recipe-details[open] .recipe-prep{display:block}
+.recipe-details>summary{min-height:44px}
