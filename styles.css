@@ -486,42 +486,90 @@ body{background:#050607;color:#f4f5f5}
 
 
 
-/* WAZO — fotos finais fornecidas: sprint, carga e atleta de costas */
+
+/* WAZO — integração responsiva das fotografias com a interface */
 .home-hero-reference,
-.overview-hero-elite{
-  background-image:
-    linear-gradient(90deg,rgba(3,5,7,.88) 0%,rgba(3,5,7,.52) 42%,rgba(3,5,7,.08) 100%),
-    linear-gradient(0deg,rgba(3,5,7,.48),transparent 60%),
-    url("./assets/wazo-sprint.webp") !important;
-  background-size:cover !important;
-  background-position:center,center,62% 48% !important;
-}
-.page-visual-head,
-.overview-modality-card:nth-child(1),
-.overview-modality-card:nth-child(3){
-  background-image:
-    linear-gradient(90deg,rgba(3,5,7,.88) 0%,rgba(3,5,7,.48) 48%,rgba(3,5,7,.08) 100%),
-    linear-gradient(0deg,rgba(3,5,7,.48),transparent 62%),
-    url("./assets/wazo-barbell.webp") !important;
-  background-size:cover !important;
-  background-position:center,center,60% 52% !important;
-}
 .run-hero,
-.overview-modality-card:nth-child(2),
-.overview-modality-card:nth-child(4){
-  background-image:
-    linear-gradient(90deg,rgba(3,5,7,.9) 0%,rgba(3,5,7,.54) 48%,rgba(3,5,7,.08) 100%),
-    linear-gradient(0deg,rgba(3,5,7,.48),transparent 62%),
-    url("./assets/wazo-back.webp") !important;
-  background-size:cover !important;
-  background-position:center,center,50% 44% !important;
-}
-.home-hero-reference,.overview-hero-elite,.page-visual-head,.run-hero,
-.overview-modality-card{
+.page-visual-head{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   background-repeat:no-repeat !important;
-  filter:none !important;
+  background-size:cover !important;
+  background-color:#07090b;
 }
-@media(max-width:700px){
-  .home-hero-reference,.overview-hero-elite{background-position:center,center,60% center !important}
-  .page-visual-head,.run-hero{background-position:center,center,55% center !important}
+.home-hero-reference{
+  min-height:clamp(270px,30vw,390px);
+  background-position:center,center,68% 47% !important;
+}
+.home-hero-shade{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,5,7,.66),rgba(3,5,7,.08) 78%),
+             linear-gradient(0deg,rgba(3,5,7,.52),transparent 62%);
+}
+.home-hero-brand,.home-hero-copy{position:relative;z-index:1}
+.home-hero-copy{max-width:min(560px,68%)}
+.page-visual-head{
+  min-height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:26px clamp(18px,3vw,34px);
+  background-position:center,center,67% 52% !important;
+}
+.page-visual-head>div{position:relative;z-index:1;max-width:680px}
+.page-visual-head h2{max-width:650px;text-wrap:balance}
+.page-visual-head p{max-width:560px;line-height:1.6}
+.page-visual-head img{position:relative;z-index:1;max-width:150px;height:auto;object-fit:contain}
+.run-hero{
+  min-height:240px;
+  background-position:center,center,54% 45% !important;
+}
+.run-hero>div{position:relative;z-index:1}
+.run-hero>div:first-child{max-width:min(620px,70%)}
+.run-live-stat{background:rgba(5,8,10,.56);backdrop-filter:blur(5px)}
+@media(max-width:720px){
+  .home-hero-reference{
+    min-height:290px;
+    background-position:center,center,65% 48% !important;
+    background-size:cover !important;
+  }
+  .home-hero-copy{max-width:82%}
+  .home-hero-shade{
+    background:linear-gradient(90deg,rgba(3,5,7,.88),rgba(3,5,7,.38) 72%,rgba(3,5,7,.16)),
+               linear-gradient(0deg,rgba(3,5,7,.62),transparent 70%);
+  }
+  .page-visual-head{
+    min-height:165px;
+    padding:20px 16px;
+    background-position:center,center,64% 50% !important;
+  }
+  .page-visual-head h2{font-size:clamp(22px,6vw,31px);line-height:1.05}
+  .page-visual-head p{font-size:10px;max-width:92%}
+  .page-visual-head img{display:none}
+  .run-hero{
+    min-height:235px;
+    padding:22px 17px;
+    background-position:center,center,52% 45% !important;
+    align-items:flex-start;
+  }
+  .run-hero>div:first-child{max-width:100%}
+  .run-hero h2{max-width:290px;font-size:clamp(34px,9vw,46px)}
+  .run-live-stat{
+    width:92px;height:92px;border-width:4px;
+    position:absolute;right:12px;bottom:13px;
+  }
+  .run-live-stat strong{font-size:25px}
+  .run-live-stat span{font-size:6px}
+  .run-live-stat small{font-size:6px}
+  .run-hero .btn{position:relative;z-index:2}
+}
+@media(max-width:390px){
+  .home-hero-reference{min-height:270px;background-position:center,center,62% 50% !important}
+  .home-hero-copy{max-width:88%}
+  .run-live-stat{width:78px;height:78px;right:9px;bottom:10px}
 }
