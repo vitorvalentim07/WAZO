@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WAZO">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>WAZO — Training system</title>
+<style>
+:root{--bg:#080a0d;--panel:#11151a;--panel2:#171d24;--line:#29313a;--muted:#929ca7;--text:#f3f5f7;--silver:#c7d0d9;--accent:#e5e9ed;--lime:#c9f36a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#27313b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:92px}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}.wrap{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 22px}.brand{font-weight:950;letter-spacing:.22em;font-size:23px}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.28em;font-weight:600;margin-top:1px}.mark{font-size:32px;font-weight:950;color:#fff;line-height:1}
+.kicker{color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.hero{border:1px solid var(--line);background:linear-gradient(135deg,#1a2027,#0e1116 68%);border-radius:22px;padding:22px;position:relative;overflow:hidden}.hero:after{content:"W";position:absolute;right:15px;top:-30px;font-size:160px;font-weight:1000;color:#ffffff08;pointer-events:none}.hero h1{font-size:30px;line-height:1.03;margin:10px 0}.hero p{color:#aeb8c2;max-width:270px;margin:8px 0 18px}.pill{display:inline-flex;border:1px solid #49545f;border-radius:30px;padding:5px 10px;font-size:10px;letter-spacing:.12em;color:#d8dee4;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.stat b{display:block;font-size:25px}.stat span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.section{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section h2{font-size:17px;margin:0}.muted{color:var(--muted)}.days{display:flex;gap:8px}.day{flex:1;background:#14191f;border:1px solid var(--line);border-radius:12px;padding:11px 4px;font-weight:800}.day.active{background:#e6ebef;color:#080a0d;border-color:#e6ebef}
+.exercise{display:grid;grid-template-columns:66px 1fr auto;gap:12px;align-items:center;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:8px 0}.exercise.done{border-color:#728b43;background:#151c12}.ex-art{height:62px;border-radius:12px;background:linear-gradient(145deg,#252d36,#101419);display:grid;place-items:center;color:#dce3e9;font-size:23px;font-weight:900}.exercise h3{font-size:14px;margin:0 0 3px}.exercise p{font-size:11px;color:var(--muted);margin:0}.load{width:67px;background:#080b0e;border:1px solid var(--line);border-radius:9px;padding:7px;color:white;text-align:center;font-weight:800}.check{width:29px;height:29px;border:1px solid #59636d;border-radius:9px;background:transparent;font-size:16px}.done .check{background:var(--lime);color:#111;border-color:var(--lime)}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:13px 16px;font-weight:850}.primary{background:#e6ebef;color:#090b0e;width:100%}.secondary{background:#202832;border:1px solid #39444f}.danger{background:#321c20;color:#ffb3b3}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.tabs{position:fixed;bottom:0;left:0;right:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#090c10ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10}.tabbar{display:flex;max-width:760px;width:100%;justify-content:space-around}.tab{background:none;border:0;color:#7f8994;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}.tab strong{font-size:20px}.tab.active{color:#fff}
+.page{display:none}.page.active{display:block}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.field input,.field select{width:100%;background:#080b0e;border:1px solid var(--line);color:#fff;padding:12px;border-radius:10px}
+.timer{font-size:54px;font-weight:900;letter-spacing:-.04em;text-align:center;padding:12px}.timerbox{background:#11161c;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.quick{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.quick button{padding:8px 12px;border-radius:20px;background:#202832;border:1px solid var(--line)}
+.bar{height:8px;border-radius:8px;background:#252d35;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);width:0}
+.listitem{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.tag{font-size:10px;color:var(--lime);letter-spacing:.12em;font-weight:900}.small{font-size:12px}.hide{display:none!important}
+footer{text-align:center;color:#66717c;font-size:10px;padding:24px 0}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand">WAZO<small>TRAINING SYSTEM</small></div><div class="mark">W.</div></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><span class="pill">Build your strength</span><h1>Treino com<br>intenção.</h1><p>Consistência, força e evolução. Um dia de cada vez.</p><button class="primary" onclick="go('training')">COMEÇAR TREINO →</button></div>
+<div class="grid"><div class="stat"><b id="statSessions">0</b><span>Treinos concluídos</span></div><div class="stat"><b id="statStreak">0</b><span>Sequência atual</span></div><div class="stat"><b id="statVolume">0</b><span>Exercícios feitos</span></div><div class="stat"><b id="statWeight">—</b><span>Peso atual (kg)</span></div></div>
+<div class="section"><h2>Seu próximo treino</h2><span class="tag">BASE • 4 SEMANAS</span></div>
+<div class="card"><b id="nextWorkout">Treino A — Corpo inteiro</b><p class="muted small">Recomeço progressivo. Técnica primeiro, sem falhar repetições.</p><button class="secondary" onclick="go('training')">Ver programação</button></div>
+<div class="section"><h2>Princípios WAZO</h2></div>
+<div class="card small">01 — Controle o movimento.<br>02 — Termine cada série com 2–3 repetições possíveis.<br>03 — Registre as cargas e evolua gradualmente.<br>04 — Sono e recuperação também fazem parte do treino.</div>
+</section>
+<section id="training" class="page">
+<div class="section"><div><span class="kicker">Musculação • retorno</span><h2>Seu plano de treino</h2></div><span class="pill">45–50 MIN</span></div>
+<div class="days"><button class="day active" onclick="chooseDay('A',this)">A · SEG</button><button class="day" onclick="chooseDay('B',this)">B · QUA</button><button class="day" onclick="chooseDay('C',this)">C · SEX</button></div>
+<div id="workoutTitle" class="section"><h2>Treino A — Corpo inteiro</h2></div><div id="exerciseList"></div>
+<div class="timerbox"><div class="kicker" style="text-align:center">Descanso entre séries</div><div class="timer" id="timer">01:30</div><div class="quick"><button onclick="setTimer(60)">60s</button><button onclick="setTimer(90)">90s</button><button onclick="setTimer(120)">120s</button></div><div class="row" style="margin-top:12px"><button class="secondary" onclick="toggleTimer()" id="timerBtn">Iniciar</button><button class="secondary" onclick="resetTimer()">Zerar</button></div></div>
+<button class="primary" onclick="finishWorkout()">CONCLUIR TREINO</button>
+<p class="muted small">As cargas exibidas são referências iniciais, não metas. Ajuste para manter execução limpa e esforço moderado.</p>
+</section>
+<section id="sports" class="page">
+<div class="section"><div><span class="kicker">Performance</span><h2>Outras modalidades</h2></div></div>
+<div class="card"><span class="tag">CROSSFIT</span><h2>Condicionamento funcional</h2><p class="muted small">Comece com técnica e intensidade controlada. No primeiro mês, priorize movimentos básicos e não combine WOD intenso com musculação pesada.</p><div class="listitem"><span>EMOM 10 min</span><b>6 air squats + 6 push-ups inclinadas</b></div><div class="listitem"><span>AMRAP 8 min</span><b>5 ring rows + 8 step-ups</b></div><p class="small muted">Escolha apenas um bloco, com movimentos adaptados e sem dor.</p></div>
+<div class="card" style="margin-top:10px"><span class="tag">HYROX</span><h2>Base para resistência</h2><p class="muted small">Construa capacidade aeróbica e familiaridade com padrões funcionais antes de aumentar volume.</p><div class="listitem"><span>Base 1</span><b>Caminhada rápida 20 min</b></div><div class="listitem"><span>Base 2</span><b>3 voltas leves: 250m caminhada/corrida + 10 agachamentos + 10 remadas elásticas</b></div><p class="small muted">Não simula uma prova completa; é uma entrada de baixo impacto.</p></div>
+<div class="card" style="margin-top:10px"><span class="tag">CORRIDA</span><h2>Retorno gradual</h2><p class="muted small">Caminhe 5 min, alterne 1 min de trote confortável com 2 min de caminhada por 15 min e finalize caminhando 5 min. Faça somente se estiver recuperado e sem dor.</p></div>
+</section>
+<section id="progress" class="page">
+<div class="section"><div><span class="kicker">Dados pessoais</span><h2>Sua evolução</h2></div></div>
+<div class="grid"><div class="stat"><b id="progressSessions">0</b><span>Sessões</span></div><div class="stat"><b id="progressExercises">0</b><span>Exercícios marcados</span></div></div>
+<div class="card"><h3>Registrar medidas</h3><div class="field"><label>Peso corporal (kg)</label><input id="weightInput" type="number" step=".1" placeholder="Ex.: 78"></div><div class="field"><label>Cintura (cm) — opcional</label><input id="waistInput" type="number" step=".1" placeholder="Ex.: 90"></div><button class="primary" onclick="saveMeasure()">SALVAR REGISTRO</button></div>
+<div class="section"><h2>Histórico de treinos</h2></div><div class="card" id="history">Ainda não há treinos registrados.</div>
+<div class="section"><h2>Histórico de medidas</h2></div><div class="card" id="measureHistory">Nenhuma medida registrada.</div>
+</section>
+<section id="fuel" class="page">
+<div class="section"><div><span class="kicker">Nutrição e recuperação</span><h2>Combustível</h2></div></div>
+<div class="card"><h3>Estrutura simples • 3 refeições</h3><div class="listitem"><span>Café da manhã</span><b>Carboidrato + ovos/proteína + fruta</b></div><div class="listitem"><span>Almoço</span><b>Arroz/feijão + carne/frango + vegetais</b></div><div class="listitem"><span>Jantar</span><b>Cuscuz/aipim/pão + proteína</b></div><p class="muted small">Opções sem lactose. Inclua uma fonte de proteína em cada refeição; prefira fruta inteira a suco com frequência. Não precisa pesar alimentos para começar.</p></div>
+<div class="card" style="margin-top:10px"><h3>Creatina</h3><p class="small muted">Se já utiliza e tolera bem, 3–5 g por dia é uma dose comum para adultos saudáveis. Mantenha hidratação adequada. Em caso de doença renal, gestação ou orientação médica específica, converse com profissional de saúde.</p></div>
+<div class="card" style="margin-top:10px"><h3>Recuperação</h3><p class="small muted">Sono fragmentado e poucas horas de descanso reduzem a recuperação. Se estiver muito sonolento, tonto ou sem coordenação, reduza ou adie o treino. Não compense uma noite ruim com intensidade maior.</p></div>
+</section>
+<section id="settings" class="page">
+<div class="section"><div><span class="kicker">Sistema</span><h2>Configurações</h2></div></div>
+<div class="card"><h3>Backup dos seus dados</h3><p class="small muted">Exporte seus registros para guardar uma cópia. A restauração substitui os dados atuais deste navegador.</p><div class="row"><button class="secondary" onclick="exportData()">Exportar backup</button><label class="secondary" style="text-align:center;padding:13px;border-radius:12px;font-weight:800">Importar<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div></div>
+<div class="card" style="margin-top:10px"><h3>Sobre o WAZO</h3><p class="small muted">Versão inicial 1.0 • Aplicativo web progressivo. Seus dados ficam armazenados neste dispositivo/navegador. Para manter dados entre dispositivos, faça backups.</p><button class="danger" onclick="clearData()">Apagar dados deste aparelho</button></div>
+</section>
+</main><footer>WAZO TRAINING SYSTEM · DISCIPLINA EM MOVIMENTO</footer></div>
+<nav class="tabs"><div class="tabbar">
+<button class="tab active" data-tab="home" onclick="go('home')"><strong>⌂</strong>Início</button>
+<button class="tab" data-tab="training" onclick="go('training')"><strong>▣</strong>Treino</button>
+<button class="tab" data-tab="sports" onclick="go('sports')"><strong>⌁</strong>Modalidades</button>
+<button class="tab" data-tab="progress" onclick="go('progress')"><strong>↗</strong>Progresso</button>
+<button class="tab" data-tab="fuel" onclick="go('fuel')"><strong>◉</strong>Nutrição</button>
+<button class="tab" data-tab="settings" onclick="go('settings')"><strong>⚙</strong>Mais</button>
+</div></nav>
+<script>
+const plans={
+A:{title:"Treino A — Corpo inteiro",items:[["Supino máquina","Peito", "2 × 10–12","15–20 kg","15"],["Puxada frente","Costas","2 × 10–12","20–25 kg","↧"],["Leg press","Pernas","2 × 10–12","40–60 kg","▰"],["Elevação lateral","Ombros","2 × 12–15","2–3 kg cada","↗"],["Tríceps corda","Braços","2 × 10–12","7,5–10 kg","↓"],["Abdominal máquina","Core","2 × 10–12","Leve","◎"]]},
+B:{title:"Treino B — Corpo inteiro",items:[["Supino inclinado halteres","Peito","2 × 10–12","4–6 kg cada","↗"],["Remada sentada","Costas","2 × 10–12","15–20 kg","⇤"],["Mesa flexora","Pernas","2 × 10–12","10–15 kg","↶"],["Desenvolvimento máquina","Ombros","2 × 10–12","10–15 kg","↑"],["Rosca halteres","Braços","2 × 10–12","4–5 kg cada","↟"],["Prancha","Core","2 × 20–30s","Peso corporal","▱"]]},
+C:{title:"Treino C — Corpo inteiro",items:[["Supino máquina","Peito","2 × 10–12","15–20 kg","15"],["Remada articulada","Costas","2 × 10–12","15–20 kg","⇤"],["Cadeira extensora","Pernas","2 × 10–12","10–15 kg","↗"],["Crucifixo máquina","Peito","2 × 10–12","Leve","↔"],["Elevação lateral","Ombros","2 × 12–15","2–3 kg cada","↗"],["Rosca martelo","Braços","2 × 10–12","4–5 kg cada","↟"]]}
+};
+let data=JSON.parse(localStorage.getItem("wazoData")||'{"sessions":[],"measures":[],"loads":{},"done":{}}');
+let current="A",timerSeconds=90,timerHandle=null;
+function persist(){localStorage.setItem("wazoData",JSON.stringify(data));renderStats()}
+function go(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="progress")renderHistory();window.scrollTo(0,0)}
+function chooseDay(day,btn){current=day;document.querySelectorAll(".day").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderWorkout()}
+function renderWorkout(){document.getElementById("workoutTitle").innerHTML="<h2>"+plans[current].title+"</h2>";let key=current+"-"+new Date().toISOString().slice(0,10);let done=data.done[key]||[];document.getElementById("exerciseList").innerHTML=plans[current].items.map((it,i)=>{let id=current+"-"+i,load=data.loads[id]||it[3];return `<div class="exercise ${done.includes(i)?"done":""}"><div class="ex-art">${it[4]}</div><div><h3>${it[0]}</h3><p>${it[1]} · ${it[2]}</p><p class="muted">Carga de referência</p><input class="load" aria-label="Carga ${it[0]}" value="${load}" onchange="saveLoad('${id}',this.value)"></div><button class="check" onclick="toggleDone(${i})">${done.includes(i)?"✓":"+"}</button></div>`}).join("")}
+function toggleDone(i){let key=current+"-"+new Date().toISOString().slice(0,10);data.done[key]=data.done[key]||[];data.done[key]=data.done[key].includes(i)?data.done[key].filter(x=>x!==i):[...data.done[key],i];persist();renderWorkout()}
+function saveLoad(id,v){data.loads[id]=v;persist()}
+function finishWorkout(){let key=current+"-"+new Date().toISOString().slice(0,10);let count=(data.done[key]||[]).length;if(count===0&&!confirm("Você não marcou exercícios. Registrar a sessão mesmo assim?"))return;data.sessions.push({day:current,date:new Date().toISOString(),count});persist();alert("Treino registrado. Boa sessão!");go("home")}
+function renderStats(){let total=data.sessions.length,ex=data.sessions.reduce((s,x)=>s+(x.count||0),0);document.getElementById("statSessions").textContent=total;document.getElementById("statVolume").textContent=ex;document.getElementById("progressSessions").textContent=total;document.getElementById("progressExercises").textContent=ex;document.getElementById("statWeight").textContent=data.measures.length?data.measures[data.measures.length-1].weight:"—";document.getElementById("statStreak").textContent=total?Math.min(total,7):0}
+function renderHistory(){document.getElementById("history").innerHTML=data.sessions.length?[...data.sessions].reverse().map(x=>`<div class="listitem"><span>Treino ${x.day} · ${new Date(x.date).toLocaleDateString("pt-BR")}</span><b>${x.count||0} exercícios</b></div>`).join(""):"Ainda não há treinos registrados.";document.getElementById("measureHistory").innerHTML=data.measures.length?[...data.measures].reverse().map(x=>`<div class="listitem"><span>${new Date(x.date).toLocaleDateString("pt-BR")} · ${x.weight} kg</span><b>${x.waist?x.waist+" cm cintura":""}</b></div>`).join(""):"Nenhuma medida registrada."}
+function saveMeasure(){let w=document.getElementById("weightInput").value,wa=document.getElementById("waistInput").value;if(!w){alert("Informe seu peso.");return}data.measures.push({date:new Date().toISOString(),weight:Number(w),waist:wa?Number(wa):null});persist();renderHistory();document.getElementById("weightInput").value="";document.getElementById("waistInput").value="";alert("Medida salva.")}
+function setTimer(s){timerSeconds=s;showTimer()}
+function showTimer(){document.getElementById("timer").textContent=String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0")}
+function toggleTimer(){if(timerHandle){clearInterval(timerHandle);timerHandle=null;document.getElementById("timerBtn").textContent="Continuar"}else{document.getElementById("timerBtn").textContent="Pausar";timerHandle=setInterval(()=>{timerSeconds=Math.max(0,timerSeconds-1);showTimer();if(timerSeconds===0){clearInterval(timerHandle);timerHandle=null;document.getElementById("timerBtn").textContent="Iniciar";if(navigator.vibrate)navigator.vibrate([250,120,250]);}},1000)}}
+function resetTimer(){if(timerHandle)clearInterval(timerHandle);timerHandle=null;timerSeconds=90;showTimer();document.getElementById("timerBtn").textContent="Iniciar"}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="wazo-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.sessions||!d.measures)throw 0;data=d;persist();renderHistory();alert("Backup importado.")}catch{alert("Arquivo de backup inválido.")}};r.readAsText(f)}
+function clearData(){if(confirm("Apagar todos os registros salvos neste aparelho?")){localStorage.removeItem("wazoData");data={sessions:[],measures:[],loads:{},done:{}};persist();renderHistory();renderWorkout()}}
+renderWorkout();renderStats();if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
