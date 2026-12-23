@@ -222,3 +222,157 @@ body{background:#050607;color:#f4f5f5}
  .overview-modality-card{padding:10px}
  .page-visual-head img{width:30%}
 }
+
+
+/* WAZO REFERENCE REDESIGN — mobile-first graphite / silver / lime */
+.home-hero-reference{position:relative;isolation:isolate;overflow:hidden;min-height:300px;margin:0 0 15px;padding:22px 28px 24px;border:1px solid #303438;border-radius:20px;background:#070809 url('./assets/hero-athlete.svg') no-repeat right 22% center;background-size:auto 125%;box-shadow:0 18px 44px #0009}
+.home-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050607 0%,#050607ed 36%,#05060780 61%,#05060712 100%),linear-gradient(0deg,#050607b8,transparent 48%);pointer-events:none}
+.home-hero-brand{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.home-hero-brand img{width:clamp(170px,24vw,290px);height:62px;object-fit:contain;object-position:left center;mix-blend-mode:screen;filter:grayscale(1) brightness(1.28) contrast(1.12)}
+.home-hero-user{width:42px;height:42px;border:1px solid #777f83;border-radius:50%;display:grid;place-items:center;background:#101315;color:#f4f5f5;font-weight:800;box-shadow:0 3px 16px #0009}
+.home-hero-copy{position:relative;z-index:1;margin-top:25px;max-width:58%}
+.home-hero-kicker{font-size:8px;letter-spacing:2px;color:#a8b1b5;font-weight:800}
+.home-hero-copy h2{font:800 clamp(34px,4vw,52px)/1 'DM Sans',sans-serif;letter-spacing:-1.6px;margin:10px 0 5px;color:#f5f6f6}
+.home-hero-copy p{font-size:clamp(14px,1.5vw,19px);color:#d0d4d6;margin:0 0 17px}
+.home-date-chip{display:inline-flex;align-items:center;gap:9px;border:1px solid #464c50;border-radius:10px;background:#111416d9;padding:9px 13px;color:#e4e7e8;font-size:11px}
+.home-performance-card{display:grid;grid-template-columns:1.2fr .85fr 1fr;align-items:center;gap:20px;margin-bottom:16px;padding:20px 22px;border:1px solid #393f42;border-radius:18px;background:linear-gradient(145deg,#181b1d,#080a0b 82%);box-shadow:inset 0 1px #ffffff0a,0 14px 34px #0007}
+.home-goal-block{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.home-stat-label{font-size:12px;font-weight:700;color:#e6e9e9}
+.home-goal-block>strong{font:800 clamp(44px,5vw,65px)/1 'DM Sans';letter-spacing:-2px;margin:9px 0 2px}
+.home-goal-block>strong small{font-size:.55em}
+.home-stat-caption,.home-goal-foot{font-size:10px;color:#b1b9bc}
+.home-progress{width:100%;max-width:260px;height:9px;border-radius:99px;background:#303538;margin:13px 0 7px;overflow:hidden}
+.home-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8fb52a,#c4e84a);box-shadow:0 0 12px #b8df3650}
+.home-ring-block{height:100%;min-height:148px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;border-left:1px solid #3b4144;border-right:1px solid #3b4144}
+.home-ring{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#b8df36 var(--ring),#343a3d 0);position:relative}
+.home-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#111416;border:1px solid #4b5357}
+.home-ring>div{z-index:1;display:grid;text-align:center;gap:2px}
+.home-ring b{font:800 33px 'DM Sans'}
+.home-ring small,.home-ring-block>span{font-size:10px;color:#c4cacc}
+.home-quick-stats{display:grid;gap:14px}
+.home-quick-stats>div{display:grid;grid-template-columns:24px 1fr;column-gap:9px;align-items:center}
+.home-quick-stats>div>span{grid-row:1/3;font-size:20px;color:#d6dcde}
+.home-quick-stats b{font-size:15px;color:#f2f4f4}
+.home-quick-stats small{font-size:9px;color:#aab3b7}
+.home-chart-panel{padding:19px 22px 15px;margin-bottom:20px}
+.home-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home-section-head>div{display:flex;align-items:center;gap:11px;min-width:0}
+.home-section-head h3{font-size:17px;line-height:1.1;margin:0;color:#f0f2f2}
+.home-section-head small{display:block;font-size:9px;color:#9da7ab;margin-top:4px}
+.home-section-icon{font-size:23px;color:#e4e7e8;flex:none}
+.home-section-icon.lime{color:#b8df36}
+.home-period{white-space:nowrap;border:1px solid #444b4f;border-radius:20px;padding:8px 12px;background:#111416;font-size:10px;color:#e0e4e5}
+.home-chart-legend{display:flex;justify-content:center;gap:22px;margin:13px 0 0;font-size:10px;color:#c6ccce}
+.home-chart-legend span{display:flex;align-items:center;gap:7px}
+.home-chart-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend-force{background:#f1f2f2}.legend-run{background:#b8df36}
+.home-progress-chart{width:100%;height:auto;display:block;overflow:visible;margin-top:2px}
+.chart-grid-lines line{stroke:#333a3d;stroke-width:1}
+.chart-y-labels,.chart-x-label{fill:#c4cbce;font:11px 'DM Sans';text-anchor:middle}
+.chart-y-labels{text-anchor:start}
+.chart-x-label tspan{fill:#aab3b7}
+.chart-line-force,.chart-line-run{fill:none;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.chart-line-force{stroke:#f2f4f4}.chart-line-run{stroke:#b8df36}
+.chart-dots-force{fill:#f4f5f5}.chart-dots-run{fill:#b8df36}
+.home-chart-empty{text-align:center;color:#899398;font-size:10px;margin:0 0 5px}
+.home-achievements-section{margin:0 0 20px}
+.home-achievements-section .home-section-head{margin:0 3px 12px}
+.home-text-link{border:0;background:transparent;color:#d6dcde;font-size:10px;white-space:nowrap;padding:5px}
+.home-achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.achievement-card{position:relative;overflow:hidden;min-height:132px;padding:15px 10px 12px;border:1px solid #42484c;border-radius:15px;background:linear-gradient(145deg,#202426,#0c0e0f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;box-shadow:inset 0 1px #ffffff0b}
+.achievement-card:after{content:"";position:absolute;bottom:-12px;left:-8px;right:-8px;height:18px;background:repeating-linear-gradient(135deg,#aeb6ba 0 3px,#343a3d 3px 6px);opacity:.23;transform:skewY(-3deg)}
+.achievement-check{position:absolute;right:8px;top:8px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#292f32;border:1px solid #60686c;color:#b7c0c3;font-size:10px}
+.achievement-card.is-earned .achievement-check{background:#b8df36;color:#111;border-color:#b8df36}
+.achievement-icon{font-size:25px;color:#d7dcde;text-shadow:0 2px 9px #fff3}
+.achievement-card b{font-size:13px;color:#f2f4f4}
+.achievement-card small{font-size:9px;color:#b0b8bb}
+.achievement-progress{width:70%;height:3px;background:#343a3d;border-radius:8px;margin-top:4px;overflow:hidden}
+.achievement-progress i{display:block;height:100%;background:#b8df36}
+.home-next-panel{padding:18px 20px;margin-bottom:15px}
+.home-next-content{display:grid;grid-template-columns:160px 1fr;gap:18px;margin-top:14px;padding-top:13px;border-top:1px solid #343a3d}
+.home-next-art{min-height:128px;border-radius:11px;display:grid;place-items:center;align-content:center;gap:3px;background:radial-gradient(ellipse at 50% 40%,#87909566,transparent 58%),linear-gradient(145deg,#303639,#0a0c0d);border:1px solid #4a5155;position:relative;overflow:hidden}
+.home-next-art:before{content:"";position:absolute;width:130px;height:130px;border:8px solid #aab1b4;border-radius:50%;opacity:.16;transform:rotate(-28deg)}
+.home-next-art span{font:900 70px 'Barlow Condensed';color:#d9dfe1;text-shadow:0 3px 14px #000}
+.home-next-art small{font-size:8px;letter-spacing:3px;color:#d0d6d8}
+.home-next-info{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.home-next-info>b{font-size:18px;color:#f5f6f6}
+.home-next-info>span{font-size:11px;color:#b4bdc1}
+.home-next-meta{display:flex;flex-wrap:wrap;gap:13px;margin:4px 0 5px}
+.home-next-meta small{font-size:9px;color:#c1c8cb}
+.home-start-btn{width:100%;max-width:480px;min-height:42px}
+.home-recommendation{font-size:9px;color:#a8b1b5;margin:12px 0 0;padding-top:10px;border-top:1px solid #30373a}
+.home-modality-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:18px}
+.home-modality-strip button{display:grid;justify-items:center;gap:4px;padding:13px 6px;border:1px solid #343b3f;border-radius:12px;background:linear-gradient(145deg,#181d20,#0a0c0d);color:#e7ebec}
+.home-modality-strip b{font-size:20px;color:#b8df36}.home-modality-strip span{font-size:10px;font-weight:700}.home-modality-strip small{font-size:8px;color:#98a3a8}
+.page-visual-head{background-image:linear-gradient(90deg,#080a0bec 0%,#080a0b9c 60%,#080a0b20),url('./assets/hero-athlete.svg');background-size:cover,auto 160%;background-position:center,right 16% center}
+.page-visual-head img{mix-blend-mode:screen;filter:grayscale(1) brightness(1.3) contrast(1.12)}
+.sidebar .brand img{mix-blend-mode:screen;filter:grayscale(1) brightness(1.25) contrast(1.1)}
+/* All modules share the reference visual system without changing their workflows */
+.panel,.station,.exercise-card,.quick-link,.overview-modality-card{border-color:#363d40;background:linear-gradient(145deg,#1b2022,#0b0d0e 80%);box-shadow:inset 0 1px #ffffff09,0 12px 30px #0006}
+.btn.primary{background:linear-gradient(135deg,#e9ebeb,#858d91);color:#080a0b;border:1px solid #c5cbce;box-shadow:inset 0 1px #fff8}
+.btn.ghost,.tab{border-color:#454d51;background:linear-gradient(145deg,#202527,#101315);color:#e4e8e9}
+@media(max-width:720px){
+ .home-hero-reference{min-height:285px;padding:15px 15px 20px;margin:0 -2px 12px;border-radius:15px;background-position:63% center;background-size:auto 112%}
+ .home-hero-shade{background:linear-gradient(90deg,#050607f5 0%,#050607d9 34%,#05060755 72%,#05060720 100%),linear-gradient(0deg,#050607b8,transparent 55%)}
+ .home-hero-brand img{width:185px;height:48px}
+ .home-hero-user{width:37px;height:37px}
+ .home-hero-copy{margin-top:28px;max-width:78%}
+ .home-hero-kicker{font-size:6px;letter-spacing:1.5px}
+ .home-hero-copy h2{font-size:34px;letter-spacing:-1px;margin-top:9px}
+ .home-hero-copy p{font-size:16px;margin-bottom:14px}
+ .home-date-chip{font-size:9px;padding:8px 10px;max-width:100%}
+ .home-performance-card{grid-template-columns:1.15fr .85fr;gap:10px;padding:15px 13px;border-radius:15px}
+ .home-goal-block{padding-right:8px}
+ .home-stat-label{font-size:10px}
+ .home-goal-block>strong{font-size:48px}
+ .home-progress{height:8px;margin:10px 0 6px}
+ .home-goal-foot{font-size:8px}
+ .home-ring-block{min-height:130px;border-right:0}
+ .home-ring{width:108px;height:108px}
+ .home-ring b{font-size:29px}
+ .home-quick-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-top:12px;border-top:1px solid #3a4144}
+ .home-quick-stats>div{grid-template-columns:1fr;gap:3px;text-align:center}
+ .home-quick-stats>div>span{grid-row:auto;font-size:17px}
+ .home-quick-stats b{font-size:11px}
+ .home-quick-stats small{font-size:8px}
+ .home-chart-panel{padding:14px 11px 10px;margin-bottom:17px}
+ .home-section-head h3{font-size:14px}
+ .home-section-head small{font-size:8px}
+ .home-section-icon{font-size:20px}
+ .home-period{font-size:8px;padding:7px 8px}
+ .home-chart-legend{font-size:8px;gap:14px;margin-top:10px}
+ .home-progress-chart{margin-top:0}
+ .chart-y-labels,.chart-x-label{font-size:10px}
+ .home-achievements-section .home-section-head{margin-bottom:9px}
+ .home-achievement-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .achievement-card{min-height:105px;padding:12px 3px 10px;border-radius:11px;gap:4px}
+ .achievement-icon{font-size:20px}
+ .achievement-card b{font-size:10px}
+ .achievement-card small{font-size:7px}
+ .achievement-check{width:16px;height:16px;right:5px;top:5px;font-size:8px}
+ .achievement-progress{width:72%;height:2px}
+ .home-next-panel{padding:14px 12px}
+ .home-next-content{grid-template-columns:108px 1fr;gap:10px;margin-top:10px}
+ .home-next-art{min-height:126px}
+ .home-next-art span{font-size:52px}
+ .home-next-info>b{font-size:14px}
+ .home-next-info>span{font-size:9px}
+ .home-next-meta{gap:6px}
+ .home-next-meta small{font-size:7px}
+ .home-start-btn{font-size:10px;min-height:38px;padding:8px}
+ .home-recommendation{font-size:8px;line-height:1.45}
+ .home-modality-strip{gap:6px}
+ .home-modality-strip button{padding:10px 3px}
+ .home-modality-strip span{font-size:8px}
+ .home-modality-strip small{font-size:7px}
+ .page-visual-head{background-position:center,right 8% center}
+}
+@media(max-width:390px){
+ .home-hero-reference{min-height:265px;background-position:60% center}
+ .home-hero-copy h2{font-size:31px}
+ .home-performance-card{padding:12px 10px}
+ .home-goal-block>strong{font-size:43px}
+ .home-ring{width:96px;height:96px}
+ .home-next-content{grid-template-columns:92px 1fr}
+ .home-next-meta{gap:4px}
+}
