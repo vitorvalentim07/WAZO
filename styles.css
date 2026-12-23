@@ -376,3 +376,16 @@ body{background:#050607;color:#f4f5f5}
  .home-next-content{grid-template-columns:92px 1fr}
  .home-next-meta{gap:4px}
 }
+
+@media(max-width:720px){
+ .home-page .topbar{display:none}
+ .page-visual-head img{display:none}
+ .topbar-heading{grid-template-columns:1fr;grid-template-rows:auto auto}
+ .topbar-heading .mobile-brand-logo{width:128px;height:36px}
+ .topbar-heading .eyebrow{font-size:7px}
+ .topbar-heading h1{grid-column:1;grid-row:3;text-align:left;max-width:none;font-size:19px;margin-top:2px}
+ .top-actions .icon-btn{width:34px;height:34px}
+}
+@media(min-width:721px){
+ .home-hero-reference{background-size:auto 135%;background-position:right 20% center}
+}
