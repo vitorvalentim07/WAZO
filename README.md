@@ -1,26 +1,45 @@
-# WAZO Training System
+# WAZO V2 — Performance System
 
-Aplicativo web progressivo (PWA) em português, pronto para publicação no GitHub Pages.
+Aplicação web responsiva e instalável (PWA), com armazenamento local no navegador.
 
-## Publicar usando o iPhone
-1. Baixe e extraia `WAZO_GITHUB_PAGES.zip` no app Arquivos.
-2. No GitHub, crie um repositório público chamado `wazo`.
-3. Toque em **Add file → Upload files** e envie os arquivos que estão dentro da pasta `WAZO_APP` (index.html, manifest.json, sw.js, ícones e README).
-4. Faça o commit.
-5. Abra **Settings → Pages** do repositório.
-6. Em Build and deployment, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`, e salve.
-7. Aguarde o GitHub publicar e abra `https://SEU-USUARIO.github.io/wazo/` no Safari.
-8. No Safari: Compartilhar → Adicionar à Tela de Início.
+## Executar localmente
+A forma mais simples é servir esta pasta com um servidor HTTP:
 
-## Recursos
-- Treinos de musculação A/B/C com cargas editáveis e marcação de exercícios.
+```bash
+python -m http.server 8000
+```
+
+Abra `http://localhost:8000`.
+
+Também pode publicar o conteúdo desta pasta no GitHub Pages. Mantenha `index.html` na raiz publicada.
+
+## Funcionalidades incluídas
+- Painel inicial com indicadores derivados dos registros.
+- Perfil editável.
+- Fichas A/B/C editáveis e criação de fichas.
+- Registro de sessões, exercícios realizados, duração, RPE e observações.
 - Cronômetro de descanso.
-- Seções de CrossFit, HYROX e corrida com propostas iniciais leves.
-- Registro de peso, cintura e histórico de sessões.
-- Exportação e importação de backup JSON.
-- Interface responsiva, modo instalado e cache offline após primeira visita.
+- Biblioteca pesquisável com grupos musculares, equipamentos e alternativas.
+- Introdução às oito estações HYROX com orientação e alternativas não oficiais.
+- WAZO Adaptive Training com recomendações baseadas nos dados disponíveis e aprovação/rejeição manual.
+- Registro de peso e medidas com gráfico de evolução.
+- Registro de refeições, água, sono, fadiga e desconforto.
+- Backup e restauração JSON.
+- PWA com cache básico para uso após a primeira visita.
 
-Os dados ficam neste dispositivo/navegador (localStorage). Exporte backups regularmente. O app não sincroniza automaticamente entre dispositivos.
+## Limitações importantes desta entrega
+- Dados ficam no `localStorage` do navegador e não sincronizam entre dispositivos.
+- Não há autenticação, backend ou banco remoto configurado.
+- Não há integração de vídeos externos, sensores, wearables ou notificações push.
+- O Adaptive Training oferece regras transparentes e conservadoras, não diagnóstico nem prescrição clínica.
+- As alternativas HYROX são exercícios de preparação e não equivalem às estações oficiais de competição.
+- O conteúdo não substitui orientação individual de profissional de educação física ou saúde.
 
-## Nota de treino
-As cargas são referências iniciais, não prescrições. Ajuste conforme equipamento, técnica e esforço percebido. Interrompa se houver dor, tontura ou mal-estar. O plano é uma estrutura inicial e não substitui avaliação profissional.
+## Próximas etapas para operação multi-dispositivo
+Configurar Supabase (Auth + Postgres + Row Level Security), variáveis de ambiente e políticas de privacidade; validar autenticação, sincronização, backups remotos e recuperação de conta antes de abrir o acesso a múltiplos usuários.
+
+## Publicação no GitHub Pages
+1. Extraia o ZIP.
+2. Envie os arquivos e pastas para a raiz do repositório do site.
+3. Em Settings → Pages, selecione a branch e a pasta raiz.
+4. Aguarde o deploy e teste o endereço publicado em celular e desktop.
