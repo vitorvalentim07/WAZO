@@ -451,3 +451,29 @@ body{background:#050607;color:#f4f5f5}
   .page-visual-head{background-position:center,70% center !important}
   .run-hero{background-position:center,65% center !important}
 }
+
+
+
+/* WAZO visual finish — biblioteca ilustrada e fotografia responsiva */
+.exercise-visual-wrap{height:164px;min-height:164px;position:relative;overflow:hidden;background:linear-gradient(145deg,#20282c,#0a0d0f);border-bottom:1px solid #333d42}
+.exercise-visual{width:100%;height:100%;display:block;object-fit:contain;padding:8px;transition:transform .35s ease}
+.exercise-card:hover .exercise-visual{transform:scale(1.045)}
+.exercise-card-body{display:flex;flex:1;flex-direction:column;gap:11px;padding:14px}
+.exercise-card-title{display:grid;gap:5px}
+.exercise-card-title b{font-size:13px;line-height:1.35;color:#f0f3f4}
+.exercise-card-title small{font-size:10px;color:#a3afb4}
+.exercise-card-meta{display:grid;gap:5px;color:#929da2;font-size:9px;line-height:1.45}
+.exercise-demo-btn{align-self:flex-start;margin-top:auto}
+#exerciseList{align-items:stretch}
+#exerciseList .exercise-card{min-height:300px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px}
+.tabs .tab{white-space:nowrap}
+@media(max-width:600px){
+  .exercise-visual-wrap{height:142px;min-height:142px}
+  #exerciseList{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #exerciseList .exercise-card{min-height:285px}
+  .exercise-card-body{padding:10px;gap:8px}
+  .exercise-card-title b{font-size:11px}
+  .exercise-card-meta{font-size:8px}
+  .exercise-demo-btn{font-size:8px;padding:8px}
+}
