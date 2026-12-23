@@ -86,3 +86,32 @@
     if(e.target.id==='exerciseSearch'){const q=e.target.value.toLowerCase();document.querySelectorAll('.exercise-card').forEach(c=>c.style.display=c.dataset.search.includes(q)?'':'none');}
   });
 })();
+
+/* WAZO V2.2 — acabamento visual e histórico detalhado */
+(function(){
+  const baseDemo = (name) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(name + ' execução correta demonstração');
+  document.addEventListener('click', (ev) => {
+    const button = ev.target.closest('[data-demo]');
+    if (!button) return;
+    const name = decodeURIComponent(button.dataset.demo);
+    window.open(baseDemo(name), '_blank', 'noopener,noreferrer');
+  });
+  const oldWorkoutView = views.treino;
+  views.treino = function(){
+    let html = oldWorkoutView();
+    const history = state.sessions.slice(0,8).map(session => {
+      const details = (session.exerciseSets || []).map(ex => {
+        const sets = (ex.sets || []).map(s => `S${s.set}: ${s.reps} reps · ${s.weight} kg`).join('  |  ');
+        return `<div class="saved-set"><b>${esc(ex.name)}</b><small>${esc(sets || 'Sem carga registrada')}</small></div>`;
+      }).join('');
+      return `<article class="saved-session"><div class="history-row"><div class="row-main"><b>${esc(session.name)}</b><small>${dateBR(session.date)} · ${session.duration || '—'} min · RPE ${session.rpe || '—'}</small></div><span class="tag lime-tag">${session.exercises?.length || 0} exercícios</span></div>${details ? '<div class="saved-sets">' + details + '</div>' : ''}</article>`;
+    }).join('');
+    const target = [...document.querySelectorAll('.panel')].find(p => p.textContent.includes('HISTÓRICO DE SESSÕES'));
+    if (target && state.sessions.length) {
+      const body = target.querySelector('.history-row')?.parentElement || target;
+      body.innerHTML = history;
+    }
+    return html;
+  };
+  document.addEventListener('DOMContentLoaded',()=>{});
+})();
