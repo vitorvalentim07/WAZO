@@ -29,7 +29,13 @@ function viewsInicio(){
   const fmtDelta=delta===null?'Sem comparação':(delta>0?'+':'')+delta.toFixed(1)+' kg desde a medição anterior';
   const dayLabels=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
   const bars=dayLabels.map((d,i)=>{const day=new Date(monday);day.setDate(monday.getDate()+i);const iso=day.toISOString().slice(0,10);const n=weekSessions.filter(s=>s.date===iso).length;return '<div class="week-day"><div class="week-bar-track"><span style="height:'+(n?100:8)+'%;opacity:'+(n?1:.25)+'"></span></div><small>'+d+'</small><b>'+(n||'·')+'</b></div>'}).join('');
-  const next=state.workouts[0];
+  let next=state.workouts[0];
+  if(state.workouts.length>1&&state.sessions[0]?.name){const idx=state.workouts.findIndex(w=>w.name===state.sessions[0].name||w.id===state.sessions[0].id);if(idx>=0)next=state.workouts[(idx+1)%state.workouts.length]}
+  const latestRecovery=state.recovery?.at(-1);
+  const recoveryAlert=latestRecovery?.pain==='Sim'?'Você registrou dor ou desconforto. Priorize recuperação e evite movimentos dolorosos.':latestRecovery&&Number(latestRecovery.sleep)<6?'Seu último registro indica sono abaixo de 6 horas. Considere uma sessão leve.':'';
+  const runs=Array.isArray(state.runs)?state.runs:[];
+  const weekRuns=runs.filter(r=>{const d=new Date((r.date||today())+'T12:00:00');return d>=monday&&d<sunday});
+  const modalityHtml=[['MUSCULAÇÃO','Força e desenvolvimento muscular',state.sessions.length,weekSessions.length,'treino','▥'],['RUNNING','Corrida e resistência aeróbica',runs.length,weekRuns.length,'corrida','⌁'],['HYROX','Estações e condicionamento híbrido',0,0,'modalidades','◎'],['FUNCIONAL','Mobilidade e condicionamento',0,0,'modalidades','◇']].map((m,i)=>'<button class="overview-modality-card" data-page="'+m[4]+'"><span class="overview-modality-symbol">'+m[5]+'</span><span class="overview-modality-title">'+m[0]+'</span><span class="overview-modality-desc">'+m[1]+'</span><span class="overview-modality-bottom"><b>'+m[2]+'</b><small>'+(i<2?(i===0?'sessões':'corridas')+' no histórico':'módulo disponível')+'</small><em>'+(i<2?'+'+m[3]+' ESTA SEMANA':'EM PREPARAÇÃO')+'</em></span></button>').join('');
   const workoutCards=state.workouts.slice(0,3).map(w=>'<article class="dash-workout"><div class="dash-workout-mark">W</div><div class="row-main"><b>'+esc(w.name)+'</b><small>'+esc(w.focus)+' · '+w.items.length+' exercícios</small></div><button class="btn ghost" data-action="start-workout" data-id="'+esc(w.id)+'">INICIAR ↗</button></article>').join('');
   return `
   <section class="overview-hero">
@@ -47,6 +53,8 @@ function viewsInicio(){
     <article class="panel overview-metric"><span class="overview-icon">▦</span><small>SESSÕES CONCLUÍDAS</small><strong>${state.sessions.length}</strong><span>Desde o primeiro registro</span></article>
     <article class="panel overview-metric"><span class="overview-icon">◎</span><small>CONSISTÊNCIA SEMANAL</small><strong>${pct}<i>%</i></strong><span>${count} de ${goal} sessões planejadas</span></article>
   </div>
+  <div class="overview-section-heading"><div><div class="eyebrow">VISÃO UNIFICADA</div><h3>Suas modalidades</h3></div><span class="muted small">Indicadores atualizados com seus registros</span></div>
+  <div class="overview-modality-grid">${modalityHtml}</div>
   <div class="overview-columns">
     <section class="panel overview-activity">
       <div class="panel-head"><div><div class="eyebrow">REGULARIDADE</div><div class="panel-title">Sua semana de treino</div></div><span class="tag">${count}/${goal} concluídos</span></div>
@@ -55,8 +63,8 @@ function viewsInicio(){
       <p class="muted small">A meta considera suas sessões registradas de segunda a domingo. Dias sem registro não são contabilizados como treino.</p>
     </section>
     <section class="panel overview-focus">
-      <div class="eyebrow">PRÓXIMA SESSÃO</div><div class="focus-title">${esc(next?.name||'Monte sua primeira ficha')}</div>
-      <p class="muted small">${esc(next?.focus||'Crie uma rotina para começar a acompanhar sua evolução.')}</p>
+      <div class="eyebrow">PRÓXIMO PASSO RECOMENDADO</div><div class="focus-title">${esc(next?.name||'Monte sua primeira ficha')}</div>
+      <p class="muted small">${esc(recoveryAlert||next?.focus||'Crie uma rotina para começar a acompanhar sua evolução.')}</p>
       <div class="focus-detail"><span>EXERCÍCIOS</span><b>${next?.items.length||0}</b></div>
       <button class="btn primary" data-action="start-workout" data-id="${esc(next?.id||'A')}">${next?'COMEÇAR AGORA':'ABRIR TREINAMENTO'} ↗</button>
       <button class="btn ghost" data-page="treino">VER TODAS AS FICHAS</button>
