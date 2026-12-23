@@ -121,3 +121,104 @@ body{background:radial-gradient(ellipse at 72% -12%,#252c30 0,transparent 42%),#
 .panel-head .eyebrow,.eyebrow{color:#9ba6ac}
 input:focus,select:focus,textarea:focus{outline:1px solid #aeb7bc!important;border-color:#aeb7bc!important}
 .tag,.tab.active{border-color:#69747a;color:#e0e4e6;background:#252d31}
+
+/* WAZO MOBILE-FIRST VISUAL SYSTEM — supplied reference direction */
+:root{--lime:#b8df36;--wazo-accent:#b8df36;--wazo-silver:#d7dcdf;--wazo-black:#050607;--wazo-card:#101214;--wazo-stroke:#34383b}
+body{background:#050607;color:#f4f5f5}
+.app-shell{background:radial-gradient(ellipse at 50% 0%,#24282b 0%,#08090a 38%,#050607 75%)}
+.panel,.recipe-card,.station,.overview-modality-card,.quick-link{background:linear-gradient(145deg,#191b1d 0%,#0c0e0f 78%);border:1px solid #373b3e;box-shadow:inset 0 1px #ffffff08,0 12px 32px #0007}
+.panel{border-radius:16px}
+.btn.primary{background:linear-gradient(135deg,#e7e9e9,#858b8e);color:#08090a;border-color:#c8ccce}
+.btn.ghost,.tab{border-color:#414649;color:#e0e3e4;background:linear-gradient(145deg,#191c1e,#0c0e0f)}
+.nav-item.active,.bottom-nav button.active{color:var(--lime)}
+.nav-item.active i,.bottom-nav button.active span{color:var(--lime)}
+.status-dot{background:var(--lime);box-shadow:0 0 10px #b8df3680}
+.page-visual-head{position:relative;isolation:isolate;overflow:hidden;min-height:155px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 28px;margin:0 0 18px;border:1px solid #454b4e;border-radius:17px;background:linear-gradient(100deg,#222629 0%,#111416 58%,#070809 100%)}
+.page-visual-head:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(125deg,transparent 35%,#ffffff08 35.2%,transparent 36%,transparent 54%,#ffffff06 54.2%,transparent 55%)}
+.page-visual-head h2{font:900 clamp(29px,3.5vw,42px)/.98 'Barlow Condensed';margin:9px 0 7px;letter-spacing:.3px}
+.page-visual-head p{font-size:11px;color:#b3bbbf;margin:0;max-width:420px}
+.page-visual-head img{width:min(36%,330px);max-height:90px;object-fit:contain;opacity:.82;mix-blend-mode:screen;filter:grayscale(1) contrast(1.12)}
+.mobile-brand-logo{display:none}
+.hero,.run-hero{position:relative;overflow:hidden;border-color:#4b5155;background:radial-gradient(ellipse at 83% 30%,#ffffff12,transparent 37%),linear-gradient(115deg,#22272a,#101416 67%,#070809)}
+.hero:before,.run-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 42%,#ffffff07 42.2%,transparent 43%,transparent 63%,#ffffff05 63.2%,transparent 64%);pointer-events:none}
+.hero h2,.run-hero h2{font-size:clamp(32px,4vw,49px);letter-spacing:.2px}
+.metric,.overview-metric,.run-metrics .panel{background:linear-gradient(145deg,#1c2022,#0c0e10);border-color:#343a3d;border-radius:14px}
+.metric-value,.overview-metric>strong{color:#f5f6f6}
+.progress span{background:linear-gradient(90deg,#a7cf2d,#d0ee62)}
+.tab.active,.tag.lime-tag{background:#242d14;border-color:#6e8730;color:#c7e95c}
+.exercise-card{min-height:150px;display:flex;flex-direction:column;justify-content:space-between;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#222629,#0b0d0e)}
+.exercise-card .exercise-thumb{width:100%;height:76px;background:radial-gradient(ellipse at 50% 35%,#68717755,transparent 62%),linear-gradient(135deg,#24292c,#0b0d0e);border:1px solid #363c40;color:#dce0e1;font-size:29px}
+.exercise-card .workout-row{border:0}
+.exercise-card .btn{padding:7px 9px}
+.module-link{position:relative;text-align:left;display:grid;gap:8px;color:#f2f4f4;cursor:pointer}
+.module-link b{font:800 21px 'Barlow Condensed';letter-spacing:.5px}
+.module-link small{font-size:10px;color:#a5afb4}
+.module-arrow{position:absolute;right:18px;bottom:18px;color:var(--lime);font-size:19px}
+.station{min-height:130px}
+.run-live{background:linear-gradient(145deg,#1c2225,#090b0c)}
+.run-live-grid>div{background:linear-gradient(145deg,#202629,#0b0e0f);border-color:#3b4246}
+.overview-hero-elite{background:radial-gradient(ellipse at 79% 40%,#ffffff10,transparent 37%),linear-gradient(110deg,#252a2d,#111517 62%,#060708)}
+.overview-hero-visual .overview-week-ring{background:conic-gradient(var(--lime) var(--progress),#3b4145 var(--progress))}
+.overview-hero-visual .overview-week-ring:before{background:#101315}
+.overview-icon,.overview-modality-symbol{color:var(--lime)}
+.overview-modality-card{border-radius:14px}
+.week-bar-track span{background:linear-gradient(180deg,#d5ed73,#9cbd35)}
+/* Mobile layout follows the supplied five-tab WAZO app reference */
+@media(max-width:720px){
+ .topbar{height:auto;min-height:70px;padding:10px 15px;background:#080a0b;border-bottom:1px solid #292e31}
+ .topbar-heading{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+ .mobile-brand-logo{display:block;grid-column:1;grid-row:1;width:118px;height:34px;object-fit:contain;object-position:left center;mix-blend-mode:screen;filter:grayscale(1)}
+ .topbar-heading .eyebrow{grid-column:1;grid-row:2;font-size:7px;margin-top:3px}
+ .topbar-heading h1{grid-column:2;grid-row:1/3;font-size:20px;text-align:right;margin:0;max-width:130px}
+ .top-actions .avatar{display:none}
+ .content{padding:13px 12px 28px}
+ .page-visual-head{min-height:130px;padding:19px 17px;margin-bottom:13px;border-radius:15px}
+ .page-visual-head h2{font-size:31px;max-width:250px}
+ .page-visual-head p{font-size:10px;max-width:245px}
+ .page-visual-head img{width:34%;max-height:60px;position:absolute;right:12px;bottom:12px;opacity:.38}
+ .grid-4,.grid-3,.grid-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .panel{padding:13px;border-radius:14px}
+ .hero,.run-hero{padding:20px 17px;border-radius:15px;min-height:175px}
+ .hero h2,.run-hero h2{font-size:34px}
+ .hero p,.run-hero p{max-width:250px}
+ .run-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .overview-hero-elite{padding:20px 16px;min-height:0}
+ .overview-hero-elite .overview-hero-copy{max-width:100%}
+ .overview-hero-elite h2{font-size:34px;max-width:290px}
+ .overview-hero-proof{display:none}
+ .overview-hero-visual{min-height:125px}
+ .overview-brand-art{width:68%;max-height:100px;left:0;top:3px;opacity:.55}
+ .overview-hero-visual .overview-week-ring{width:90px;height:90px;right:0;bottom:0}
+ .overview-metrics-elite{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview-metrics-elite .overview-metric{min-height:112px;padding:12px}
+ .overview-metrics-elite .overview-metric>strong{font-size:30px}
+ .overview-modality-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .overview-modality-card{min-height:148px;padding:12px}
+ .overview-modality-title{font-size:17px}
+ .overview-columns{grid-template-columns:1fr}
+ .overview-quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;left:0;right:0;bottom:0;padding:7px 4px max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#151819f5,#080a0bf8);border-top:1px solid #383e41;backdrop-filter:blur(18px);box-shadow:0 -12px 35px #0009}
+ .bottom-nav button{font-size:9px;gap:4px;align-content:center;min-height:44px;color:#b4bdc1}
+ .bottom-nav button span{font-size:19px;line-height:1.1}
+ .bottom-nav button.active{color:var(--lime);font-weight:700}
+ .main{padding-bottom:76px}
+ .exercise-card{min-height:145px;padding:9px}
+ .exercise-card .exercise-thumb{height:67px}
+ .exercise-card .workout-row{gap:7px}
+ .exercise-card .row-main b{font-size:10px}
+ .station-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .run-live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .run-live-controls{flex-direction:row;flex-wrap:wrap}
+ .table{display:block;overflow-x:auto}
+ .overview-section-heading{margin-top:19px}
+ .overview-section-heading h3{font-size:23px}
+}
+@media(max-width:390px){
+ .content{padding-left:10px;padding-right:10px}
+ .grid-4,.grid-3,.grid-2{gap:7px}
+ .overview-hero-elite h2{font-size:30px}
+ .overview-metrics-elite .overview-metric>strong{font-size:27px}
+ .overview-metric>small{font-size:8px}
+ .overview-modality-card{padding:10px}
+ .page-visual-head img{width:30%}
+}
