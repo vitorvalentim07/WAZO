@@ -191,6 +191,78 @@
     const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#20292d"/><stop offset="1" stop-color="#080b0d"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#aab8bd" stroke-opacity=".07"/></pattern><marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#c5ed42" stroke-width="1.2"/></marker></defs><rect width="480" height="260" rx="16" fill="url(#bg)"/><rect width="480" height="260" rx="16" fill="url(#grid)"/><circle cx="142" cy="124" r="86" fill="#c5ed42" opacity=".045"/><g fill="none" stroke="#dce3e5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="125" cy="60" r="17" fill="#dce3e5" stroke="none"/><path d="'+body+'" stroke-width="11"/>'+equipment+'</g><path d="'+arrow+'" fill="none" stroke="#c5ed42" stroke-width="3" stroke-linecap="round" marker-end="url(#arr)"/><circle cx="145" cy="116" r="13" fill="#c5ed42" opacity=".22"/><circle cx="145" cy="116" r="5" fill="#c5ed42"/><path d="M260 70 H445" stroke="#657176"/><text x="265" y="58" fill="#c5ed42" font-family="Arial" font-size="11" font-weight="700" letter-spacing="2">'+label+'</text><text x="265" y="98" fill="#f0f4f5" font-family="Arial" font-size="15" font-weight="700">'+safeName+'</text><text x="265" y="123" fill="#aab7bb" font-family="Arial" font-size="10">MOVIMENTO DEMONSTRATIVO</text><path d="M265 143 H435" stroke="#465257"/><circle cx="272" cy="165" r="4" fill="#c5ed42"/><text x="284" y="169" fill="#d5dddf" font-family="Arial" font-size="10">'+safeMuscle+'</text><text x="265" y="202" fill="#849196" font-family="Arial" font-size="9">ILUSTRACAO VETORIAL WAZO</text></svg>';
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   }
+  function wazoExerciseImage(name){
+    const n=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const rules=[
+      [/supino reto|supino com barra|bench press/,'bench-press'],
+      [/supino inclinado|incline press/,'incline-bench-press'],
+      [/supino declinado|decline press/,'decline-bench-press'],
+      [/supino com halter|chest press com halter/,'dumbbell-chest-press'],
+      [/crucifixo na maquina|peck deck|voador/,'pec-deck'],
+      [/crucifixo com halter|fly com halter/,'dumbbell-fly'],
+      [/crossover|cabo cruzado/,'cable-crossover'],
+      [/flexao de bracos|flexao de peito|push up/,'push-up'],
+      [/puxada alta|puxada aberta|pulldown|puxada neutra/,'lat-pulldown'],
+      [/barra fixa|pull up/,'pull-up'],
+      [/remada curvada|remada com barra/,'bent-over-row'],
+      [/remada unilateral|remada serrote|remada com halter/,'dumbbell-row'],
+      [/remada baixa|remada sentada|seated row/,'seated-cable-row'],
+      [/remada cavalinho|t bar row/,'t-bar-row'],
+      [/face pull/,'face-pulls'],
+      [/pullover/,'dumbbell-pullover'],
+      [/rosca direta|rosca com barra/,'barbell-curl'],
+      [/rosca alternada|rosca com halter|rosca biceps/,'biceps-curl'],
+      [/rosca martelo|hammer curl/,'hammer-curls'],
+      [/rosca scott|rosca preacher/,'preacher-curl'],
+      [/triceps na polia|triceps pulley|triceps corda|triceps pushdown/,'tricep-pushdowns'],
+      [/triceps testa|skull crusher/,'skull-crushers'],
+      [/triceps frances|extensao acima da cabeca/,'overhead-triceps-extension'],
+      [/triceps coice/,'dumbbell-kickback'],
+      [/elevacao lateral|lateral raise/,'lateral-raises'],
+      [/elevacao frontal|front raise/,'front-raises'],
+      [/desenvolvimento arnold|arnold press/,'arnold-press'],
+      [/desenvolvimento com halter|desenvolvimento sentado/,'dumbbell-shoulder-press'],
+      [/desenvolvimento militar|overhead press/,'overhead-press'],
+      [/agachamento livre|agachamento com barra|back squat/,'squat'],
+      [/agachamento frontal|front squat/,'front-squat'],
+      [/agachamento goblet/,'goblet-squat'],
+      [/agachamento sumo/,'sumo-squat'],
+      [/agachamento hack|hack squat/,'hack-squat'],
+      [/agachamento bulgaro|bulgarian split/,'bulgarian-split-squat'],
+      [/leg press|prensa de pernas/,'leg-press'],
+      [/cadeira extensora|extensao de joelho|leg extension/,'leg-extension'],
+      [/mesa flexora|cadeira flexora|flexora deitada|leg curl/,'leg-curl'],
+      [/stiff|levantamento terra romeno|terra romeno|romanian deadlift/,'romanian-deadlift'],
+      [/levantamento terra|deadlift/,'deadlift'],
+      [/eleva[cç][aã]o pelvica|hip thrust|impulso de quadril/,'hip-thrusts'],
+      [/cadeira abdutora|abducao de quadril/,'hip-abduction-machine'],
+      [/cadeira adutora|aducao de quadril/,'hip-adduction-machine'],
+      [/panturrilha sentado/,'seated-calf-raise'],
+      [/panturrilha em pe|elevacao de panturrilha/,'calf-raises'],
+      [/cadeira romana|back extension|extensao lombar/,'back-extensions'],
+      [/prancha lateral|side plank/,'side-plank'],
+      [/prancha|plank/,'plank'],
+      [/abdominal bicicleta/,'bicycle-crunch'],
+      [/abdominal crunch|crunch/,'crunches'],
+      [/abdominal infra|elevacao de pernas|leg raise/,'leg-raises'],
+      [/dead bug/,'dead-bug'],
+      [/russian twist|rotacao russa/,'russian-twists'],
+      [/burpee/,'burpees'],
+      [/polichinelo|jumping jack/,'jumping-jacks'],
+      [/corda|jump rope/,'jump-rope'],
+      [/corrida na esteira|esteira|treadmill/,'treadmill-run'],
+      [/bicicleta ergometrica|bike|spinning/,'stationary-bike'],
+      [/transport|eliptico|elliptical/,'elliptical'],
+      [/remo ergometro|remador|rowing machine/,'rowing-machine'],
+      [/ski erg|ski machine/,'ski-machine'],
+      [/mobilidade de quadril|90 90/,'ninety-ninety-hip-stretch'],
+      [/gato vaca|cat cow/,'cat-cow'],
+      [/alongamento borboleta/,'butterfly-stretch'],
+      [/postura da crianca/,'childs-pose']
+    ];
+    for(const [re,id] of rules) if(re.test(n)) return 'https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/'+id+'/start.webp';
+    return '';
+  }
   views.biblioteca=function(){
     const groups=['Todos','Peito','Costas','Pernas e glúteos','Ombros','Braços','Cardio','CrossFit e funcional','HYROX','Mobilidade e recuperação'];
     const cards=exercises.map(x=>{
@@ -198,9 +270,9 @@
       const hay=[...x,category].join(' ').toLowerCase();
       const muscle=String(x[1]||'').toLowerCase();
       const kind=/mobilidade|alongamento|respiração|recuperação/.test((x[0]+' '+muscle).toLowerCase())?'conditioning':/peito|peitoral/.test(muscle)?'chest':/costas|dorsais/.test(muscle)?'back':/ombro|deltoide/.test(muscle)?'shoulders':/bíceps|tríceps|braquial/.test(muscle)?'arms':/cardio|corrida|cardiorrespiratório|hyrox/.test(muscle+' '+x[0].toLowerCase())?'conditioning':'legs';
-      const img=wazoExerciseArt(x[0],kind,x[1]);
+      const img=wazoExerciseImage(x[0])||'./assets/exercise-'+kind+'.svg';
       const fallback='./assets/exercise-'+kind+'.svg';
-      return '<article class="panel exercise-card" data-category="'+category+'" data-search="'+hay+'"><div class="exercise-visual-wrap"><img class="exercise-visual" src="'+img+'" alt="Ilustração demonstrativa de '+x[0]+' — '+x[1]+'" loading="lazy" onerror="this.onerror=null;this.src=&quot;'+fallback+'&quot;"><span class="exercise-visual-tag">'+category+'</span></div><div class="exercise-card-body"><div class="exercise-card-title"><b>'+x[0]+'</b><small>'+x[1]+'</small></div><div class="exercise-card-meta"><span>Equipamento: '+x[2]+'</span><span>Alternativa: '+x[3]+'</span></div><button class="btn ghost exercise-demo-btn" data-demo="'+encodeURIComponent(x[0])+'">VER DEMONSTRAÇÃO ↗</button></div></article>';
+      return '<article class="panel exercise-card" data-category="'+category+'" data-search="'+hay+'"><div class="exercise-visual-wrap"><img class="exercise-visual" src="'+img+'" alt="Demonstração de '+x[0]+' — '+x[1]+'" loading="lazy" onerror="this.onerror=null;this.src=&quot;'+fallback+'&quot;"><span class="exercise-visual-tag">'+category+'</span></div><div class="exercise-card-body"><div class="exercise-card-title"><b>'+x[0]+'</b><small>'+x[1]+'</small></div><div class="exercise-card-meta"><span>Equipamento: '+x[2]+'</span><span>Alternativa: '+x[3]+'</span></div><button class="btn ghost exercise-demo-btn" data-demo="'+encodeURIComponent(x[0])+'">VER DEMONSTRAÇÃO ↗</button></div></article>';
     }).join('');
     return '<div class="panel-head"><div><div class="eyebrow">MOVIMENTO COM QUALIDADE</div><div class="panel-title" style="font-size:23px">Biblioteca de exercícios</div><div class="muted small">'+exercises.length+' movimentos · filtros por grupo, busca e demonstrações.</div></div><input id="exerciseSearch" placeholder="Buscar exercício..." style="max-width:220px;background:#111719;border:1px solid #344047;color:white;padding:10px;border-radius:8px"></div><div class="tabs">'+groups.map(g=>'<button class="tab" data-exgroup="'+g+'">'+g+'</button>').join('')+'</div><div class="grid grid-2" id="exerciseList">'+cards+'</div>';
   };
