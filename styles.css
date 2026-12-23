@@ -484,20 +484,39 @@ body{background:#050607;color:#f4f5f5}
 .exercise-card:hover .exercise-visual{transform:scale(1.02)}
 
 
-/* WAZO — diversidade nas fotografias das interfaces */
+
+/* WAZO — identidade editorial cinematográfica: atletas negros, sem foco no rosto */
 .home-hero-reference,
 .overview-hero-elite{
-  background-image:linear-gradient(90deg,#050607f5 0%,#050607cf 34%,#05060730 100%),url("https://images.unsplash.com/photo-1649887974297-4be052375a67?auto=format&fit=crop&fm=jpg&q=82&w=1800") !important;
+  background-image:
+    linear-gradient(90deg,rgba(3,5,7,.96) 0%,rgba(3,5,7,.72) 38%,rgba(3,5,7,.18) 100%),
+    linear-gradient(0deg,rgba(3,5,7,.58),transparent 58%),
+    url("https://images.unsplash.com/photo-1657289174053-fc19f9fd9aab?auto=format&fit=crop&fm=jpg&q=88&w=1900") !important;
   background-size:cover !important;
-  background-position:center,68% 38% !important;
+  background-position:center,center,68% 48% !important;
 }
-.page-visual-head{
-  background-image:linear-gradient(90deg,#050607f2 0%,#050607b8 48%,#05060720 100%),url("https://images.unsplash.com/photo-1561402811-8cf986c35eec?auto=format&fit=crop&fm=jpg&q=82&w=1400") !important;
+.page-visual-head,
+.overview-modality-card:nth-child(1),
+.overview-modality-card:nth-child(3){
+  background-image:
+    linear-gradient(90deg,rgba(3,5,7,.94) 0%,rgba(3,5,7,.58) 48%,rgba(3,5,7,.12) 100%),
+    linear-gradient(0deg,rgba(3,5,7,.38),transparent 65%),
+    url("https://images.unsplash.com/photo-1561402811-8cf986c35eec?auto=format&fit=crop&fm=jpg&q=88&w=1500") !important;
   background-size:cover !important;
-  background-position:center,70% 34% !important;
+  background-position:center,center,70% 44% !important;
 }
-.run-hero{
-  background-image:linear-gradient(90deg,#050607ed 0%,#050607a8 50%,#05060718 100%),url("https://images.unsplash.com/photo-1711348247627-c091287dad7f?auto=format&fit=crop&fm=jpg&q=82&w=1400") !important;
+.run-hero,
+.overview-modality-card:nth-child(2),
+.overview-modality-card:nth-child(4){
+  background-image:
+    linear-gradient(90deg,rgba(3,5,7,.94) 0%,rgba(3,5,7,.55) 48%,rgba(3,5,7,.12) 100%),
+    linear-gradient(0deg,rgba(3,5,7,.4),transparent 65%),
+    url("https://images.unsplash.com/photo-1637651684506-07e16fcf7b06?auto=format&fit=crop&fm=jpg&q=88&w=1500") !important;
   background-size:cover !important;
-  background-position:center,68% center !important;
+  background-position:center,center,68% 42% !important;
+}
+.home-hero-reference,.overview-hero-elite,.page-visual-head,.run-hero,
+.overview-modality-card{
+  background-repeat:no-repeat !important;
+  filter:saturate(.78) contrast(1.12);
 }
