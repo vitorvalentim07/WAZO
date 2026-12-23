@@ -146,6 +146,21 @@
     ['Alongamento de panturrilha','Mobilidade · panturrilha','Parede','Mobilidade de tornozelo'],
     ['Respiração diafragmática','Recuperação · respiração','Colchonete','Respiração lenta sentado']
   ];
+
+  const finishingMoves = [
+    ['Agachamento com pausa goblet','Pernas · quadríceps · glúteos','Kettlebell','Agachamento livre controlado'],
+    ['Remada alta com elástico','Ombros · trapézio','Elástico','Face pull leve'],
+    ['Prancha com elevação alternada','Core · estabilidade','Colchonete','Bird dog'],
+    ['Ponte unilateral','Glúteos · posterior','Colchonete','Ponte bilateral'],
+    ['Mobilidade escapular na parede','Mobilidade · ombros','Parede','Deslizamento de braços na parede'],
+    ['Skipping baixo','Corrida · coordenação','Espaço livre','Marcha dinâmica'],
+    ['Drill de corrida A-skip','Corrida · técnica','Espaço livre','Marcha com elevação de joelhos'],
+    ['Agachamento lateral Cossack adaptado','Mobilidade · adutores · pernas','Peso corporal','Passada lateral curta'],
+    ['Remada curvada com barra','CrossFit · costas','Barra','Remada com halteres'],
+    ['Complexo leve de barra','CrossFit · corpo inteiro','Barra técnica','Sequência com bastão leve']
+  ];
+  finishingMoves.forEach(x => exercises.push(x));
+
   catalogExpansion.forEach(x => exercises.push(x));
 
   moreExercises.forEach(x=>exercises.push(x));
