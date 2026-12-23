@@ -67,3 +67,7 @@
 .wazo-auth-form .modal-actions{justify-content:flex-start}
 #wazoAuthMessage{min-height:18px;margin-top:10px}
 @media(max-width:600px){.wazo-cloud-panel .cloud-account{align-items:flex-start;flex-direction:column}.wazo-cloud-panel .cloud-account span{text-align:left}}
+
+/* Official WAZO identity */
+.sidebar .brand{display:block;padding:0 0 30px;margin:0 2px}
+.sidebar .brand img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
