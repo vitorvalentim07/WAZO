@@ -692,7 +692,7 @@ body{background:#050607;color:#f4f5f5}
 .recipe-details .recipe-prep{display:block}
 .recipe-details:not([open]) .recipe-prep{display:none}
 .recipe-details[open] .recipe-prep{display:block}
-.recipe-details>summary{min-height:44px}
+.recipe-details>summary{min-height:44px};cursor:pointer;user-select:none;position:relative;z-index:2;pointer-events:auto
 
 
 /* WAZO KITCHEN — editorial / modern concept */
