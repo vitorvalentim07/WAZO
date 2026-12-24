@@ -43,6 +43,7 @@
   };
   async function loadAccount(user){
     if(!user||hydrating)return;
+    let syncAfterLoad=false;
     hydrating=true;ready=false;currentUser=user;
     status('Carregando seus dados protegidos…','loading');
     try{
@@ -55,7 +56,7 @@
         ready=true;
         lastUserId=user.id;
         status('Edição em andamento · mantendo seus dados locais','info');
-        await push();
+        syncAfterLoad=true;
         return;
       }
       if(data&&data.data&&typeof data.data==='object'){
@@ -65,7 +66,7 @@
       }else{
         originalSave();
         ready=true;
-        await push();
+        syncAfterLoad=true;
       }
       ready=true;
       lastUserId=user.id;
@@ -73,7 +74,10 @@
     }catch(err){
       status('Não foi possível carregar a nuvem. Os dados locais foram preservados.','error');
       console.error('WAZO cloud load:',err);
-    }finally{hydrating=false;}
+    }finally{
+      hydrating=false;
+      if(syncAfterLoad){ready=true;schedule();}
+    }
   }
   async function authAction(action){
     const form=document.getElementById('wazoAuthForm');
