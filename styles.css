@@ -874,3 +874,7 @@ body{background:#050607;color:#f4f5f5}
 
 /* WAZO Nutrition shopping list */
 .shopping-list-panel{margin-top:18px}.shopping-list{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shopping-list li{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid #303b3c;border-radius:9px;background:#101718}.shopping-list li label{display:flex;align-items:center;gap:8px;color:#e8eeee;font-size:13px}.shopping-list li input{accent-color:#d6ff45}.shopping-list li small{padding-left:24px}@media(max-width:600px){.shopping-list{grid-template-columns:1fr}}
+
+/* WAZO V2.73 — biblioteca anatômica */
+.exercise-anatomy{width:76px;height:76px;object-fit:contain;background:#101719;border:1px solid #344047;border-radius:10px;padding:5px;flex:0 0 76px}
+@media(max-width:520px){.exercise-anatomy{width:62px;height:62px;flex-basis:62px}}
