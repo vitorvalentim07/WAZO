@@ -833,3 +833,10 @@ body{background:#050607;color:#f4f5f5}
 /* WAZO recipe disclosure: the wrapper is a div, not a native details element. */
 .recipe-details:not([open]) .recipe-prep:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}
 .recipe-details .recipe-prep[hidden]{display:none!important}
+
+
+/* WAZO: recipe image follows disclosure state without retaining expanded height */
+.recipe-row .recipe-visual{min-height:0;align-self:start;aspect-ratio:1/1;transition:height .22s ease,align-self .22s ease}
+.recipe-row:has(.recipe-prep:not([hidden])) .recipe-visual{align-self:stretch;aspect-ratio:auto}
+.recipe-row .recipe-visual svg{max-height:100%;object-fit:contain}
+.recipe-row .recipe-prep[hidden]{display:none!important}
