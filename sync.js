@@ -6,6 +6,10 @@
   const TABLE='wazo_user_data';
   const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
   let currentUser=null,ready=false,hydrating=false,pending=null,lastUserId=null,localRevision=0;
+  // Preserve cadastro fields if the settings view is re-rendered while the user moves between inputs.
+  let authDraft={email:'',password:''};
+  const attr=value=>String(value||'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  document.addEventListener('input',e=>{if(e.target?.form?.id==='wazoAuthForm'&&e.target.name in authDraft)authDraft[e.target.name]=e.target.value;},true);
   const originalSave=save;
   function status(message,kind){
     const el=document.getElementById('wazoCloudStatus');
@@ -90,8 +94,8 @@
   async function authAction(action){
     const form=document.getElementById('wazoAuthForm');
     if(!form)return;
-    const email=String(form.email.value||'').trim();
-    const password=String(form.password.value||'');
+    const email=String(form.elements.namedItem('email')?.value||'').trim();
+    const password=String(form.elements.namedItem('password')?.value||'');
     if(!email||!password){message('Informe e-mail e senha.');return}
     if(password.length<8){message('Use uma senha com pelo menos 8 caracteres.');return}
     message('Conectando com segurança…');
@@ -117,7 +121,7 @@
       '<p class="muted small">Crie sua conta ou entre para manter treinos, corridas, medidas, fichas e preferências sincronizados entre dispositivos. Cada conta só acessa os próprios dados.</p>'+
       '<div class="cloud-account"><b>Estado da conta</b><span id="wazoCloudStatus" data-kind="info">'+(currentUser?'Conectado: '+email:'Ainda não conectado')+'</span></div>'+
       (currentUser?'<div class="field"><label>Conta conectada</label><input value="'+String(email).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'" readonly></div><button class="btn ghost" type="button" data-wazo-signout>SAIR DA CONTA</button>':
-      '<form id="wazoAuthForm" class="wazo-auth-form"><div class="field"><label>E-mail</label><input name="email" type="email" autocomplete="email" placeholder="seu@email.com" required></div><div class="field"><label>Senha (mínimo 8 caracteres)</label><input name="password" type="password" autocomplete="current-password" minlength="8" required></div><div class="modal-actions"><button class="btn primary" type="submit" data-wazo-auth="login">ENTRAR</button><button class="btn ghost" type="button" data-wazo-auth="signup">CRIAR CONTA</button></div></form>')+
+      '<form id="wazoAuthForm" class="wazo-auth-form"><div class="field"><label>E-mail</label><input name="email" type="email" autocomplete="email" placeholder="seu@email.com" value="'+attr(authDraft.email)+'" required></div><div class="field"><label>Senha (mínimo 8 caracteres)</label><input name="password" type="password" autocomplete="new-password" minlength="8" value="'+attr(authDraft.password)+'" required></div><div class="modal-actions"><button class="btn primary" type="submit" data-wazo-auth="login">ENTRAR</button><button class="btn ghost" type="button" data-wazo-auth="signup">CRIAR CONTA</button></div></form>')+
       '<p id="wazoAuthMessage" class="muted small" aria-live="polite"></p><p class="muted small">A chave pública do aplicativo não concede acesso aos dados de outras contas. O banco aplica políticas RLS por usuário. Não compartilhe sua senha.</p></section>';
   }
   const originalConfig=views.config;
