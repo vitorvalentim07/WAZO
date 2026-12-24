@@ -819,3 +819,13 @@ body{background:#050607;color:#f4f5f5}
 .recipe-refresh{display:block;margin-top:8px;color:var(--lime);font-size:8px;font-weight:800;letter-spacing:1px}
 .recipe-heading .recipe-total{display:none}
 @media(max-width:390px){.recipe-visual svg{max-width:92px}}
+
+/* Recipe disclosure buttons */
+.recipe-details{width:100%;margin-top:5px}
+.recipe-open{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:12px 10px;border:1px solid #39464a;border-radius:8px;background:#182124;color:var(--lime);font:700 10px 'DM Sans',sans-serif;text-align:left;cursor:pointer;touch-action:manipulation;position:relative;z-index:3;pointer-events:auto}
+.recipe-open b{font-size:17px;line-height:1}
+.recipe-prep{display:block;padding:12px 10px 4px;color:#c5cfcc;font-size:11px;line-height:1.6}
+.recipe-prep[hidden]{display:none!important}
+.recipe-columns{display:grid;grid-template-columns:1fr;gap:8px}
+.recipe-prep ul,.recipe-prep ol{padding-left:18px;margin:5px 0 10px}
+@media(min-width:760px){.recipe-columns{grid-template-columns:1fr 1fr;gap:12px}}
