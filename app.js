@@ -122,7 +122,7 @@ function viewsNutricao(){let r=state.recovery.at(-1);const todayNutrition=state.
 const cycleDay=new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
 const anchorDay=new Date(2026,11,23);
 const cycleIndex=Math.max(0,Math.floor((cycleDay-anchorDay)/86400000/30));
-const cycleSize=12;
+const cycleSize=6;
 const visibleRecipes=Array.from({length:cycleSize},(_,i)=>recipes[(cycleIndex*cycleSize+i)%recipes.length]);
 const nextRefresh=new Date(2026,11,23+(cycleIndex+1)*30);
 const daysToRefresh=Math.max(0,Math.ceil((nextRefresh-cycleDay)/86400000));
