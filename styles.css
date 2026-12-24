@@ -829,3 +829,7 @@ body{background:#050607;color:#f4f5f5}
 .recipe-columns{display:grid;grid-template-columns:1fr;gap:8px}
 .recipe-prep ul,.recipe-prep ol{padding-left:18px;margin:5px 0 10px}
 @media(min-width:760px){.recipe-columns{grid-template-columns:1fr 1fr;gap:12px}}
+
+/* WAZO recipe disclosure: the wrapper is a div, not a native details element. */
+.recipe-details:not([open]) .recipe-prep:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}
+.recipe-details .recipe-prep[hidden]{display:none!important}
