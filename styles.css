@@ -811,3 +811,11 @@ body{background:#050607;color:#f4f5f5}
 .wazo-kitchen .kitchen-note p{font-size:9px;color:#87928f;margin:0}
 @media(min-width:760px){.recipe-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.recipe-row{grid-template-columns:78px minmax(0,1fr)}.recipe-row .recipe-columns{grid-template-columns:1fr 1fr;gap:12px}}
 @media(max-width:360px){.recipe-row{grid-template-columns:70px minmax(0,1fr);gap:9px;padding:8px}.recipe-row h3{font-size:16px}}
+
+/* WAZO recipe concept art — replace numbered placeholders with food illustrations */
+.recipe-visual{position:relative;display:grid;place-items:center;min-height:100%;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse at 50% 35%,#3c4940,#18211e 65%,#0d1212);border:1px solid #52604a55}
+.recipe-visual:after{content:"";position:absolute;inset:7px;border:1px solid #ffffff12;border-radius:50%;pointer-events:none}
+.recipe-visual svg{display:block;width:100%;height:auto;max-width:112px;filter:drop-shadow(0 7px 8px #0008)}
+.recipe-refresh{display:block;margin-top:8px;color:var(--lime);font-size:8px;font-weight:800;letter-spacing:1px}
+.recipe-heading .recipe-total{display:none}
+@media(max-width:390px){.recipe-visual svg{max-width:92px}}
