@@ -59,7 +59,8 @@
       }
       ready=true;
       lastUserId=user.id;
-      render();
+      const editingProfile = page==='config' && document.activeElement && document.getElementById('profileForm')?.contains(document.activeElement);
+      if(!editingProfile) render();
     }catch(err){
       status('Não foi possível carregar a nuvem. Os dados locais foram preservados.','error');
       console.error('WAZO cloud load:',err);
