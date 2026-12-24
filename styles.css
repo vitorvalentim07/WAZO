@@ -693,3 +693,47 @@ body{background:#050607;color:#f4f5f5}
 .recipe-details:not([open]) .recipe-prep{display:none}
 .recipe-details[open] .recipe-prep{display:block}
 .recipe-details>summary{min-height:44px}
+
+
+/* WAZO KITCHEN — editorial / modern concept */
+.wazo-kitchen{display:block!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.kitchen-hero{position:relative;overflow:hidden;padding:22px 22px 16px;border:1px solid #41484a;border-radius:18px;background:radial-gradient(ellipse at 85% 20%,#3a4140 0%,#1a2021 28%,#0b0e0f 75%);box-shadow:inset 0 1px #ffffff12,0 20px 45px #0008}
+.kitchen-hero:after{content:"W";position:absolute;right:4%;top:5%;font:italic 240px/1 Georgia,serif;color:#ffffff08;pointer-events:none}
+.kitchen-kicker,.kitchen-hero-foot,.recipe-card-top,.recipe-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kitchen-kicker{position:relative;z-index:1;font-size:9px;letter-spacing:1.8px;color:#b9c1c1;font-weight:800}
+.kitchen-mark{display:grid;place-items:center;width:30px;height:30px;border:1px solid #7c8983;border-radius:50%;font:italic 18px Georgia;color:var(--lime)}
+.kitchen-live{border:1px solid #56634c;border-radius:30px;padding:6px 9px;color:var(--lime);font-size:8px}
+.kitchen-hero-copy{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:35px 0 30px}
+.kitchen-hero-copy h2{font:700 clamp(34px,8vw,54px)/.94 'Barlow Condensed',sans-serif;letter-spacing:-1.4px;margin:12px 0}
+.kitchen-hero-copy h2 em{font-weight:500;color:var(--lime)}
+.kitchen-hero-copy p{max-width:310px;color:#aab3b2;font-size:12px;line-height:1.6;margin:10px 0 0}
+.kitchen-count{display:flex;align-items:center;gap:7px;color:#aeb8b4;letter-spacing:1px;font-size:8px;line-height:1.35}
+.kitchen-count strong{font:500 52px/.9 'Barlow Condensed';color:#eef0e9;letter-spacing:-2px}
+.kitchen-hero-foot{position:relative;z-index:1;border-top:1px solid #ffffff20;padding-top:12px;color:#899391;font-size:8px;letter-spacing:1px}
+.kitchen-section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:28px 2px 15px}
+.kitchen-section-title h3{font:600 26px/1.02 'Barlow Condensed';margin:7px 0 0;color:#f1f2ed}
+.kitchen-index{font-size:9px;letter-spacing:1px;color:#7f8987;padding-bottom:3px}
+.recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.recipe-card{position:relative;min-width:0;display:flex;flex-direction:column;gap:8px;padding:14px!important;border:1px solid #30383a!important;border-radius:13px!important;background:linear-gradient(150deg,#1a2021,#0d1112 82%)!important;box-shadow:inset 0 1px #ffffff0a,0 12px 25px #0005!important}
+.recipe-card:before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:linear-gradient(90deg,#b5d56a88,transparent)}
+.recipe-card-top{font-size:8px;letter-spacing:1px;color:#84908d}
+.recipe-index{font-weight:800}
+.recipe-time{font-size:9px;color:#dce5d1;background:#29332b;border:1px solid #46553f;border-radius:30px;padding:5px 8px;white-space:nowrap}
+.recipe-category{font-size:8px;letter-spacing:1.4px;color:var(--lime);font-weight:800;margin-top:7px}
+.recipe-card h3{font:600 22px/1 'Barlow Condensed';letter-spacing:.1px;margin:0!important;color:#f2f3ee}
+.recipe-description{font-size:10px;line-height:1.5;color:#9da8a5;margin:0;min-height:30px}
+.recipe-card-foot{border-top:1px solid #ffffff13;padding-top:9px;margin-top:auto;color:#87928e;font-size:8px;letter-spacing:.6px}
+.recipe-details{margin-top:3px}
+.recipe-open{min-height:40px!important;margin:0!important;padding:10px 11px!important;border:1px solid #586a49!important;border-radius:7px!important;background:#b8d66a0c!important;color:var(--lime)!important;font-size:9px!important;letter-spacing:1px!important}
+.recipe-open b{font-size:17px;font-weight:400;transition:transform .2s}
+.recipe-details[open] .recipe-open b{transform:rotate(45deg)}
+.recipe-prep{border-top:1px solid #ffffff18;margin-top:10px;padding:11px 0 2px!important;color:#d4dcda!important}
+.recipe-columns{display:grid;grid-template-columns:1fr;gap:8px}
+.recipe-prep b{font-size:8px!important;letter-spacing:1.2px!important;color:var(--lime)!important}
+.recipe-prep ul,.recipe-prep ol{font-size:11px;line-height:1.55;margin:6px 0 10px;padding-left:17px}
+.recipe-prep li{padding:2px 0;color:#c2cbc7}
+.kitchen-note{display:flex;gap:15px;align-items:flex-start;margin-top:18px;padding:13px 2px;border-top:1px solid #30383a}
+.kitchen-note span{flex:0 0 auto;color:var(--lime);font-size:8px;letter-spacing:1px}
+.kitchen-note p{margin:0;color:#85918e;font-size:9px;line-height:1.55}
+@media(max-width:390px){.kitchen-hero{padding:17px}.kitchen-hero-copy{padding:27px 0}.kitchen-count strong{font-size:42px}.recipe-grid{gap:8px}.recipe-card{padding:11px!important}.recipe-card h3{font-size:20px}.recipe-time{font-size:8px}.kitchen-hero-foot{font-size:7px;letter-spacing:.5px}}
+@media(min-width:700px){.recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recipe-columns{grid-template-columns:1fr 1fr}}
