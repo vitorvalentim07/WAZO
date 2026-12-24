@@ -48,6 +48,16 @@
     try{
       const {data,error}=await client.from(TABLE).select('data,updated_at').eq('user_id',user.id).maybeSingle();
       if(error)throw error;
+      const active=document.activeElement;
+      const userEditing=!!(active&&document.getElementById('content')?.contains(active)&&/^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)&&active.type!=='file');
+      if(userEditing){
+        // Não substituir dados locais enquanto o atleta estiver preenchendo um campo.
+        ready=true;
+        lastUserId=user.id;
+        status('Edição em andamento · mantendo seus dados locais','info');
+        await push();
+        return;
+      }
       if(data&&data.data&&typeof data.data==='object'){
         state={...seed(),...data.data};
         originalSave();
@@ -59,8 +69,7 @@
       }
       ready=true;
       lastUserId=user.id;
-      const editingProfile = page==='config' && document.activeElement && document.getElementById('profileForm')?.contains(document.activeElement);
-      if(!editingProfile) render();
+      render();
     }catch(err){
       status('Não foi possível carregar a nuvem. Os dados locais foram preservados.','error');
       console.error('WAZO cloud load:',err);
