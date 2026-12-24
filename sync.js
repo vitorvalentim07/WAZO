@@ -1,8 +1,8 @@
 /* WAZO V2 — secure personal cloud sync via Supabase Auth + RLS */
 (function(){
   'use strict';
-  const SUPABASE_URL='https://qwdmifxsqhjuvpivwede.supabase.co';
-  const SUPABASE_KEY='sb_publishable_kIxT6as5o0t_2SQNW0orsA_xQzYD_gl';
+  const SUPABASE_URL='https://totbpujwbrhscwxuosbf.supabase.co';
+  const SUPABASE_KEY='sb_publishable_yQlkuHcr73q0iqnjbqa2lQ_BnEhtaBP';
   const TABLE='wazo_user_data';
   const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
   let currentUser=null,ready=false,hydrating=false,pending=null,lastUserId=null,localRevision=0;
