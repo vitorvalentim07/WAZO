@@ -852,3 +852,22 @@ body{background:#050607;color:#f4f5f5}
 
 /* WAZO AI conversational coach */
 .wazo-ai-chat{border-color:#465149;background:linear-gradient(145deg,#171f20,#101516)}.wazo-ai-chat .panel-head{align-items:flex-start}.wazo-coach-messages{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding:12px;margin:12px 0;border:1px solid #303b3c;border-radius:10px;background:#0c1112}.wazo-coach-message{max-width:92%;padding:11px 13px;border-radius:10px;background:#20292a;border:1px solid #354143}.wazo-coach-message.user{align-self:flex-end;background:#263128;border-color:#566345}.wazo-coach-message b{font-size:8px;letter-spacing:1px;color:var(--lime)}.wazo-coach-message p{white-space:pre-wrap;margin:6px 0 0;color:#e2e8e4;font-size:12px;line-height:1.6}.wazo-coach-form{display:flex;flex-direction:column;gap:10px}.wazo-coach-form textarea{width:100%;resize:vertical}.wazo-coach-consent{display:flex;align-items:flex-start;gap:9px;color:#aab5b0;font-size:10px;line-height:1.5}.wazo-coach-consent input{margin-top:2px;flex:0 0 auto}.wazo-coach-form button:disabled{opacity:.55;cursor:wait}
+
+/* WAZO AI — treinador flutuante */
+.wazo-coach-widget{position:fixed;right:22px;bottom:24px;z-index:1000;font-family:inherit}
+.wazo-coach-launcher{display:flex;align-items:center;gap:10px;min-width:190px;padding:8px 15px 8px 8px;border:1px solid #515b60;border-radius:999px;background:linear-gradient(145deg,#20272b,#0c1012);color:#f3f5f4;box-shadow:0 12px 34px #0009;cursor:pointer;text-align:left}
+.wazo-coach-launcher-avatar,.wazo-coach-mini-avatar{position:relative;display:grid;place-items:center;overflow:hidden;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 50% 25%,#4b555b,#111719 72%);border:1px solid #68747b}
+.wazo-coach-launcher-avatar{width:48px;height:48px}.wazo-coach-launcher-avatar svg{width:39px;height:49px;margin-top:5px}
+.wazo-coach-launcher-label{display:flex;flex-direction:column;gap:2px}.wazo-coach-launcher-label b{font-size:11px;letter-spacing:1.4px}.wazo-coach-launcher-label small{font-size:10px;color:#aeb8bd}
+.wazo-coach-launcher-dot,.wazo-coach-online{width:8px;height:8px;border-radius:50%;background:#9cbd72;box-shadow:0 0 10px #9cbd72}.wazo-coach-launcher-dot{margin-left:auto}
+.wazo-coach-popover{position:absolute;right:0;bottom:68px;width:min(370px,calc(100vw - 28px));height:min(570px,calc(100dvh - 130px));min-height:390px;display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid #465257;border-radius:17px;background:linear-gradient(155deg,#182023,#0b1012 70%);box-shadow:0 22px 65px #000c}
+.wazo-coach-popover[hidden]{display:none}
+.wazo-coach-widget-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #354044}
+.wazo-coach-mini-avatar{width:42px;height:48px;border-radius:12px}.wazo-coach-mini-avatar svg{width:32px;height:45px;margin-top:4px}
+.wazo-coach-widget-head>div:nth-child(2){display:flex;flex-direction:column;gap:3px}.wazo-coach-widget-head b{font-size:12px;letter-spacing:1.5px}.wazo-coach-widget-head small{font-size:8px;color:#aab5b8;letter-spacing:1px}
+.wazo-coach-online{position:absolute;right:3px;bottom:3px;width:7px;height:7px}
+.wazo-coach-close{margin-left:auto;border:0;background:transparent;color:#dce2e2;font-size:25px;cursor:pointer}
+.wazo-coach-popover .wazo-coach-messages{flex:1;min-height:100px;max-height:none;overflow:auto;margin:0;padding:9px;border:1px solid #303b3c;border-radius:10px;background:#0b1011}
+.wazo-coach-popover .wazo-coach-form{gap:7px}.wazo-coach-popover .wazo-coach-form textarea{min-height:54px;max-height:100px}.wazo-coach-popover .wazo-coach-form button{width:100%;min-height:40px}.wazo-coach-popover .wazo-coach-consent{font-size:9px}.wazo-coach-popover #wazoCoachStatus{margin:0;font-size:9px}
+.wazo-coach-disclaimer{margin:0;color:#879398;font-size:9px;line-height:1.4}
+@media(max-width:700px){.wazo-coach-widget{right:12px;bottom:86px}.wazo-coach-launcher{min-width:0;padding:6px 11px 6px 6px}.wazo-coach-launcher-avatar{width:43px;height:43px}.wazo-coach-launcher-label b{font-size:10px}.wazo-coach-launcher-label small{font-size:9px}.wazo-coach-popover{bottom:62px;width:min(360px,calc(100vw - 24px));height:min(560px,calc(100dvh - 170px));min-height:360px;padding:11px}}
