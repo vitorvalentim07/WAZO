@@ -149,5 +149,38 @@
     if(data.session?.user)loadAccount(data.session.user);
     else status('Ainda não conectado · dados salvos neste dispositivo','info');
   });
-  window.WAZOCloud={syncNow:push,client};
+async function askCoach(payload){
+    const {data:{session},error:sessionError}=await client.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(!session)throw new Error('Entre na sua conta WAZO para conversar com o treinador.');
+    const {data,error}=await client.functions.invoke('wazo-coach',{body:payload});
+    if(error)throw new Error(error.message||'Não foi possível acessar o treinador.');
+    if(!data||typeof data.reply!=='string')throw new Error('Resposta inválida do treinador.');
+    return data.reply;
+  }
+  document.addEventListener('submit',async function(e){
+    if(e.target.id!=='wazoCoachForm')return;
+    e.preventDefault();
+    const form=e.target,button=form.querySelector('button[type="submit"]'),status=document.getElementById('wazoCoachStatus');
+    const messageText=String(new FormData(form).get('message')||'').trim();
+    if(!messageText||!form.elements.consent.checked)return;
+    if(!currentUser){status.textContent='Entre na sua conta WAZO em Configurações antes de enviar.';return}
+    const history=Array.isArray(state.aiMessages)?state.aiMessages:[];
+    const context={profile:{goal:state.profile.goal,level:state.profile.level,trainingDays:state.profile.trainingDays,trainingDuration:state.profile.trainingDuration,equipment:state.profile.equipment,limitations:state.profile.limitations,preferences:state.profile.preferences},workouts:(state.workouts||[]).map(w=>({name:w.name,focus:w.focus,items:w.items})),sessions:(state.sessions||[]).slice(0,8).map(x=>({date:x.date,name:x.name,rpe:x.rpe,duration:x.duration,notes:x.notes})),recovery:(state.recovery||[]).slice(-8).map(x=>({date:x.date,sleep:x.sleep,quality:x.quality,fatigue:x.fatigue,pain:x.pain,notes:x.notes}))};
+    state.aiMessages=history.concat({role:'user',content:messageText}).slice(-12);
+    save();
+    button.disabled=true;status.textContent='WAZO AI está analisando seus registros…';
+    try{
+      const reply=await askCoach({message:messageText,history:history.slice(-8).map(x=>({role:x.role,content:x.content})),context,consent:true});
+      state.aiMessages=state.aiMessages.concat({role:'assistant',content:reply}).slice(-12);
+      save();status.textContent='Resposta recebida · conversa salva na sua conta.';
+      form.elements.message.value='';form.elements.consent.checked=false;render();
+      document.getElementById('wazoCoachMessages')?.scrollTo({top:999999,behavior:'smooth'});
+    }catch(err){
+      console.error('WAZO AI:',err);
+      status.textContent=err.message.includes('Function')||err.message.includes('fetch')?'Serviço de IA ainda não ativado. Consulte WAZO-AI-SETUP.md no repositório.':err.message;
+      state.aiMessages=history;save();
+    }finally{button.disabled=false}
+  });
+    window.WAZOCloud={syncNow:push,client,askCoach};
 })();
