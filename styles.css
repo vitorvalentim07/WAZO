@@ -840,3 +840,10 @@ body{background:#050607;color:#f4f5f5}
 .recipe-row:has(.recipe-prep:not([hidden])) .recipe-visual{align-self:stretch;aspect-ratio:auto}
 .recipe-row .recipe-visual svg{max-height:100%;object-fit:contain}
 .recipe-row .recipe-prep[hidden]{display:none!important}
+
+/* WAZO profile form: guarantee editable controls above decorative layers */
+#profileForm{position:relative;z-index:4;pointer-events:auto;isolation:isolate;}
+#profileForm .field,#profileForm .field-row,#profileForm label{position:relative;z-index:1;pointer-events:auto;}
+#profileForm input,#profileForm select,#profileForm textarea{position:relative;z-index:5;display:block;pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;touch-action:manipulation;opacity:1;}
+#profileForm input:focus,#profileForm select:focus,#profileForm textarea:focus{outline:2px solid var(--lime)!important;outline-offset:1px;}
+#profileForm button{position:relative;z-index:5;pointer-events:auto;}
