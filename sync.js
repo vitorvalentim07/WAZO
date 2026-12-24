@@ -5,7 +5,7 @@
   const SUPABASE_KEY='sb_publishable_kIxT6as5o0t_2SQNW0orsA_xQzYD_gl';
   const TABLE='wazo_user_data';
   const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
-  let currentUser=null,ready=false,hydrating=false,pending=null,lastUserId=null;
+  let currentUser=null,ready=false,hydrating=false,pending=null,lastUserId=null,localRevision=0;
   const originalSave=save;
   function status(message,kind){
     const el=document.getElementById('wazoCloudStatus');
@@ -39,16 +39,24 @@
   }
   save=function(){
     originalSave();
+    localRevision++;
     schedule();
   };
   async function loadAccount(user){
     if(!user||hydrating)return;
     let syncAfterLoad=false;
+    const revisionAtStart=localRevision;
     hydrating=true;ready=false;currentUser=user;
     status('Carregando seus dados protegidos…','loading');
     try{
       const {data,error}=await client.from(TABLE).select('data,updated_at').eq('user_id',user.id).maybeSingle();
       if(error)throw error;
+      if(localRevision!==revisionAtStart){
+        // O atleta salvou dados enquanto a nuvem carregava: preservar a versão local.
+        ready=true;lastUserId=user.id;syncAfterLoad=true;
+        status('Dados locais preservados · sincronizando alterações recentes','info');
+        return;
+      }
       const active=document.activeElement;
       const userEditing=!!(active&&document.getElementById('content')?.contains(active)&&/^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)&&active.type!=='file');
       if(userEditing){
