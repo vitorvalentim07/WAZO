@@ -1249,3 +1249,37 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .home-page .panel-title,.home-page .eyebrow,.home-page .muted,.home-page .small{color:#73766f!important}
 .home-page .home-section-head .home-section-icon{color:#9b7841!important}
 @media(max-width:720px){.home-performance-card,.home-chart-panel,.home-achievements-section,.home-next-panel{background:#fffefa!important}.home-chart-panel .home-section-head{color:#292e31!important}}
+
+/* WAZO v94 — home hero aligned to the light graphite/bronze identity */
+.home-hero-reference{
+  min-height:clamp(220px,25vw,300px)!important;
+  padding:24px 28px 26px!important;
+  border:1px solid #e2dbce!important;
+  border-radius:22px!important;
+  background:linear-gradient(135deg,#fffefa 0%,#f2eee5 58%,#e9e2d5 100%)!important;
+  box-shadow:0 12px 32px rgba(42,39,32,.07)!important;
+}
+.home-hero-shade{display:none!important}
+.home-hero-brand img{
+  filter:brightness(0) saturate(100%) opacity(.82)!important;
+  mix-blend-mode:multiply!important;
+}
+.home-hero-user{
+  background:#303639!important;color:#fff!important;
+  border:1px solid #b18b4d!important;box-shadow:0 3px 12px rgba(45,42,35,.12)!important;
+}
+.home-hero-copy{max-width:100%!important;margin-top:22px!important}
+.home-hero-kicker{color:#9b7841!important;font-size:9px!important;letter-spacing:2.2px!important}
+.home-hero-copy h2{color:#292e31!important}
+.home-hero-copy p{color:#696e6c!important}
+.home-date-chip{
+  background:#fffefa!important;color:#555b59!important;
+  border:1px solid #ddd5c7!important;box-shadow:0 2px 8px rgba(45,42,35,.04)!important;
+}
+@media(max-width:720px){
+ .home-hero-reference{min-height:230px!important;padding:19px 17px 21px!important;background-position:center!important}
+ .home-hero-brand img{width:175px!important;height:45px!important}
+ .home-hero-copy{margin-top:20px!important;max-width:100%!important}
+ .home-hero-copy h2{font-size:32px!important}
+ .home-hero-copy p{font-size:15px!important}
+}
