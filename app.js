@@ -4,7 +4,7 @@ const seed=()=>({profile:{name:'Atleta WAZO',height:169,weight:78,goal:'Reduzir 
 {id:'A',name:'Treino A · Superior 1',focus:'Peito, costas, ombros e braços · adaptação',items:[['Chest press máquina','2 × 10–12 · descanso 90s'],['Remada baixa máquina','2 × 10–12 · descanso 90s'],['Puxada frontal','2 × 10–12 · descanso 90s'],['Elevação lateral máquina ou halteres leves','2 × 12–15 · descanso 60s'],['Tríceps na polia com corda','2 × 10–12 · descanso 60s'],['Rosca bíceps com halteres','2 × 10–12 · descanso 60s']]},
 {id:'B',name:'Treino B · Inferior 1',focus:'Quadríceps, glúteos e core · adaptação',items:[['Leg press','2 × 10–12 · descanso 90s'],['Mesa flexora','2 × 10–12 · descanso 75s'],['Cadeira extensora','2 × 10–12 · descanso 75s'],['Elevação pélvica máquina','2 × 10–12 · descanso 90s'],['Panturrilha máquina','2 × 12–15 · descanso 60s'],['Dead bug','2 × 8 por lado · descanso 45s']]},
 {id:'C',name:'Treino C · Superior 2',focus:'Costas, peito, ombros e braços · adaptação',items:[['Supino inclinado máquina','2 × 10–12 · descanso 90s'],['Remada com apoio no peito','2 × 10–12 · descanso 90s'],['Puxada pegada neutra','2 × 10–12 · descanso 90s'],['Desenvolvimento máquina leve','2 × 10 · descanso 75s'],['Rosca bíceps na polia','2 × 10–12 · descanso 60s'],['Tríceps na polia','2 × 10–12 · descanso 60s']]},
-{id:'D',name:'Treino D · Inferior 2',focus:'Posterior, glúteos, pernas e core · adaptação',items:[['Agachamento goblet até banco ou hack machine leve','2 × 10 · descanso 90s'],['Levantamento terra romeno com halteres leves','2 × 10 · descanso 90s'],['Mesa flexora','2 × 10–12 · descanso 75s'],['Cadeira abdutora','2 × 12–15 · descanso 60s'],['Panturrilha máquina','2 × 12–15 · descanso 60s'],['Prancha elevada','2 × 20–30s · descanso 45s']}
+{id:'D',name:'Treino D · Inferior 2',focus:'Posterior, glúteos, pernas e core · adaptação',items:[['Agachamento goblet até banco ou hack machine leve','2 × 10 · descanso 90s'],['Levantamento terra romeno com halteres leves','2 × 10 · descanso 90s'],['Mesa flexora','2 × 10–12 · descanso 75s'],['Cadeira abdutora','2 × 12–15 · descanso 60s'],['Panturrilha máquina','2 × 12–15 · descanso 60s'],['Prancha elevada','2 × 20–30s · descanso 45s']]}
 ],sessions:[],measurements:[],nutrition:[],recovery:[],pending:null,history:[],aiMessages:[],timerSeconds:0});
 let state=load(),page='inicio',timer=null,seconds=0,activeWorkout=null;
 if(state.personalPlanVersion!==2){
@@ -15,6 +15,8 @@ if(state.personalPlanVersion!==2){
   state.profile.trainingDays=4;
   state.profile.equipment=state.profile.equipment||'Academia Panobianco · musculação e máquinas';
   state.profile.goal=state.profile.goal||seed().profile.goal;
+  state.project12=state.project12||{};
+  if(!state.project12.start)state.project12.start='2027-01-04';
   state.personalPlanVersion=2;
   state.planNotes=seed().planNotes;
   save();
