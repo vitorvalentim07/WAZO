@@ -62,7 +62,9 @@ views.performance=function(){
  if(tab==='fotos')body='<section class="w95-panel"><h3>Fotos de evolução</h3><p class="w95-muted">As fotos ficam salvas neste dispositivo. Use iluminação, distância e postura semelhantes para comparar com mais consistência.</p><label class="w95-photo-add">＋ ADICIONAR FOTO<input id="wazoProgressPhoto" type="file" accept="image/*" capture="environment"></label><div class="w95-photo-grid">'+(photos.map(x=>'<figure><img src="'+x.url+'" alt="Foto de evolução de '+esc(x.date)+'"><figcaption>'+dateBR(x.date)+'</figcaption></figure>').join('')||'<p class="w95-muted">Nenhuma foto registrada ainda.</p>')+'</div></section>';
  return '<section class="w95-page-intro"><div class="eyebrow">HISTÓRICO DO ATLETA</div><h2>Minha evolução</h2><p>Acompanhe peso, medidas e registros visuais ao longo do tempo.</p></section>'+tabs+body;
 };
+const wazoOldConfig=views.config;
 views.config=function(){
+ if(state.profileEditing===true)return wazoOldConfig();
  const p=state.profile||{},start=state.project12&&state.project12.start?dateBR(state.project12.start):'Não definido';
  const first=(p.name||'Atleta WAZO').trim().split(/\\s+/)[0];
  const goal=p.goal||'Objetivo ainda não definido';
