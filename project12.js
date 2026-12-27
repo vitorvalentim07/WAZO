@@ -43,9 +43,29 @@ function nutrition(){
 }
 function foodRow(){return '<div class="field-row p12row"><div class="field"><label>Alimento</label><select name="food">'+foods.map((f,i)=>'<option value="'+i+'">'+esc(f[0])+'</option>').join('')+'</select></div><div class="field"><label>Gramas</label><input name="grams" type="number" min="1" max="3000" value="100" required></div><button type="button" class="btn p12remove">−</button></div>'}
 function calc(){let total=[0,0,0,0],names=[];document.querySelectorAll('.p12row').forEach(row=>{let f=foods[Number(row.querySelector('[name=food]').value)],g=num(row.querySelector('[name=grams]').value);if(!f||g<=0)return;for(let i=0;i<4;i++)total[i]+=f[i+1]*g/100;names.push(f[0]+' '+g+'g')});return {total:total.map(Math.round),names}}
-const oldHome=views.inicio,oldNutrition=views.nutricao;
+
+function dailyCoach(){
+ const sessions=[...(state.sessions||[])].filter(x=>x.date).sort((a,b)=>b.date.localeCompare(a.date));
+ const rec=[...(state.recovery||[])].filter(x=>x.date&&x.date<=today()).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const recent=rec&&(new Date(today()+'T12:00:00')-new Date(rec.date+'T12:00:00'))/86400000<=3;
+ const caution=recent&&(rec.pain==='Sim'||num(rec.fatigue)>=7||num(rec.sleep)<6);
+ const ws=state.workouts||[];let idx=sessions.length?ws.findIndex(w=>w.name===sessions[0].name||w.id===sessions[0].id):-1;
+ const next=ws.length?ws[(idx+1)%ws.length]:null;
+ return '<section class="panel section"><div class="eyebrow lime">TREINO DO CICLO</div><h2>Próxima sessão sugerida</h2><p>'+esc(caution?'Priorize recuperação hoje. Se houver dor, evite os movimentos dolorosos.':next?next.name:'Crie uma ficha de treino para começar.')+'</p>'+(next&&!caution?'<button class="btn primary" data-action="start-workout" data-id="'+esc(next.id)+'">INICIAR FICHA</button>':'')+'<p class="muted small">Rodízio baseado na última sessão registrada. Confira seu descanso e disponibilidade antes de iniciar.</p></section>';
+}
+function mealIdeas(){
+ const c=cfg(),e=(state.nutrition||[]).filter(x=>x.date===today());
+ if(!c.kcal||!c.protein)return '';
+ const k=num(c.kcal)-e.reduce((a,x)=>a+num(x.calories),0),p=num(c.protein)-e.reduce((a,x)=>a+num(x.protein),0);
+ const choices=[[[0,150],[1,100],[3,120]],[[5,100],[6,50]],[[10,170],[7,100],[8,30]]];
+ const ranked=choices.map(items=>{let kcal=0,protein=0;items.forEach(([i,g])=>{kcal+=foods[i][1]*g/100;protein+=foods[i][2]*g/100});return {items,kcal:Math.round(kcal),protein:Math.round(protein)}}).sort((a,b)=>Math.abs(a.kcal-Math.max(0,k)*0.4)+Math.max(0,p)*0.4-a.protein-Math.abs(b.kcal-Math.max(0,k)*0.4)-Math.max(0,p)*0.4+b.protein);
+ return '<section class="panel section"><h3>Sugestões para o saldo do dia</h3><p class="muted small">Saldo estimado: '+Math.round(k)+' kcal e '+Math.round(p)+' g de proteína. Valores negativos indicam meta ultrapassada.</p>'+ranked.map(x=>'<div class="workout-row"><b>'+esc(x.items.map(([i,g])=>foods[i][0]+' '+g+' g').join(' + '))+'</b><p>'+x.kcal+' kcal · '+x.protein+' g proteína</p></div>').join('')+'<p class="muted small">Exemplos de porções, não uma prescrição. Ajuste ao saldo e às suas necessidades.</p></section>';
+}
+
+const oldHome=views.inicio,oldNutrition=views.nutricao,oldTraining=views.treino;
+views.treino=function(){return dailyCoach()+oldTraining()};
 views.inicio=function(){return plan()+oldHome()};
-views.nutricao=function(){return nutrition()+oldNutrition()};
+views.nutricao=function(){return nutrition()+mealIdeas()+oldNutrition()};
 document.addEventListener('submit',e=>{
  const id=e.target.id;if(!['project12Config','project12Goals','project12Meal'].includes(id))return;
  e.preventDefault();e.stopImmediatePropagation();const f=new FormData(e.target),c=cfg();
