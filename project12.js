@@ -22,7 +22,7 @@ const foods=[
  ['Pão francês',300,8,58,3],['Banana',89,1.1,23,0.3],
  ['Aveia',394,14,66,9],['Bebida de soja sem açúcar',33,3.3,0.7,1.8],
  ['Iogurte zero lactose natural',61,3.5,4.7,3.3],['Batata cozida',87,1.9,20,0.1],
- ['Suco de laranja natural',45,0.7,10,0.2],['Tilápia grelhada',128,26,0,2.7],['Atum em água drenado',116,26,0,1],['Sardinha',208,25,0,11],['Iogurte tipo skyr natural',60,11,4,0.2],['Queijo minas zero lactose',264,17,3,20],['Lentilha cozida',93,6.3,16,0.4],['Aipim cozido',125,0.6,30,0.3],['Cuscuz de milho cozido',112,2.2,25,0.5],['Alface',15,1.4,2.9,0.2],['Tomate',18,0.9,3.9,0.2],['Cenoura',41,0.9,9.6,0.2],['Pepino',15,0.7,3.6,0.1],['Azeite',884,0,0,100]
+ ['Suco de laranja natural',45,0.7,10,0.2],['Tilápia grelhada',128,26,0,2.7],['Atum em água drenado',116,26,0,1],['Sardinha',208,25,0,11],['Skyr zero lactose natural',60,11,4,0.2],['Queijo minas zero lactose',264,17,3,20],['Lentilha cozida',93,6.3,16,0.4],['Aipim cozido',125,0.6,30,0.3],['Cuscuz de milho cozido',112,2.2,25,0.5],['Alface',15,1.4,2.9,0.2],['Tomate',18,0.9,3.9,0.2],['Cenoura',41,0.9,9.6,0.2],['Pepino',15,0.7,3.6,0.1],['Azeite',884,0,0,100]
 ];
 const num=x=>Number(x)||0;
 function cfg(){return state.project12||(state.project12={start:'2027-01-04',kcal:'',protein:130})}
