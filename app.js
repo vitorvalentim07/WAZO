@@ -1,18 +1,20 @@
 const KEY='wazo_v2_data';
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const seed=()=>({profile:{name:'Atleta WAZO',height:169,weight:78,goal:'Reduzir gordura corporal e ganhar massa muscular, buscando um físico atlético e musculoso',level:'Retorno progressivo',trainingDays:4,trainingTime:'A definir',trainingPeriod:'A definir',age:null,trainingDuration:60,equipment:'Academia Panobianco · musculação e máquinas',limitations:'',preferences:''},personalPlanVersion:2,planNotes:'Ciclo inicial de 4 semanas a partir de 04/01/2027 na Panobianco. Frequência mínima: 4 sessões por semana, com divisão superior/inferior. Semanas 1–2: 2 séries por exercício, RPE 5–6/10, deixando 3–4 repetições em reserva. Semanas 3–4: mantenha 2 séries e passe a 3 apenas nos exercícios bem tolerados, com técnica consistente e recuperação boa (RPE até 7). Sugestão: segunda Treino A, terça Treino B, quinta Treino C e sábado Treino D. Quarta, sexta e domingo para recuperação/atividade leve. Não treine até a falha.',workouts:[
+const seed=()=>({profile:{name:'Atleta WAZO',height:169,weight:78,goal:'Reduzir gordura corporal e ganhar massa muscular, buscando um físico atlético e musculoso',level:'Retorno progressivo',trainingDays:4,trainingTime:'06:30–07:30',trainingPeriod:'Manhã',age:null,trainingDuration:60,equipment:'Academia Panobianco · musculação e máquinas',limitations:'',preferences:''},personalPlanVersion:2,planNotes:'Ciclo inicial de 4 semanas a partir de 04/01/2027 na Panobianco. Frequência mínima: 4 sessões por semana, com divisão superior/inferior. Semanas 1–2: 2 séries por exercício, RPE 5–6/10, deixando 3–4 repetições em reserva. Semanas 3–4: mantenha 2 séries e passe a 3 apenas nos exercícios bem tolerados, com técnica consistente e recuperação boa (RPE até 7). Sugestão: segunda Treino A, terça Treino B, quinta Treino C e sábado Treino D. Quarta, sexta e domingo para recuperação/atividade leve. Não treine até a falha.',workouts:[
 {id:'A',name:'Treino A · Superior 1',focus:'Peito, costas, ombros e braços · adaptação',items:[['Chest press máquina','2 × 10–12 · descanso 90s'],['Remada baixa máquina','2 × 10–12 · descanso 90s'],['Puxada frontal','2 × 10–12 · descanso 90s'],['Elevação lateral máquina ou halteres leves','2 × 12–15 · descanso 60s'],['Tríceps na polia com corda','2 × 10–12 · descanso 60s'],['Rosca bíceps com halteres','2 × 10–12 · descanso 60s']]},
 {id:'B',name:'Treino B · Inferior 1',focus:'Quadríceps, glúteos e core · adaptação',items:[['Leg press','2 × 10–12 · descanso 90s'],['Mesa flexora','2 × 10–12 · descanso 75s'],['Cadeira extensora','2 × 10–12 · descanso 75s'],['Elevação pélvica máquina','2 × 10–12 · descanso 90s'],['Panturrilha máquina','2 × 12–15 · descanso 60s'],['Dead bug','2 × 8 por lado · descanso 45s']]},
 {id:'C',name:'Treino C · Superior 2',focus:'Costas, peito, ombros e braços · adaptação',items:[['Supino inclinado máquina','2 × 10–12 · descanso 90s'],['Remada com apoio no peito','2 × 10–12 · descanso 90s'],['Puxada pegada neutra','2 × 10–12 · descanso 90s'],['Desenvolvimento máquina leve','2 × 10 · descanso 75s'],['Rosca bíceps na polia','2 × 10–12 · descanso 60s'],['Tríceps na polia','2 × 10–12 · descanso 60s']]},
 {id:'D',name:'Treino D · Inferior 2',focus:'Posterior, glúteos, pernas e core · adaptação',items:[['Agachamento goblet até banco ou hack machine leve','2 × 10 · descanso 90s'],['Levantamento terra romeno com halteres leves','2 × 10 · descanso 90s'],['Mesa flexora','2 × 10–12 · descanso 75s'],['Cadeira abdutora','2 × 12–15 · descanso 60s'],['Panturrilha máquina','2 × 12–15 · descanso 60s'],['Prancha elevada','2 × 20–30s · descanso 45s']]}
 ],sessions:[],measurements:[],nutrition:[],recovery:[],pending:null,history:[],aiMessages:[],timerSeconds:0});
 let state=load(),page='inicio',timer=null,seconds=0,activeWorkout=null;
-if(state.personalPlanVersion!==3){
+if(state.personalPlanVersion!==4){
   const originalNames=['Treino A · Corpo inteiro','Treino B · Corpo inteiro','Treino C · Corpo inteiro'];
   const isOriginal=Array.isArray(state.workouts)&&state.workouts.length===3&&state.workouts.every((w,i)=>w.name===originalNames[i]);
   if(isOriginal||!Array.isArray(state.workouts)||!state.workouts.length) state.workouts=seed().workouts;
   state.profile=state.profile||seed().profile;
   state.profile.trainingDays=4;
+  state.profile.trainingTime='06:30–07:30';
+  state.profile.trainingPeriod='Manhã';
   state.profile.weight=69;
   state.profile.height=169;
   state.profile.age=28;
@@ -24,7 +26,7 @@ if(state.personalPlanVersion!==3){
   if(!state.project12.start)state.project12.start='2027-01-04';
   state.project12=state.project12||{};
   if(!state.project12.protein)state.project12.protein=130;
-  state.personalPlanVersion=3;
+  state.personalPlanVersion=4;
   state.planNotes=seed().planNotes;
   save();
 }
