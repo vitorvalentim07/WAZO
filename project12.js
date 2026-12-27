@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const phases=[
- ['Readaptação','Musculação 3–4x/semana; corpo inteiro, cargas leves, técnica e descanso.'],
+ ['Readaptação','Musculação 4x/semana na Panobianco: dois treinos superiores e dois inferiores, cargas leves, técnica e recuperação.'],
  ['Introdução ao CrossFit','Musculação 3x e CrossFit 1–2x/semana, conforme recuperação. Escale os WODs.'],
  ['Consolidar a rotina','Manter frequência tolerável; progredir gradualmente em repetições e cargas.'],
  ['Hipertrofia de base','Priorizar musculação com progressão e CrossFit como complemento.'],
@@ -22,10 +22,10 @@ const foods=[
  ['Pão francês',300,8,58,3],['Banana',89,1.1,23,0.3],
  ['Aveia',394,14,66,9],['Leite integral',61,3.2,4.8,3.3],
  ['Iogurte natural',61,3.5,4.7,3.3],['Batata cozida',87,1.9,20,0.1],
- ['Suco de laranja natural',45,0.7,10,0.2],['Azeite',884,0,0,100]
+ ['Suco de laranja natural',45,0.7,10,0.2],['Tilápia grelhada',128,26,0,2.7],['Atum em água drenado',116,26,0,1],['Sardinha',208,25,0,11],['Iogurte tipo skyr natural',60,11,4,0.2],['Queijo cottage',98,11,3,4],['Lentilha cozida',93,6.3,16,0.4],['Azeite',884,0,0,100]
 ];
 const num=x=>Number(x)||0;
-function cfg(){return state.project12||(state.project12={start:'',kcal:'',protein:''})}
+function cfg(){return state.project12||(state.project12={start:'2027-01-04',kcal:'',protein:''})}
 function monthIndex(){const s=cfg().start;if(!s)return 0;const d=new Date(s+'T12:00:00'),n=new Date();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return Math.max(0,Math.min(11,m))}
 function plan(){
  const c=cfg(),m=monthIndex(),last=state.recovery?.at(-1);
@@ -34,7 +34,7 @@ function plan(){
  const sessions=(state.sessions||[]).filter(x=>x.date&&new Date(x.date+'T12:00:00')>=new Date(Date.now()-14*86400000));
  const effort=sessions.length?sessions.reduce((a,x)=>a+num(x.rpe),0)/sessions.length:0;
  const adjustment=recent&&(last.pain==='Sim'||num(last.fatigue)>=7||num(last.sleep)<6)?'Reduza a intensidade ou descanse; não progrida cargas com dor.':sessions.length>=3&&effort>=8?'Esforço médio alto nas últimas sessões: mantenha ou reduza o volume antes de progredir.':sessions.length>=3?'Se completou as repetições com técnica e sem dor, considere um pequeno aumento de carga.':'Registre as sessões para receber sugestões de progressão.';
- return '<section class="panel section"><div class="eyebrow lime">PROJETO PESSOAL · 12 MESES</div><h2>Seu ciclo de evolução</h2><p>'+esc(c.start?'Mês '+(m+1)+' de 12 · '+phases[m][0]:'Defina a data de início para acompanhar o ciclo.')+'</p><p>'+esc(phases[m][1])+'</p><p class="notice">'+esc(tip)+'</p><p class="notice">Ajuste sugerido: '+esc(adjustment)+'</p><form id="project12Config"><div class="field"><label>Data de início</label><input name="start" type="date" value="'+esc(c.start)+'" required></div><button class="btn primary">SALVAR INÍCIO</button></form><details><summary>Ver planejamento dos 12 meses</summary>'+phases.map((p,i)=>'<div class="workout-row"><b>Mês '+(i+1)+' · '+esc(p[0])+'</b><p>'+esc(p[1])+'</p></div>').join('')+'</details><p class="muted small">Roteiro orientativo. Ajuste a carga com um profissional e registre a recuperação. A fase muda pela data; as fichas não são substituídas automaticamente.</p></section>';
+ return '<section class="panel section"><div class="eyebrow lime">PROJETO PESSOAL · 12 MESES</div><h2>Seu ciclo de evolução</h2><p>'+esc(c.start?(today()<c.start?'Início em '+dateBR(c.start)+' · preparação do primeiro mês':'Mês '+(m+1)+' de 12 · '+phases[m][0]):'Defina a data de início para acompanhar o ciclo.')+'</p><p>'+esc(phases[m][1])+'</p><p><b>Rotina do primeiro mês:</b> segunda · Superior A; terça · Inferior A; quinta · Superior B; sábado · Inferior B. Quarta, sexta e domingo ficam para descanso ou atividade leve.</p><p class="muted small">Semanas 1–2: 2 séries por exercício, esforço 5–6/10. Semanas 3–4: mantenha 2 séries e só aumente para 3 nos exercícios bem tolerados, sem dor e com boa recuperação.</p><p class="notice">'+esc(tip)+'</p><p class="notice">Ajuste sugerido: '+esc(adjustment)+'</p><form id="project12Config"><div class="field"><label>Data de início</label><input name="start" type="date" value="'+esc(c.start)+'" required></div><button class="btn primary">SALVAR INÍCIO</button></form><details><summary>Ver planejamento dos 12 meses</summary>'+phases.map((p,i)=>'<div class="workout-row"><b>Mês '+(i+1)+' · '+esc(p[0])+'</b><p>'+esc(p[1])+'</p></div>').join('')+'</details><p class="muted small">Roteiro orientativo. Ajuste a carga com um profissional e registre a recuperação. A fase muda pela data; as fichas não são substituídas automaticamente.</p></section>';
 }
 function nutrition(){
  const c=cfg(),entries=(state.nutrition||[]).filter(n=>n.date===today()),k=entries.reduce((a,n)=>a+num(n.calories),0),p=entries.reduce((a,n)=>a+num(n.protein),0);
