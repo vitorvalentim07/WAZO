@@ -3,6 +3,7 @@
 'use strict';
 state.progressPhotos=Array.isArray(state.progressPhotos)?state.progressPhotos:[];
 state.progressTab=state.progressTab||'peso';
+const exerciseArtFor=function(text){const s=String(text||'').toLowerCase();return /peito|peitoral|supino/.test(s)?'exercise-chest.svg':/costas|dorsal|remada|puxada/.test(s)?'exercise-back.svg':/ombro|deltoide/.test(s)?'exercise-shoulders.svg':/braço|bíceps|tríceps/.test(s)?'exercise-arms.svg':/perna|quadríceps|glúte|posterior|agachamento|leg press/.test(s)?'exercise-legs.svg':'exercise-conditioning.svg';};
 const workoutArt=function(w){
  const s=((w&&w.focus)||'').toLowerCase();
  return /peito|costas|ombro|superior/.test(s)?'exercise-chest.svg':/perna|glúte|inferior|posterior/.test(s)?'exercise-legs.svg':'exercise-back.svg';
@@ -71,10 +72,10 @@ action=function(a,id){
   const w=(state.workouts||[]).find(x=>x.id===id),name=id||'Exercício';let ex=null;
   (state.workouts||[]).forEach(x=>(x.items||[]).forEach(y=>{if(y[0]===name)ex=y;}));
   const focus=ex?ex[1]:(w?w.focus:'Movimento de musculação');
-  modal(name,'<div class="w95-exercise-modal">'+exerciseVisual(name)+'<p><b>Grupo muscular:</b> '+esc(focus)+'</p><p><b>Prescrição:</b> '+esc(ex?ex[1]:'Conforme sua ficha')+'</p><p>Execute com movimento controlado, amplitude confortável e carga que permita manter a técnica. Solte o ar durante o esforço e inspire no retorno.</p><p>Evite impulso, compensações e qualquer movimento que provoque dor. Ajuste o equipamento antes de começar.</p>'+exerciseVideoLink(name)+'<p class="w95-muted">Ilustração orientativa. A imagem não substitui demonstração presencial nem avaliação da execução.</p></div>');return;
+  modal(name,'<div class="w95-exercise-modal"><img src="./assets/'+exerciseArtFor(focus)+'" alt="Ilustração do grupo muscular">'+exerciseVisual(name)+'<p><b>Grupo muscular:</b> '+esc(focus)+'</p><p><b>Prescrição:</b> '+esc(ex?ex[1]:'Conforme sua ficha')+'</p><p>Execute com movimento controlado, amplitude confortável e carga que permita manter a técnica. Solte o ar durante o esforço e inspire no retorno.</p><p>Evite impulso, compensações e qualquer movimento que provoque dor. Ajuste o equipamento antes de começar.</p>'+exerciseVideoLink(name)+'<p class="w95-muted">Ilustração orientativa. A imagem não substitui demonstração presencial nem avaliação da execução.</p></div>');return;
  }
  if(a==='exercise-info'){
-  const x=exercises[Number(id)];if(x){modal(x[0],'<div class="w95-exercise-modal">'+exerciseVisual(x[0])+'<p><b>Grupo muscular:</b> '+esc(x[1])+'</p><p><b>Equipamento:</b> '+esc(x[2])+'</p><p>Faça cada repetição com controle, mantendo postura estável e amplitude confortável. Interrompa se sentir dor.</p>'+exerciseVideoLink(x[0])+'</div>');return;}
+  const x=exercises[Number(id)];if(x){modal(x[0],'<div class="w95-exercise-modal"><img src="./assets/'+exerciseArtFor(x[1])+'" alt="Ilustração do grupo muscular">'+exerciseVisual(x[0])+'<p><b>Grupo muscular:</b> '+esc(x[1])+'</p><p><b>Equipamento:</b> '+esc(x[2])+'</p><p>Faça cada repetição com controle, mantendo postura estável e amplitude confortável. Interrompa se sentir dor.</p>'+exerciseVideoLink(x[0])+'</div>');return;}
  }
  wazoOldAction(a,id);
 };
