@@ -1500,6 +1500,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 
-/* WAZO v104 — imagens independentes por ficha, sem sprite sheet ou recortes cruzados */
-.w95-workout-card>.w95-workout-photo{display:block;width:112px;height:145px;min-width:112px;object-fit:cover;object-position:center;border-radius:11px;background:#202326;box-shadow:inset 0 0 0 1px #ffffff18}
+/* WAZO v105 — atlas 2x2 com recortes consistentes por ficha */
+.w95-workout-card>.w95-workout-photo{width:112px;height:145px;min-width:112px;border-radius:11px;background-image:url('./assets/wazo-training-cards.webp');background-repeat:no-repeat;background-size:200% 200%;background-color:#202326;box-shadow:inset 0 0 0 1px #ffffff18;position:relative;overflow:hidden}
+.w95-workout-photo-a{background-position:0 0}
+.w95-workout-photo-b{background-position:0 100%}
+.w95-workout-photo-c{background-position:100% 0}
+.w95-workout-photo-d{background-position:100% 100%}
 @media(max-width:720px){.w95-workout-card>.w95-workout-photo{width:112px;height:145px;min-width:112px}}
