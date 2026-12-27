@@ -181,7 +181,42 @@ function action(a,id){if(a==='start-workout'){let w=state.workouts.find(x=>x.id=
 function modal(title,body){document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" id="backdrop"><div class="modal"><h2>${title}</h2>${body}<div class="modal-actions"><button class="btn primary" data-action="close-modal">FECHAR</button></div></div></div>`;document.getElementById('backdrop').addEventListener('click',e=>{if(e.target.id==='backdrop')closeModal()})}
 function closeModal(){document.getElementById('modalRoot').innerHTML=''}
 document.addEventListener('click',e=>{if(e.target.closest('[data-action="close-modal"]'))closeModal()});
-function openWorkout(w){let body=`<form id="sessionForm"><div class="field"><label>Nome da sessão</label><input name="name" value="${esc(w.name)}" required></div><div class="field"><label>Percepção de esforço (RPE 1–10)</label><input name="rpe" type="number" min="1" max="10" value="5" required></div><div class="field"><label>Duração (minutos)</label><input name="duration" type="number" min="1" value="45"></div><div class="field"><label>Exercícios realizados e cargas por série (kg)</label>${w.items.map((x,i)=>{const sets=Math.max(1,Math.min(4,Number((String(x[1]).match(/^(\\d+)/)||[])[1]||2)));return `<div class="workout-row"><label class="checkline"><input type="checkbox" name="ex${i}" checked> <b>${esc(x[0])}</b> · ${esc(x[1])}</label><div class="grid grid-2">${Array.from({length:sets},(_,j)=>`<div class="field"><label>Série ${j+1} · carga (kg)</label><input name="weight${i}_${j}" type="number" min="0" step="0.5" placeholder="0"></div>`).join('')}</div></div>`}).join('')}</div><div class="field"><label>Observações / técnica / desconforto</label><textarea name="notes" rows="2" placeholder="Registre como foi a sessão..."></textarea></div><button class="btn primary">CONCLUIR E SALVAR TREINO</button></form>`;modal('Registrar sessão',body);document.getElementById('sessionForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),done=w.items.map((x,i)=>({name:x[0],prescription:x[1],sets:Array.from(f.keys()).filter(k=>k.startsWith('weight'+i+'_')).map(k=>({set:Number(k.split('_')[1])+1,weight:Number(f.get(k))||null})).filter(v=>v.weight!==null)})).filter((x,i)=>f.has('ex'+i));state.sessions.unshift({id:Date.now(),date:today(),name:f.get('name'),rpe:Number(f.get('rpe')),duration:Number(f.get('duration')),exercises:done,notes:f.get('notes')});save();closeModal();nav('treino');toast('Sessão registrada com cargas por série.')})}
+function openWorkout(w){
+ const progress=state.loadProgress||{};
+ const body=`<form id="sessionForm"><div class="field"><label>Nome da sessão</label><input name="name" value="${esc(w.name)}" required></div>
+ <div class="field"><label>Esforço geral (RPE 1–10)</label><input name="rpe" type="number" min="1" max="10" value="5" required></div>
+ <div class="field"><label>Duração (minutos)</label><input name="duration" type="number" min="1" value="45" required></div>
+ <div class="field"><label>Houve dor ou desconforto nesta sessão?</label><select name="pain" required><option value="">Selecione</option><option value="no">Não</option><option value="yes">Sim</option></select></div>
+ <p class="muted small">As cargas sugeridas são referências, não metas obrigatórias. Registre o que realmente fez. Marque a progressão somente se completou todas as séries no topo da faixa, com boa técnica e sem dor.</p>
+ ${w.items.map((x,i)=>{const sets=Math.max(1,Math.min(4,Number((String(x[1]).match(/^(\d+)/)||[])[1]||2)));const prev=progress[x[0]]||{};return `<div class="workout-row"><label class="checkline"><input type="checkbox" name="ex${i}" checked> <b>${esc(x[0])}</b> · ${esc(x[1])}</label>
+ <div class="grid grid-2">${Array.from({length:sets},(_,j)=>`<div class="field"><label>Série ${j+1} · carga (kg)</label><input name="weight${i}_${j}" type="number" min="0" step="0.1" value="${esc(prev.next??'')}" placeholder="Opcional"></div>`).join('')}</div>
+ <label class="checkline"><input type="checkbox" name="ready${i}"> Completei o topo das repetições com técnica e reserva</label></div>`}).join('')}
+ <div class="field"><label>Observações</label><textarea name="notes" rows="2"></textarea></div><button class="btn primary">CONCLUIR E SALVAR TREINO</button></form>`;
+ modal('Registrar sessão',body);
+ document.getElementById('sessionForm').addEventListener('submit',e=>{
+ e.preventDefault();const f=new FormData(e.target),rpe=Number(f.get('rpe')),pain=f.get('pain')==='yes';
+ const recent=[...(state.recovery||[])].filter(x=>x.date&&x.date<=today()).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const recentDays=recent?(new Date(today()+'T12:00:00')-new Date(recent.date+'T12:00:00'))/86400000:Infinity;
+ const caution=pain||String(state.profile?.limitations||'').trim()||(recentDays<=3&&(recent.pain==='Sim'||Number(recent.fatigue)>=7||(recent.sleep!==''&&recent.sleep!=null&&Number(recent.sleep)<6)));
+ const done=w.items.map((x,i)=>{
+ const sets=Array.from(f.keys()).filter(k=>k.startsWith('weight'+i+'_')).map(k=>({set:Number(k.split('_')[1])+1,weight:f.get(k)===''?null:Number(f.get(k))})).filter(v=>v.weight!==null);
+ return {name:x[0],prescription:x[1],sets,ready:f.has('ready'+i)};
+ }).filter((x,i)=>f.has('ex'+i));
+ state.loadProgress=state.loadProgress||{};
+ done.forEach(ex=>{
+ const weights=ex.sets.map(s=>s.weight);if(!weights.length)return;
+ const base=Math.min(...weights),uniform=weights.length>=Math.max(1,Math.min(4,Number((String(ex.prescription).match(/^(\d+)/)||[])[1]||2)))&&weights.every(v=>v===base);
+ // Only progress on two consecutive successful sessions at the same load.
+ const old=state.loadProgress[ex.name]||{};
+ const good=!caution&&rpe<=7&&ex.ready&&uniform&&base>0;
+ const streak=good?(old.base===base?(old.streak||0)+1:1):0;
+ const next=good&&streak>=2?Math.round((base+Math.min(2.5,base*0.05))*10)/10:base;
+ state.loadProgress[ex.name]={base,next,streak:streak>=2?0:streak};
+ });
+ state.sessions.unshift({id:Date.now(),date:today(),name:f.get('name'),rpe,duration:Number(f.get('duration')),exercises:done,notes:f.get('notes'),pain:pain?'Sim':'Não'});
+ save();closeModal();nav('treino');toast(caution?'Sessão salva. Evite progredir com dor ou recuperação baixa.':'Sessão salva. Referências atualizadas.');
+ });
+}
 function openWorkoutEditor(w){let old=w||{id:'NOVA',name:'Nova ficha',focus:'Treino personalizado',items:[]};let body=`<form id="workoutEdit"><div class="field"><label>Nome da ficha</label><input name="name" value="${esc(old.name)}" required></div><div class="field"><label>Foco</label><input name="focus" value="${esc(old.focus)}"></div><div class="field"><label>Exercícios (um por linha: nome | séries × reps)</label><textarea name="items" rows="8" required>${old.items.map(x=>x.join(' | ')).join('\n')}</textarea></div><button class="btn primary">SALVAR FICHA</button></form>`;modal(w?'Editar ficha':'Criar ficha',body);document.getElementById('workoutEdit').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),items=String(f.get('items')).split('\n').map(x=>x.split('|').map(y=>y.trim())).filter(x=>x[0]).map(x=>[x[0],x[1]||'3 × 10']);let data={id:w?w.id:'W'+Date.now(),name:f.get('name'),focus:f.get('focus'),items};if(w)state.workouts=state.workouts.map(x=>x.id===w.id?data:x);else state.workouts.push(data);save();closeModal();nav('treino');toast('Ficha salva.')})}
 function startTimer(n){clearInterval(timer);seconds=n;let d=document.getElementById('timerDisplay');if(d)d.textContent=fmt(seconds);timer=setInterval(()=>{seconds--;let el=document.getElementById('timerDisplay');if(el)el.textContent=fmt(Math.max(0,seconds));if(seconds<=0){clearInterval(timer);timer=null;toast('Descanso concluído.')}},1000)}
 function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
