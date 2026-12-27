@@ -14,7 +14,7 @@ if(state.personalPlanVersion!==2){
   state.profile=state.profile||seed().profile;
   state.profile.trainingDays=4;
   state.profile.equipment='Academia Panobianco · musculação e máquinas';
-  state.profile.goal=state.profile.goal||seed().profile.goal;
+  state.profile.goal='Recomposição corporal: reduzir gradualmente gordura abdominal e da cintura, desenvolver peitoral, costas, ombros e braços, fortalecer pernas e glúteos e construir um físico musculoso e definido, preservando massa muscular.';
   state.project12=state.project12||{};
   if(!state.project12.start)state.project12.start='2027-01-04';
   state.personalPlanVersion=2;
