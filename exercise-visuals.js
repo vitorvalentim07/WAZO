@@ -1,6 +1,7 @@
 (function(){
+ const legacy=window.exerciseVisual;
  const map=[
-  [/chest press máquina/,'chest-press-machine'],
+  [/chest press maquina/,'chest-press-machine'],
   [/chest press|supino reto|supino com halteres/,'dumbbell-chest-press'],
   [/supino inclinado/,'incline-bench-press'],
   [/remada com apoio no peito/,'chest-supported-dumbbell-row'],
@@ -8,14 +9,14 @@
   [/remada unilateral|remada com halter/,'dumbbell-row'],
   [/puxada pegada neutra|pegada fechada/,'close-grip-lat-pulldown'],
   [/puxada frontal/,'lat-pulldown'],
-  [/elevação lateral/,'machine-lateral-raise'],
-  [/tríceps na polia|tríceps.*corda/,'cable-overhead-triceps-extension'],
-  [/rosca bíceps na polia/,'biceps-curl'],
-  [/rosca bíceps|rosca.*halter/,'biceps-curl'],
+  [/elevacao lateral/,'machine-lateral-raise'],
+  [/triceps na polia|triceps.*corda/,'cable-overhead-triceps-extension'],
+  [/rosca biceps na polia/,'biceps-curl'],
+  [/rosca biceps|rosca.*halter/,'biceps-curl'],
   [/leg press/,'leg-press'],
   [/mesa flexora/,'seated-leg-curl'],
   [/cadeira extensora/,'leg-extension'],
-  [/elevação pélvica/,'hip-thrust-machine'],
+  [/elevacao pelvica/,'hip-thrust-machine'],
   [/panturrilha/,'seated-calf-raise-machine'],
   [/dead bug/,'dead-bug'],
   [/desenvolvimento/,'shoulder-press-machine'],
@@ -38,7 +39,7 @@
  function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  window.exerciseVisual=function(name){
   const id=findId(name),data=id&&window.WAZO_EXERCISE_ASSETS&&window.WAZO_EXERCISE_ASSETS.exercises[id];
-  if(!data)return '<div class="wazo-anatomy-fallback"><span class="wazo-anatomy-fallback-mark">W</span><span>Imagem anatômica ainda não disponível para este movimento.</span></div>';
+  if(!data)return '<div class="wazo-anatomy-fallback">'+(typeof legacy==='function'?legacy(name):'<span class="wazo-anatomy-fallback-mark">W</span><span>Imagem ilustrativa não disponível para este movimento.</span>')+'</div>';
   const imgs=data.images||{},first=imgs.start||imgs.hold||imgs.mid||imgs.end,second=imgs.end||imgs.mid||first;
   const frames='<div class="wazo-anatomy-frames"><figure><img src="'+first+'" alt="Posição inicial de '+safe(name)+'" loading="lazy"><figcaption>'+(imgs.hold?'POSIÇÃO':'INÍCIO')+'</figcaption></figure>'+(second&&second!==first?'<figure><img src="'+second+'" alt="Posição final de '+safe(name)+'" loading="lazy"><figcaption>FINAL</figcaption></figure>':'')+'</div>';
   const tags='<div class="wazo-muscle-tags"><span><b>Principal:</b> '+safe(data.primary.join(' · '))+'</span>'+(data.secondary.length?'<span><b>Auxiliares:</b> '+safe(data.secondary.join(' · '))+'</span>':'')+'</div>';
