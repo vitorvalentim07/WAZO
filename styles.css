@@ -1507,3 +1507,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .w95-workout-photo-c{background-position:100% 0}
 .w95-workout-photo-d{background-position:100% 100%}
 @media(max-width:720px){.w95-workout-card>.w95-workout-photo{flex-basis:104px;width:104px;height:104px;min-width:104px;min-height:104px}}
+/* WAZO 111 — controles claros para sono e edição dos registros de nutrição */
+.w95-quality-field{border:0;padding:0;margin:0;min-width:0}
+.w95-quality-field legend{font-size:10px;color:#77766f;font-weight:750;margin-bottom:7px}
+.w95-quality-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.w95-quality-options button,.w95-edit-entry,.w95-cancel-edit{min-height:39px;border:1px solid #e3dfd7;border-radius:10px;background:#fffefa;color:#555b59;font-size:11px;font-weight:750;padding:8px 10px;cursor:pointer;touch-action:manipulation}
+.w95-quality-options button.active{background:#b18b4d;border-color:#b18b4d;color:#fff;box-shadow:0 2px 7px #98713b30}
+.w95-log-row{min-width:0;overflow-wrap:anywhere}
+.w95-edit-entry{min-height:32px;justify-self:start;padding:6px 11px;background:#f4efe6;color:#8c6938;border-color:#e9dfcf;margin-top:5px}
+.w95-cancel-edit{background:#f2f0eb;color:#62645e}
+.w95-meal-form select,.w95-meal-form textarea,.w95-meal-form input{min-height:43px;touch-action:manipulation}
+.w95-meal-form select{appearance:auto;-webkit-appearance:menulist;position:relative;z-index:1;pointer-events:auto}
