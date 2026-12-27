@@ -59,6 +59,8 @@ views.performance=function(){
  if(tab==='fotos')body='<section class="w95-panel"><h3>Fotos de evolução</h3><p class="w95-muted">As fotos ficam salvas neste dispositivo. Use iluminação, distância e postura semelhantes para comparar com mais consistência.</p><label class="w95-photo-add">＋ ADICIONAR FOTO<input id="wazoProgressPhoto" type="file" accept="image/*" capture="environment"></label><div class="w95-photo-grid">'+(photos.map(x=>'<figure><img src="'+x.url+'" alt="Foto de evolução de '+esc(x.date)+'"><figcaption>'+dateBR(x.date)+'</figcaption></figure>').join('')||'<p class="w95-muted">Nenhuma foto registrada ainda.</p>')+'</div></section>';
  return '<section class="w95-page-intro"><div class="eyebrow">HISTÓRICO DO ATLETA</div><h2>Minha evolução</h2><p>Acompanhe peso, medidas e registros visuais ao longo do tempo.</p></section>'+tabs+body;
 };
+const wazoOldConfig=views.config;
+views.config=function(){const p=state.profile||{};return '<section class="w95-profile-hero"><div class="w95-profile-mark">W</div><div><small>PERFIL DO ATLETA</small><h2>'+esc(p.name||'Atleta WAZO')+'</h2><p>Performance em construção</p></div><span>⚙</span></section>'+wazoOldConfig();};
 const wazoOldAction=action;
 action=function(a,id){
  if(a==='wazo-water-add'){
