@@ -1070,3 +1070,155 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .overview-metric{padding:13px!important}
  .bottom-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
 }
+
+
+/* WAZO v92 — visual identity: warm porcelain, ink graphite & brushed brass */
+:root{
+ color-scheme:light;
+ --bg:#f3f1ec;--panel:#fffefa;--panel2:#f8f6f1;--line:#e5e0d6;
+ --muted:#77766f;--silver:#a98a54;--white:#242a2e;--lime:#b18b4d;
+ --gold:#b18b4d;--gold-deep:#886a37;--gold-soft:#f3ecdf;
+ --ink:#242a2e;--ink-soft:#41484c;--radius:18px;
+}
+html,body{background:#f3f1ec!important;color:#242a2e!important}
+body{font-family:Inter,'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:-.01em}
+.app-shell{background:#f3f1ec}
+.sidebar{background:#fbfaf7!important;border-color:#e8e3d9!important;box-shadow:8px 0 30px #292b2a08}
+.topbar{background:#fbfaf7!important;border-color:#e8e3d9!important;box-shadow:0 4px 18px #292b2a05}
+.main{background:#f3f1ec!important}
+.content{max-width:1440px;padding-top:24px}
+.topbar h1{font-size:clamp(22px,3vw,30px)!important;font-weight:750!important;letter-spacing:-.8px;color:#242a2e}
+.topbar .eyebrow,.side-label,.eyebrow{color:#9a7a43!important;letter-spacing:1.8px!important;font-weight:800}
+.live-pill{background:#f1ecdf!important;border:1px solid #e6dcc8!important;color:#806537!important}
+.status-dot{background:#b18b4d!important;box-shadow:0 0 0 4px #b18b4d1c!important}
+.brand img{filter:drop-shadow(0 4px 8px #242a2e0d)}
+.nav{gap:5px}
+.nav-item{border-radius:11px!important;color:#62645f!important;font-weight:650!important;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav-item i{color:#9b855d!important}
+.nav-item:hover{background:#f2eee5!important;color:#282d30!important}
+.nav-item.active{background:linear-gradient(100deg,#eee5d4,#f5f1e8)!important;color:#292d30!important;box-shadow:inset 3px 0 #b18b4d}
+.nav-item.active i{color:#9b783d!important}
+.local-status{background:#f5f3ed!important;border-color:#e8e2d7!important;border-radius:13px}
+.profile-mini{border-color:#e8e3d9!important}
+.avatar{background:#eee5d4!important;color:#866735!important;border:1px solid #e2d3b7!important}
+.page-visual-head{margin:0 0 20px!important;padding:21px 24px!important;border:1px solid #e4ddcf!important;border-radius:19px!important;background:linear-gradient(112deg,#fffefa 0%,#f4efe5 72%,#eee5d5 100%)!important;box-shadow:0 8px 28px #292b2a08!important}
+.page-visual-head h2{font-size:clamp(24px,3vw,34px)!important;letter-spacing:-1px!important;color:#242a2e!important}
+.page-visual-head p{color:#74736c!important;max-width:580px;line-height:1.65}
+.page-visual-head img{opacity:.9;max-width:112px}
+.panel,.metric,.home-performance-card,.home-achievements-section,.home-next-card,.wazo-kitchen,.recipe-row,.shopping-list li{
+ background:#fffefa!important;border:1px solid #e7e2d9!important;color:#292e31!important;
+ box-shadow:0 7px 24px #292b2a08!important;border-radius:18px!important;
+}
+.panel{padding:21px!important}
+.panel-head{margin-bottom:17px!important}
+.panel-title{font-size:11px!important;letter-spacing:1.45px!important;font-weight:850!important;color:#8a7045!important}
+.metric-value,.overview-metric>strong{color:#242a2e!important;font-weight:800!important;letter-spacing:-1px}
+.metric-label,.overview-metric>small{color:#77776f!important}
+.metric-icon,.overview-icon{color:#ad8748!important}
+.hero,.overview-hero,.run-hero,.home-hero-reference{
+ border:1px solid #e1d6c2!important;box-shadow:0 12px 32px #292b2a0c!important;
+}
+.hero,.overview-hero,.run-hero{background:linear-gradient(118deg,#fffefa,#f2ebdf)!important;color:#242a2e!important}
+.hero h2,.overview-hero h2,.run-hero h2{color:#242a2e!important;letter-spacing:-1.2px}
+.hero h2 span,.overview-hero h2 span,.run-hero h2 span{color:#a17d42!important}
+.hero p,.overview-hero p,.run-hero p{color:#696d6b!important}
+.overview-metric,.overview-focus,.overview-quick-links .quick-link{background:#fffefa!important;border:1px solid #e7e2d9!important;box-shadow:0 6px 20px #292b2a07!important}
+.overview-week-ring{background:conic-gradient(#b18b4d var(--progress),#e9e5dc var(--progress))!important}
+.overview-week-ring:before{background:#fffefa!important;border-color:#e6dfd2!important}
+.overview-week-ring strong{color:#242a2e!important}
+.overview-week-ring span,.focus-detail,.last-session-stats{color:#77776f!important}
+.focus-title,.focus-detail b,.last-session-stats b,.overview-empty b{color:#292e31!important}
+.dash-workout{border-color:#ece8df!important}
+.dash-workout-mark{background:#f2ecdf!important;border-color:#e4d7bf!important;color:#94713a!important}
+.quick-link>span{color:#a27d42!important}
+.btn{background:#f4f0e7!important;border:1px solid #e3d8c4!important;color:#765c32!important;border-radius:11px!important;font-weight:800!important;letter-spacing:.35px;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 15px #242a2e12!important}
+.btn.primary,.hero .btn.primary{background:linear-gradient(135deg,#b99459,#9d783f)!important;border:1px solid #9b773f!important;color:#fff!important;box-shadow:0 5px 14px #9d783f2b!important}
+.btn.ghost{background:#fffefa!important;color:#62655f!important;border-color:#e3e1da!important}
+.btn.danger{background:#fbefed!important;color:#a24e43!important;border-color:#efd8d4!important}
+.tag{background:#f6f5f1!important;border-color:#e8e5dd!important;color:#6e716b!important}
+.tag.lime-tag{background:#f3ecdf!important;border-color:#e7dbc4!important;color:#8e6d39!important}
+.progress{background:#ece9e2!important;border-radius:99px!important;overflow:hidden}
+.progress span{background:linear-gradient(90deg,#c4a36c,#98733c)!important;border-radius:99px!important}
+.workout-row,.exercise-row,.history-row{border-color:#ece8e0!important}
+.exercise-thumb{background:#f3eee4!important;color:#9c7942!important}
+.field label{color:#686b65!important;font-weight:700}
+.field input,.field select,.field textarea,input,select,textarea{background:#fffefa!important;color:#292e31!important;border:1px solid #dedfd9!important;border-radius:10px!important}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#b18b4d!important;box-shadow:0 0 0 3px #b18b4d20!important;outline:0!important}
+.tabs .tab{background:#fffefa!important;border-color:#e6e2d9!important;color:#72736d!important}
+.tabs .tab.active{background:#f2eadb!important;border-color:#dfcfb0!important;color:#856536!important}
+.table th{color:#858176!important;border-color:#e8e4dc!important}
+.table td{color:#454b4d!important;border-color:#efede7!important}
+.station,.set-exercise,.recipe-card{background:#fffefa!important;border-color:#e7e2d9!important;color:#292e31!important}
+.set-grid span,.set-grid label{color:#817253!important}
+.set-grid input{background:#f8f7f3!important;color:#292e31!important;border-color:#e2dfd6!important}
+.saved-set b{color:#292e31!important}.saved-set small{color:#77776f!important}
+.notice{background:#f6f0e5!important;border:1px solid #e9ddc7!important;border-left:3px solid #b18b4d!important;color:#6c5a3b!important;border-radius:10px!important}
+.empty{color:#828078!important}
+.modal-backdrop{background:#20282d77!important;backdrop-filter:blur(5px)}
+.modal{background:#fffefa!important;border:1px solid #e7e2d9!important;color:#292e31!important;box-shadow:0 24px 80px #171c2040!important;border-radius:20px!important}
+.modal h2{color:#292e31!important}
+.checkline{color:#555e5e!important}.checkline input{accent-color:#a78349!important}
+.toast{background:#292f32!important;color:#fffefa!important;border:1px solid #b18b4d!important;box-shadow:0 8px 24px #20282d30}
+.bottom-nav{background:#fbfaf7!important;border-color:#e7e2d9!important;box-shadow:0 -7px 24px #292b2a0a!important;backdrop-filter:blur(18px)}
+.bottom-nav button{color:#77776f!important;font-weight:700!important}
+.bottom-nav button.active{color:#96723b!important}
+.exercise-anatomy,.exercise-visual{background:#f5f1e9!important;border-color:#e5dccb!important}
+.exercise-video-link{background:#f5f0e6!important;border-color:#e3d6bf!important;color:#765b32!important}
+.wazo-coach-widget{filter:drop-shadow(0 8px 20px #242a2e16)}
+.wazo-coach-launcher{background:#fffefa!important;color:#292e31!important;border-color:#e5dccb!important;box-shadow:0 12px 30px #242a2e1c!important}
+.wazo-coach-launcher-avatar,.wazo-coach-mini-avatar{background:radial-gradient(circle at 50% 25%,#f4ead7,#ddd1bb 72%)!important;border-color:#ddc9a5!important}
+.wazo-coach-popover,.wazo-ai-chat{background:#fffefa!important;border-color:#e6e1d8!important;color:#292e31!important}
+.wazo-coach-widget-head{border-color:#ece8df!important}
+.wazo-coach-widget-head b{color:#292e31!important}
+.wazo-coach-widget-head small,.wazo-coach-disclaimer{color:#818078!important}
+.wazo-coach-close{color:#59615f!important}
+.wazo-coach-popover .wazo-coach-messages,.wazo-coach-messages{background:#f7f6f1!important;border-color:#e8e5dc!important}
+.wazo-coach-message{background:#f0f0eb!important;border-color:#e7e5dc!important;color:#303638!important}
+.wazo-coach-message.user{background:#f4ecdf!important;border-color:#e8dbc2!important}
+.wazo-coach-message b{color:#98743d!important}
+.wazo-coach-message p{color:#3d4547!important}
+.wazo-coach-consent{color:#73766e!important}
+.wazo-coach-launcher-label small{color:#777970!important}
+.shopping-list li{background:#fffefa!important;border-color:#e7e2d9!important}
+.shopping-list li label{color:#3d4547!important}
+.shopping-list li input{accent-color:#a78349!important}
+.wazo-settings-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:18px;align-items:start}
+.wazo-settings-profile,.wazo-settings-data{height:100%}
+.wazo-profile-summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.wazo-profile-monogram{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#f1e8d8,#e6d8bd);border:1px solid #e0cfad;color:#896a37;font-size:27px;font-weight:850}
+.wazo-profile-copy h3{margin:4px 0 5px;color:#292e31;font-size:21px;letter-spacing:-.6px}
+.wazo-profile-copy p{margin:0;color:#77776f;font-size:12px;line-height:1.55}
+.wazo-profile-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.wazo-profile-chips span{padding:6px 9px;border:1px solid #e9e3d8;border-radius:99px;background:#f8f6f1;color:#74694f;font-size:10px;font-weight:750}
+.wazo-cycle-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #eee9df}
+.wazo-cycle-strip span{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wazo-cycle-strip small{color:#9a7b49;font-size:9px;font-weight:850;letter-spacing:1px}
+.wazo-cycle-strip b{color:#3c4445;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.wazo-settings-actions{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+.wazo-settings-actions .btn,.wazo-settings-actions label{display:flex;align-items:center;justify-content:center;min-height:43px;cursor:pointer}
+.wazo-profile-form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.wazo-profile-form-actions .btn{min-height:46px}
+.wazo-about{margin-top:18px}
+.wazo-about .notice{margin-top:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #b18b4d!important;outline-offset:3px}
+@media(max-width:900px){.wazo-settings-layout{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .content{padding:15px 13px calc(100px + env(safe-area-inset-bottom))!important}
+ .topbar{background:#fbfaf7!important}
+ .page-visual-head{padding:17px!important;margin-bottom:14px!important}
+ .page-visual-head img{max-width:78px}
+ .panel{padding:16px!important}
+ .wazo-profile-summary{grid-template-columns:auto minmax(0,1fr);gap:13px}
+ .wazo-profile-summary>.btn{grid-column:1/-1;width:100%;min-height:45px}
+ .wazo-profile-monogram{width:56px;height:56px;border-radius:17px}
+ .wazo-profile-copy h3{font-size:18px}
+ .wazo-cycle-strip{gap:8px;margin-top:16px}
+ .wazo-cycle-strip b{font-size:10px}
+ .wazo-settings-actions{gap:8px}
+ .wazo-profile-form-actions{flex-direction:column}
+ .wazo-profile-form-actions .btn{width:100%}
+ .bottom-nav{padding:6px 3px max(8px,env(safe-area-inset-bottom))!important}
+ .bottom-nav button{font-size:8px;gap:2px}
+}
+@media(max-width:380px){.wazo-cycle-strip{grid-template-columns:1fr}.wazo-profile-chips span{font-size:9px}}
