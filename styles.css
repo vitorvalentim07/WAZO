@@ -889,3 +889,37 @@ body{background:#30363d;color:#f7f9fa}
 input,select,textarea,.field input,.field select,.field textarea{background:#353d45!important;color:#f7f9fa!important;border-color:#687580!important}
 .muted,.small,.side-label,.eyebrow{color:#c1cbd2}
 .btn.primary{background:#d9e2e8;color:#263039}
+
+/* WAZO final polish — fast daily use */
+:root{color-scheme:dark;--bg:#30363d;--panel:#414951;--panel2:#4b555e;--line:#697580;--muted:#c4cdd3;--white:#f7f9fb}
+body{background:#30363d}
+.wazo-training-shortcut{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;margin:0 0 16px;border:1px solid #77838d;border-radius:15px;background:linear-gradient(120deg,#4c5761,#3b444c);box-shadow:0 8px 24px #1115}
+.wazo-training-shortcut h3{margin:6px 0;font:800 24px 'Barlow Condensed';letter-spacing:.3px}
+.wazo-training-shortcut p{margin:0 0 7px;color:#e0e6ea;font-size:12px;line-height:1.5}
+.wazo-training-shortcut small{color:#d0d9df;font-size:10px}
+.workout-exercise-list{margin-top:12px;border-top:1px solid #697580;padding-top:9px}
+.workout-exercise-list summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:#e4ebef;font-size:11px;font-weight:700;list-style:none}
+.workout-exercise-list summary::-webkit-details-marker{display:none}
+.workout-exercise-list summary:after{content:'＋';margin-left:auto;font-size:17px;color:#d9e2e8}
+.workout-exercise-list[open] summary:after{content:'−'}
+.workout-exercise-list .workout-row{padding:8px 0}
+.bottom-nav{background:#394149!important;border-color:#687580!important;backdrop-filter:blur(14px)}
+.bottom-nav button{color:#e0e6ea;min-width:0;flex:1;min-height:43px;font-size:9px;font-weight:600;touch-action:manipulation}
+.bottom-nav button span{font-size:18px}
+.bottom-nav button.active{color:#fff!important}
+.btn,.nav-item,.bottom-nav button,button{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #eef3f6;outline-offset:2px}
+#sessionForm .field input,#sessionForm .field select,#sessionForm .field textarea{min-height:44px}
+#sessionForm .workout-row{padding:14px 0}
+#sessionForm .checkline{line-height:1.5}
+@media(max-width:720px){
+ .wazo-training-shortcut{align-items:stretch;flex-direction:column;padding:16px;gap:12px}
+ .wazo-training-shortcut h3{font-size:22px}
+ .wazo-training-shortcut .btn{width:100%;min-height:48px}
+ .bottom-nav{padding:6px 2px max(7px,env(safe-area-inset-bottom))!important}
+ .bottom-nav button{font-size:8px;gap:2px}
+ .bottom-nav button span{font-size:17px}
+ .content{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+ .workout-exercise-list summary{min-height:44px}
+}
+@media(max-width:360px){.bottom-nav button{font-size:7px}.bottom-nav button span{font-size:16px}}
