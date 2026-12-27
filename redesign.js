@@ -31,7 +31,7 @@ views.treino=function(){
  return '<section class="w95-page-intro"><div class="eyebrow">SEU PLANO DE TREINAMENTO</div><h2>Treinos</h2><p>Quatro sessões por semana, com força, técnica e recuperação.</p><div class="w95-tabs"><span class="active">Semana</span><span>Exercícios</span><span>Histórico</span></div></section>'+
  '<section class="w95-workout-list">'+ws.map(function(w,i){
   const img=workoutArt(w),items=(w.items||[]).slice(0,4);
-  return '<article class="w95-workout-card"><img src="./assets/'+img+'" alt="Ilustração muscular do treino '+esc(w.id)+'"><div class="w95-workout-copy"><small>TREINO '+esc(w.id)+'</small><b>'+esc(w.name.replace(/^Treino [A-D] · /,''))+'</b><span>'+esc(w.focus||'Treinamento de força')+'</span><em>'+items.length+' exercícios em destaque</em><button data-action="start-workout" data-id="'+esc(w.id)+'">ABRIR TREINO <b>›</b></button></div></article>';
+  return '<article class="w95-workout-card"><img src="./assets/'+img+'" alt="Ilustração muscular do treino '+esc(w.id)+'"><div class="w95-workout-copy"><small>TREINO '+esc(w.id)+'</small><b>'+esc(w.name.replace(/^Treino [A-D] · /,''))+'</b><span>'+esc(w.focus||'Treinamento de força')+'</span><em>'+items.length+' exercícios em destaque</em><div class="w95-exercise-pills">'+items.map(function(it){return '<button type="button" data-wazo-exercise="'+esc(it[0])+'">'+esc(it[0])+'</button>';}).join('')+'</div><button data-action="start-workout" data-id="'+esc(w.id)+'">ABRIR TREINO <b>›</b></button></div></article>';
  }).join('')+'</section><section class="w95-panel"><b>Seu ritmo, sua evolução.</b><p>Registre as séries e cargas durante cada sessão. O WAZO acompanha seu histórico e sugere progressões graduais.</p></section>';
 };
 views.nutricao=function(){
