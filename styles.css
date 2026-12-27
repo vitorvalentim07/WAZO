@@ -1470,3 +1470,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .w97-bottom-nav button{font-size:8px!important}
  .w97-athlete-details>div{grid-template-columns:18px 82px minmax(0,1fr)}
 }
+
+/* WAZO v100 — exercise-specific anatomy atlas */
+.wazo-anatomy-visual{width:100%;min-width:0;padding:9px;border:1px solid #e7e0d5;border-radius:13px;background:#fffefa;color:#303638}
+.wazo-anatomy-frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.wazo-anatomy-frames figure{min-width:0;margin:0;overflow:hidden;border-radius:9px;background:#20272c}
+.wazo-anatomy-frames figure img{display:block;width:100%;height:154px;object-fit:contain;background:#20272c}
+.wazo-anatomy-frames figcaption{padding:5px 6px;background:#30383e;color:#e8d5b2;text-align:center;font-size:8px;font-weight:850;letter-spacing:1px}
+.wazo-muscle-tags{display:grid;gap:5px;margin-top:8px}
+.wazo-muscle-tags span{display:block;padding:6px 8px;border-radius:7px;background:#f5f1e9;color:#5e625d;font-size:9px;line-height:1.35}
+.wazo-muscle-tags b{color:#94713d}
+.wazo-anatomy-credit{display:block;margin-top:7px;color:#96938b;font-size:8px;line-height:1.3}
+.wazo-anatomy-fallback{display:flex;align-items:center;gap:8px;padding:10px;border:1px dashed #d7cebf;border-radius:10px;background:#f8f5ef;color:#77766f;font-size:9px}
+.wazo-anatomy-fallback-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#343b3e;color:#d2b27b;font-weight:900}
+.exercise-library-visual{margin-top:10px}
+.exercise-library-visual .wazo-anatomy-frames figure img{height:190px}
+.exercise-workout-row>.wazo-anatomy-visual{flex:0 0 142px;width:142px;padding:5px}
+.exercise-workout-row>.wazo-anatomy-visual .wazo-anatomy-frames{grid-template-columns:1fr 1fr;gap:3px}
+.exercise-workout-row>.wazo-anatomy-visual .wazo-anatomy-frames figure img{height:82px}
+.exercise-workout-row>.wazo-anatomy-visual .wazo-anatomy-frames figcaption{font-size:7px;padding:3px}
+.exercise-workout-row>.wazo-anatomy-visual .wazo-muscle-tags span{font-size:7px;padding:4px}
+.exercise-workout-row>.wazo-anatomy-visual .wazo-anatomy-credit{font-size:7px}
+.session-exercise-heading>.wazo-anatomy-visual{margin:7px 0}
+.modal .wazo-anatomy-visual{margin-bottom:12px}
+@media(max-width:720px){
+ .exercise-library-visual .wazo-anatomy-frames figure img{height:155px}
+ .exercise-workout-row>.wazo-anatomy-visual{flex-basis:116px;width:116px}
+ .exercise-workout-row>.wazo-anatomy-visual .wazo-anatomy-frames figure img{height:72px}
+}
