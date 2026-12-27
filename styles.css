@@ -197,7 +197,7 @@ body{background:#050607;color:#f4f5f5}
  .overview-modality-title{font-size:17px}
  .overview-columns{grid-template-columns:1fr}
  .overview-quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;left:0;right:0;bottom:0;padding:7px 4px max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#151819f5,#080a0bf8);border-top:1px solid #383e41;backdrop-filter:blur(18px);box-shadow:0 -12px 35px #0009}
+ .bottom-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;left:0;right:0;bottom:0;padding:7px 4px max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#151819f5,#080a0bf8);border-top:1px solid #383e41;backdrop-filter:blur(18px);box-shadow:0 -12px 35px #0009}
  .bottom-nav button{font-size:9px;gap:4px;align-content:center;min-height:44px;color:#b4bdc1}
  .bottom-nav button span{font-size:19px;line-height:1.1}
  .bottom-nav button.active{color:var(--lime);font-weight:700}
