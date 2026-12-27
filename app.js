@@ -7,17 +7,24 @@ const seed=()=>({profile:{name:'Atleta WAZO',height:169,weight:78,goal:'Reduzir 
 {id:'D',name:'Treino D · Inferior 2',focus:'Posterior, glúteos, pernas e core · adaptação',items:[['Agachamento goblet até banco ou hack machine leve','2 × 10 · descanso 90s'],['Levantamento terra romeno com halteres leves','2 × 10 · descanso 90s'],['Mesa flexora','2 × 10–12 · descanso 75s'],['Cadeira abdutora','2 × 12–15 · descanso 60s'],['Panturrilha máquina','2 × 12–15 · descanso 60s'],['Prancha elevada','2 × 20–30s · descanso 45s']]}
 ],sessions:[],measurements:[],nutrition:[],recovery:[],pending:null,history:[],aiMessages:[],timerSeconds:0});
 let state=load(),page='inicio',timer=null,seconds=0,activeWorkout=null;
-if(state.personalPlanVersion!==2){
+if(state.personalPlanVersion!==3){
   const originalNames=['Treino A · Corpo inteiro','Treino B · Corpo inteiro','Treino C · Corpo inteiro'];
   const isOriginal=Array.isArray(state.workouts)&&state.workouts.length===3&&state.workouts.every((w,i)=>w.name===originalNames[i]);
   if(isOriginal||!Array.isArray(state.workouts)||!state.workouts.length) state.workouts=seed().workouts;
   state.profile=state.profile||seed().profile;
   state.profile.trainingDays=4;
+  state.profile.weight=69;
+  state.profile.height=169;
+  state.profile.age=28;
+  state.profile.limitations='Intolerância à lactose: evitar leite, queijos e iogurtes convencionais; escolher versões zero lactose ou alternativas vegetais e conferir rótulos.';
+  state.profile.preferences='Rotina alimentar habitual: café da manhã às 8h, almoço às 12h e refeição à noite. Alimentos usuais: pão, ovos, feijão, farinha, arroz, macarrão, frango, carne, aipim e cuscuz. Incluir saladas diariamente. Usa creatina.';
   state.profile.equipment='Academia Panobianco · musculação e máquinas';
   state.profile.goal='Recomposição corporal: reduzir gradualmente gordura abdominal e da cintura, desenvolver peitoral, costas, ombros e braços, fortalecer pernas e glúteos e construir um físico musculoso e definido, preservando massa muscular.';
   state.project12=state.project12||{};
   if(!state.project12.start)state.project12.start='2027-01-04';
-  state.personalPlanVersion=2;
+  state.project12=state.project12||{};
+  if(!state.project12.protein)state.project12.protein=130;
+  state.personalPlanVersion=3;
   state.planNotes=seed().planNotes;
   save();
 }
