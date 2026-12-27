@@ -1222,3 +1222,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .bottom-nav button{font-size:8px;gap:2px}
 }
 @media(max-width:380px){.wazo-cycle-strip{grid-template-columns:1fr}.wazo-profile-chips span{font-size:9px}}
+
+/* WAZO v93 — readable graphite-on-porcelain home dashboard */
+.home-performance-card,.home-chart-panel,.home-achievements-section,.home-next-panel{background:#fffefa!important;border:1px solid #e5e0d6!important;color:#242a2e!important;box-shadow:0 7px 24px #292b2a0a!important}
+.home-stat-label,.home-section-head h3,.home-next-info>b,.home-achievement-grid b{color:#292e31!important}
+.home-stat-caption,.home-goal-foot,.home-ring-block>span,.home-section-head small,.home-chart-legend,.home-chart-empty,.home-achievement-grid small,.home-text-link,.home-next-info>span,.home-next-meta small,.home-recommendation{color:#6d716f!important}
+.home-ring-block{border-left-color:#e5e0d6!important;border-right-color:#e5e0d6!important}
+.home-ring{background:conic-gradient(#b18b4d var(--ring),#e8e3d9 0)!important}
+.home-ring:before{background:#f4f1ea!important;border-color:#d9d2c4!important}
+.home-ring b,.home-ring small{color:#292e31!important}
+.home-progress{background:#e9e5dc!important}.home-progress i{background:linear-gradient(90deg,#b18b4d,#d0b27d)!important;box-shadow:none!important}
+.home-chart-panel .chart-grid-lines line{stroke:#e4e0d7!important}
+.home-chart-panel .chart-y-labels,.home-chart-panel .chart-x-label{fill:#73766f!important}
+.home-chart-panel .chart-line-force{stroke:#9b7841!important}.home-chart-panel .chart-dots-force circle{fill:#9b7841!important}
+.home-chart-panel .chart-line-run{stroke:#a7bd45!important}.home-chart-panel .chart-dots-run circle{fill:#a7bd45!important}
+.home-chart-legend .legend-force{background:#9b7841!important}.home-chart-legend .legend-run{background:#a7bd45!important}
+.home-achievements-section .home-section-icon{color:#9b7841!important}
+.home-achievement-grid .achievement-card{background:#f8f6f1!important;border:1px solid #e5e0d6!important;color:#292e31!important}
+.home-achievement-grid .achievement-icon,.home-achievement-grid .achievement-check{color:#9b7841!important}
+.home-achievement-grid .achievement-progress{background:#e7e2d8!important}.home-achievement-grid .achievement-progress i{background:#b18b4d!important}
+.home-next-content{border-top-color:#e5e0d6!important}
+.home-next-art{background:linear-gradient(145deg,#444b4e,#242a2e)!important}
+.home-modality-strip button{background:#fffefa!important;border:1px solid #e5e0d6!important;color:#292e31!important}
+.home-modality-strip span{color:#292e31!important}.home-modality-strip small{color:#77766f!important}.home-modality-strip b{color:#9b7841!important}
+.home-chart-legend .legend-force,.home-chart-legend .legend-run{display:inline-block;width:9px;height:9px;border-radius:50%}
+.home-page .panel-title,.home-page .eyebrow,.home-page .muted,.home-page .small{color:#73766f!important}
+.home-page .home-section-head .home-section-icon{color:#9b7841!important}
+@media(max-width:720px){.home-performance-card,.home-chart-panel,.home-achievements-section,.home-next-panel{background:#fffefa!important}.home-chart-panel .home-section-head{color:#292e31!important}}
