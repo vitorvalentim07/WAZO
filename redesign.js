@@ -29,12 +29,14 @@ views.inicio=function(){
 };
 views.treino=function(){
  const ws=state.workouts||[];
- return '<section class="w95-page-intro"><div class="eyebrow">SEU PLANO DE TREINAMENTO</div><h2>Treinos</h2><p>Quatro sessões por semana, com força, técnica e recuperação.</p><div class="w95-tabs"><span class="active">Semana</span><span>Exercícios</span><span>Histórico</span></div></section>'+
+ return '<section class="w95-page-intro"><div class="eyebrow">SEU PLANO DE TREINAMENTO</div><h2>Treinos</h2><p>Quatro sessões por semana, com força, técnica e recuperação.</p><div class="w95-tabs"><button class="active" data-page="treino">Semana</button><button data-page="biblioteca">Exercícios</button><button data-page="performance">Histórico</button></div></section>'+
  '<section class="w95-workout-list">'+ws.map(function(w,i){
   const img=workoutArt(w),items=(w.items||[]).slice(0,4);
   return '<article class="w95-workout-card"><img src="./assets/'+img+'" alt="Ilustração muscular do treino '+esc(w.id)+'"><div class="w95-workout-copy"><small>TREINO '+esc(w.id)+'</small><b>'+esc(w.name.replace(/^Treino [A-D] · /,''))+'</b><span>'+esc(w.focus||'Treinamento de força')+'</span><em>'+items.length+' exercícios em destaque</em><div class="w95-exercise-pills">'+items.map(function(it){return '<button type="button" data-wazo-exercise="'+esc(it[0])+'">'+esc(it[0])+'</button>';}).join('')+'</div><button data-action="start-workout" data-id="'+esc(w.id)+'">ABRIR TREINO <b>›</b></button></div></article>';
  }).join('')+'</section><section class="w95-panel"><b>Seu ritmo, sua evolução.</b><p>Registre as séries e cargas durante cada sessão. O WAZO acompanha seu histórico e sugere progressões graduais.</p></section>';
 };
+let wazoCurrentExercise=null;
+views.exercise=function(){const x=wazoCurrentExercise||{name:'Exercício',focus:'Movimento de musculação',equipment:'Academia'};return '<section class="w95-exercise-page"><button class="w95-back" data-action="wazo-exercise-back">‹ &nbsp; Treinos</button><div class="eyebrow">GUIA DO EXERCÍCIO</div><h2>'+esc(x.name)+'</h2><div class="w95-exercise-photo"><img src="./assets/'+exerciseArtFor(x.focus)+'" alt="Ilustração muscular de '+esc(x.name)+'"></div><div class="w95-exercise-facts"><span>GRUPO MUSCULAR<b>'+esc(x.focus)+'</b></span><span>EQUIPAMENTO<b>'+esc(x.equipment||'Conforme a ficha')+'</b></span></div><h3>Como fazer</h3><ol><li>Ajuste o equipamento e estabilize a postura antes de iniciar.</li><li>Execute o movimento de forma controlada, sem impulso e com amplitude confortável.</li><li>Solte o ar durante o esforço e inspire no retorno.</li></ol><div class="notice">Use uma carga que permita manter a técnica. Interrompa se houver dor ou tontura.</div><a class="w95-gold-button w95-video-button" href="'+exerciseVideoLink(x.name).match(/href="([^"]+)/)[1]+'" target="_blank" rel="noopener">▶ &nbsp; VER EXECUÇÃO</a></section>';};
 views.nutricao=function(){
  const entries=(state.nutrition||[]).filter(x=>x.date===today()),water=entries.reduce((n,x)=>n+(Number(x.water)||0),0),protein=Number(state.project12&&state.project12.protein)||130,goal=3000,percent=Math.min(100,Math.round(water/goal*100));
  const meals=[['☕','Café da manhã','Café da manhã'],['🥗','Almoço','Almoço'],['🍽️','Jantar','Jantar'],['🍎','Lanche','Lanche']];
@@ -68,11 +70,12 @@ action=function(a,id){
   state.nutrition.push({date:today(),meal:'Hidratação',description:'Registro de água',water:250});save();render();toast('250 ml de água registrados.');return;
  }
  if(a==='wazo-recovery'){nav('nutricao');setTimeout(function(){const f=document.getElementById('recoveryForm');if(f)f.scrollIntoView({behavior:'smooth'});},50);return;}
+ if(a==='wazo-exercise-back'){nav('treino');return;}
  if(a==='wazo-exercise-detail'){
-  const w=(state.workouts||[]).find(x=>x.id===id),name=id||'Exercício';let ex=null;
+  const name=id||'Exercício';let ex=null;
   (state.workouts||[]).forEach(x=>(x.items||[]).forEach(y=>{if(y[0]===name)ex=y;}));
-  const focus=ex?ex[1]:(w?w.focus:'Movimento de musculação');
-  modal(name,'<div class="w95-exercise-modal"><img src="./assets/'+exerciseArtFor(focus)+'" alt="Ilustração do grupo muscular">'+exerciseVisual(name)+'<p><b>Grupo muscular:</b> '+esc(focus)+'</p><p><b>Prescrição:</b> '+esc(ex?ex[1]:'Conforme sua ficha')+'</p><p>Execute com movimento controlado, amplitude confortável e carga que permita manter a técnica. Solte o ar durante o esforço e inspire no retorno.</p><p>Evite impulso, compensações e qualquer movimento que provoque dor. Ajuste o equipamento antes de começar.</p>'+exerciseVideoLink(name)+'<p class="w95-muted">Ilustração orientativa. A imagem não substitui demonstração presencial nem avaliação da execução.</p></div>');return;
+  wazoCurrentExercise={name:name,focus:ex?ex[1]:'Movimento de musculação',equipment:'Conforme a ficha'};
+  page='exercise';document.getElementById('pageTitle').textContent='Exercício';render();return;
  }
  if(a==='exercise-info'){
   const x=exercises[Number(id)];if(x){modal(x[0],'<div class="w95-exercise-modal"><img src="./assets/'+exerciseArtFor(x[1])+'" alt="Ilustração do grupo muscular">'+exerciseVisual(x[0])+'<p><b>Grupo muscular:</b> '+esc(x[1])+'</p><p><b>Equipamento:</b> '+esc(x[2])+'</p><p>Faça cada repetição com controle, mantendo postura estável e amplitude confortável. Interrompa se sentir dor.</p>'+exerciseVideoLink(x[0])+'</div>');return;}
