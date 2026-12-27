@@ -1500,10 +1500,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 
-/* WAZO v105 — atlas 2x2 com recortes consistentes por ficha */
-.w95-workout-card>.w95-workout-photo{width:112px;height:145px;min-width:112px;border-radius:11px;background-image:url('./assets/wazo-training-cards.webp');background-repeat:no-repeat;background-size:200% 200%;background-color:#202326;box-shadow:inset 0 0 0 1px #ffffff18;position:relative;overflow:hidden}
+/* WAZO v106 — recortes quadrados e isolados: A supino, B leg press, C remada, D agachamento */
+.w95-workout-card>.w95-workout-photo{display:block;flex:0 0 112px;width:112px;height:112px;min-width:112px;min-height:112px;aspect-ratio:1/1;border-radius:12px;background-image:url('./assets/wazo-training-cards.webp');background-repeat:no-repeat;background-size:200% 200%;background-color:#202326;box-shadow:inset 0 0 0 1px #ffffff20;position:relative;overflow:hidden}
 .w95-workout-photo-a{background-position:0 0}
 .w95-workout-photo-b{background-position:0 100%}
 .w95-workout-photo-c{background-position:100% 0}
 .w95-workout-photo-d{background-position:100% 100%}
-@media(max-width:720px){.w95-workout-card>.w95-workout-photo{width:112px;height:145px;min-width:112px}}
+@media(max-width:720px){.w95-workout-card>.w95-workout-photo{flex-basis:104px;width:104px;height:104px;min-width:104px;min-height:104px}}
