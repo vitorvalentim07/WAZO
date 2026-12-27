@@ -122,6 +122,31 @@ document.addEventListener('click',function(e){
  const tile=e.target.closest('[data-wazo-exercise]');
  if(tile){action('wazo-exercise-detail',tile.dataset.wazoExercise);}
 },false);
+
+/* WAZO 107 — submissão robusta dos formulários de nutrição e recuperação.
+   Usa captura no documento para continuar funcionando após a troca dinâmica das telas. */
+document.addEventListener('submit',function(e){
+ const form=e.target;
+ if(!form||!['nutritionForm','recoveryForm'].includes(form.id))return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ const data=new FormData(form);
+ if(form.id==='nutritionForm'){
+  const meal=String(data.get('meal')||'').trim();
+  const description=String(data.get('description')||'').trim();
+  if(!meal||!description){toast('Escolha a refeição e descreva o que você comeu.');return;}
+  state.nutrition=Array.isArray(state.nutrition)?state.nutrition:[];
+  state.nutrition.push({date:today(),meal:meal,description:description,water:''});
+  save();render();toast('Refeição registrada.');return;
+ }
+ const sleepRaw=String(data.get('sleep')??'').trim();
+ const sleep=Number(sleepRaw),fatigue=Number(data.get('fatigue'));
+ if(!sleepRaw||!Number.isFinite(sleep)||sleep<0||sleep>24){toast('Informe as horas de sono entre 0 e 24.');return;}
+ if(!Number.isFinite(fatigue)||fatigue<1||fatigue>10){toast('Informe a fadiga entre 1 e 10.');return;}
+ state.recovery=Array.isArray(state.recovery)?state.recovery:[];
+ state.recovery.push({date:today(),sleep:sleep,quality:String(data.get('quality')||'Regular'),fatigue:fatigue,pain:String(data.get('pain')||'Não'),notes:String(data.get('notes')||'').trim()});
+ save();render();toast('Sono e recuperação registrados.');
+},true);
 const style=document.createElement('style');
 style.textContent='';
 document.head.appendChild(style);
