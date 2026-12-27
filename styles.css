@@ -933,3 +933,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .session-exercise-heading{margin-bottom:10px;flex-wrap:wrap}
 .session-exercise-heading .checkline{line-height:1.5}
 @media(max-width:520px){.exercise-video-link{min-height:40px;padding:8px;font-size:9px}.session-exercise-heading{align-items:flex-start}.session-exercise-heading .exercise-video-link{margin-left:28px}}
+
+.exercise-visual{width:76px;height:62px;object-fit:cover;flex:0 0 76px;border-radius:9px;border:1px solid #71808a;background:#39444d}
+.exercise-workout-row{display:flex;align-items:center;gap:11px}
+.exercise-workout-row .row-main{flex:1;min-width:0}
+.session-exercise-heading{display:flex;align-items:center;gap:10px}
+.session-exercise-heading .exercise-visual{width:68px;height:56px;flex-basis:68px}
+.session-exercise-heading .checkline{flex:1;min-width:0}
+.exercise-library-visual{margin:10px 0}
+@media(max-width:520px){.exercise-visual{width:66px;height:56px;flex-basis:66px}.session-exercise-heading .exercise-visual{width:60px;height:52px;flex-basis:60px}}
