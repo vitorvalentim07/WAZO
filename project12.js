@@ -65,24 +65,14 @@ function mealIdeas(){
 const oldHome=views.inicio,oldNutrition=views.nutricao,oldTraining=views.treino;
 views.treino=function(){return dailyCoach()+oldTraining()};
 views.inicio=function(){return plan()+oldHome()};
-views.nutricao=function(){return nutrition()+mealIdeas()+oldNutrition()};
+views.nutricao=function(){return oldNutrition()};
 document.addEventListener('submit',e=>{
- const id=e.target.id;if(!['project12Config','project12Goals','project12Meal'].includes(id))return;
+ const id=e.target.id;if(id!=='project12Config')return;
  e.preventDefault();e.stopImmediatePropagation();const f=new FormData(e.target),c=cfg();
  if(id==='project12Config')c.start=f.get('start');
- if(id==='project12Goals'){c.kcal=num(f.get('kcal'));c.protein=num(f.get('protein'))}
- if(id==='project12Meal'){const a=calc();if(!a.names.length)return;state.nutrition.push({date:today(),meal:'Refeição',description:a.names.join(', '),calories:a.total[0],protein:a.total[1],carbs:a.total[2],fat:a.total[3],water:0})}
  save();render();toast('Projeto atualizado.');
 },true);
 document.addEventListener('click',e=>{
- if(e.target.id==='project12Add'){document.getElementById('project12Rows').insertAdjacentHTML('beforeend',foodRow());update()}
- if(e.target.classList.contains('p12remove')){const row=e.target.closest('.p12row');if(document.querySelectorAll('.p12row').length>1)row.remove();update()}
 });
-function update(){const el=document.getElementById('project12Estimate');if(!el)return;const a=calc().total;el.textContent='Estimativa: '+a[0]+' kcal · '+a[1]+' g proteína · '+a[2]+' g carboidratos · '+a[3]+' g gorduras'}
-let photoUrl=null;
-document.addEventListener('input',e=>{if(e.target.closest('#project12Meal'))update()});
-document.addEventListener('change',e=>{
- if(e.target.closest('#project12Meal'))update();
- if(e.target.id==='project12Photo'){if(photoUrl)URL.revokeObjectURL(photoUrl);const file=e.target.files[0],img=document.getElementById('project12Preview');if(file&&img){photoUrl=URL.createObjectURL(file);img.src=photoUrl;img.hidden=false}}
-});
+
 })();
