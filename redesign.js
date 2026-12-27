@@ -37,7 +37,7 @@ views.treino=function(){
 views.nutricao=function(){
  const entries=(state.nutrition||[]).filter(x=>x.date===today()),water=entries.reduce((n,x)=>n+(Number(x.water)||0),0),protein=Number(state.project12&&state.project12.protein)||130,goal=3000,percent=Math.min(100,Math.round(water/goal*100));
  const meals=[['☕','Café da manhã','Café da manhã'],['🥗','Almoço','Almoço'],['🍽️','Jantar','Jantar'],['🍎','Lanche','Lanche']];
- const log=entries.filter(x=>x.description).slice().reverse().map(x=>'<div class="w95-log-row"><span>'+esc(x.meal)+'</span><b>'+esc(x.description)+'</b></div>').join('');
+ const log=entries.filter(x=>x.description&&x.meal!=='Hidratação').slice().reverse().map(x=>'<div class="w95-log-row"><span>'+esc(x.meal)+'</span><b>'+esc(x.description)+'</b></div>').join('');
  return '<section class="w95-page-intro"><div class="eyebrow">NUTRIÇÃO & RECUPERAÇÃO</div><h2>Seu equilíbrio diário</h2><p>Consistência alimentar sem balança e sem complicação.</p><div class="w95-tabs"><span class="active">Hoje</span><span>Semana</span><span>Mês</span></div></section>'+
  '<section class="w95-nutrition-summary"><div class="w95-calorie-ring"><div><b>2.200</b><small>kcal · referência diária</small></div></div><div class="w95-nutrition-macros"><div><b>♙</b><strong>'+protein+' g</strong><small>Proteína · meta</small></div><div><b>◈</b><strong>Refeições</strong><small>'+entries.filter(x=>x.description).length+' registradas</small></div></div></section>'+
  '<section class="w95-water-card"><span>💧</span><div><b>Água</b><small>'+water.toLocaleString('pt-BR')+' ml / 3.000 ml</small><div class="w95-progress"><i style="width:'+percent+'%"></i></div></div><button data-action="wazo-water-add">+</button></section>'+
@@ -101,7 +101,7 @@ document.addEventListener('change',function(e){
 });
 document.addEventListener('submit',function(e){
  if(e.target.id==='measureForm'){
-  e.preventDefault();const f=new FormData(e.target),o={date:f.get('date'),weight:Number(f.get('weight')),waist:f.get('waist')||'',hip:f.get('hip')||'',chest:f.get('chest')||''};
+  e.preventDefault();e.stopImmediatePropagation();const f=new FormData(e.target),o={date:f.get('date'),weight:Number(f.get('weight')),waist:f.get('waist')||'',hip:f.get('hip')||'',chest:f.get('chest')||''};
   state.measurements.push(o);state.profile.weight=o.weight;save();render();toast('Evolução registrada.');
  }
 },true);
