@@ -878,3 +878,14 @@ body{background:#050607;color:#f4f5f5}
 /* WAZO V2.73 — biblioteca anatômica */
 .exercise-anatomy{width:76px;height:76px;object-fit:contain;background:#101719;border:1px solid #344047;border-radius:10px;padding:5px;flex:0 0 76px}
 @media(max-width:520px){.exercise-anatomy{width:62px;height:62px;flex-basis:62px}}
+
+/* WAZO — grafite claro: superfícies e contraste */
+:root{--bg:#30363d;--panel:#414951;--panel2:#4b555e;--line:#626e78;--muted:#c1cbd2;--silver:#d1d9df;--white:#f7f9fa;--lime:#d9e2e8}
+body{background:#30363d;color:#f7f9fa}
+.sidebar{background:#394149;border-color:#59646d}
+.topbar{background:#394149;border-color:#59646d}
+.panel,.metric,.home-performance-card,.home-achievements-section,.home-next-card,.wazo-kitchen,.wazo-coach-popover,.recipe-row,.shopping-list li{background:#414951!important;border-color:#626e78!important}
+.nav-item{color:#d1d9df}.nav-item:hover,.nav-item.active{background:#505b65;color:#fff}
+input,select,textarea,.field input,.field select,.field textarea{background:#353d45!important;color:#f7f9fa!important;border-color:#687580!important}
+.muted,.small,.side-label,.eyebrow{color:#c1cbd2}
+.btn.primary{background:#d9e2e8;color:#263039}
