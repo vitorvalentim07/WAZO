@@ -1,16 +1,21 @@
 const KEY='wazo_v2_data';
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const seed=()=>({profile:{name:'Atleta WAZO',height:169,weight:78,goal:'Reduzir gordura e ganhar massa muscular; desenvolver um físico atlético e musculoso',level:'Retorno progressivo',trainingDays:3,trainingTime:'06:30–07:30',trainingPeriod:'Manhã',age:null,trainingDuration:60,equipment:'',limitations:'',preferences:''},personalPlanVersion:1,planNotes:'Bloco inicial de readaptação: 3 sessões não consecutivas por semana. Nas semanas 1–2, faça 2 séries por exercício, com esforço confortável (RPE 5–6/10), deixando 3–4 repetições possíveis. A partir da semana 3, se a técnica e a recuperação estiverem boas, passe para 3 séries nos exercícios principais. Não treine até a falha.',workouts:[
-{id:'A',name:'Treino A · Corpo inteiro',focus:'Base de força · readaptação',items:[['Leg press','2 × 10–12 · descanso 90s'],['Supino máquina','2 × 10–12 · descanso 90s'],['Remada baixa','2 × 10–12 · descanso 75s'],['Elevação pélvica','2 × 12 · descanso 60s'],['Dead bug','2 × 8 por lado · descanso 45s']]},
-{id:'B',name:'Treino B · Corpo inteiro',focus:'Estabilidade e força controlada',items:[['Agachamento goblet até banco','2 × 10 · descanso 90s'],['Puxada frontal','2 × 10–12 · descanso 75s'],['Supino inclinado máquina ou halteres','2 × 10 · descanso 90s'],['Mesa flexora','2 × 12 · descanso 60s'],['Bird dog','2 × 8 por lado · descanso 45s']]},
-{id:'C',name:'Treino C · Corpo inteiro',focus:'Hipertrofia inicial e condicionamento leve',items:[['Step-up baixo com apoio','2 × 8 por perna · descanso 75s'],['Chest press máquina','2 × 10–12 · descanso 90s'],['Remada com apoio no peito','2 × 10–12 · descanso 75s'],['Levantamento terra romeno com halteres leves','2 × 10 · descanso 90s'],['Caminhada ou bicicleta leve','8–10 min · ritmo confortável']] }
+const seed=()=>({profile:{name:'Atleta WAZO',height:169,weight:78,goal:'Reduzir gordura corporal e ganhar massa muscular, buscando um físico atlético e musculoso',level:'Retorno progressivo',trainingDays:4,trainingTime:'A definir',trainingPeriod:'A definir',age:null,trainingDuration:60,equipment:'Academia Panobianco · musculação e máquinas',limitations:'',preferences:''},personalPlanVersion:2,planNotes:'Ciclo inicial de 4 semanas a partir de 04/01/2027 na Panobianco. Frequência mínima: 4 sessões por semana, com divisão superior/inferior. Semanas 1–2: 2 séries por exercício, RPE 5–6/10, deixando 3–4 repetições em reserva. Semanas 3–4: mantenha 2 séries e passe a 3 apenas nos exercícios bem tolerados, com técnica consistente e recuperação boa (RPE até 7). Sugestão: segunda Treino A, terça Treino B, quinta Treino C e sábado Treino D. Quarta, sexta e domingo para recuperação/atividade leve. Não treine até a falha.',workouts:[
+{id:'A',name:'Treino A · Superior 1',focus:'Peito, costas, ombros e braços · adaptação',items:[['Chest press máquina','2 × 10–12 · descanso 90s'],['Remada baixa máquina','2 × 10–12 · descanso 90s'],['Puxada frontal','2 × 10–12 · descanso 90s'],['Elevação lateral máquina ou halteres leves','2 × 12–15 · descanso 60s'],['Tríceps na polia com corda','2 × 10–12 · descanso 60s'],['Rosca bíceps com halteres','2 × 10–12 · descanso 60s']]},
+{id:'B',name:'Treino B · Inferior 1',focus:'Quadríceps, glúteos e core · adaptação',items:[['Leg press','2 × 10–12 · descanso 90s'],['Mesa flexora','2 × 10–12 · descanso 75s'],['Cadeira extensora','2 × 10–12 · descanso 75s'],['Elevação pélvica máquina','2 × 10–12 · descanso 90s'],['Panturrilha máquina','2 × 12–15 · descanso 60s'],['Dead bug','2 × 8 por lado · descanso 45s']]},
+{id:'C',name:'Treino C · Superior 2',focus:'Costas, peito, ombros e braços · adaptação',items:[['Supino inclinado máquina','2 × 10–12 · descanso 90s'],['Remada com apoio no peito','2 × 10–12 · descanso 90s'],['Puxada pegada neutra','2 × 10–12 · descanso 90s'],['Desenvolvimento máquina leve','2 × 10 · descanso 75s'],['Rosca bíceps na polia','2 × 10–12 · descanso 60s'],['Tríceps na polia','2 × 10–12 · descanso 60s']]},
+{id:'D',name:'Treino D · Inferior 2',focus:'Posterior, glúteos, pernas e core · adaptação',items:[['Agachamento goblet até banco ou hack machine leve','2 × 10 · descanso 90s'],['Levantamento terra romeno com halteres leves','2 × 10 · descanso 90s'],['Mesa flexora','2 × 10–12 · descanso 75s'],['Cadeira abdutora','2 × 12–15 · descanso 60s'],['Panturrilha máquina','2 × 12–15 · descanso 60s'],['Prancha elevada','2 × 20–30s · descanso 45s']}
 ],sessions:[],measurements:[],nutrition:[],recovery:[],pending:null,history:[],aiMessages:[],timerSeconds:0});
 let state=load(),page='inicio',timer=null,seconds=0,activeWorkout=null;
-if(state.personalPlanVersion!==1){
+if(state.personalPlanVersion!==2){
   const originalNames=['Treino A · Corpo inteiro','Treino B · Corpo inteiro','Treino C · Corpo inteiro'];
   const isOriginal=Array.isArray(state.workouts)&&state.workouts.length===3&&state.workouts.every((w,i)=>w.name===originalNames[i]);
   if(isOriginal||!Array.isArray(state.workouts)||!state.workouts.length) state.workouts=seed().workouts;
-  state.personalPlanVersion=1;
+  state.profile=state.profile||seed().profile;
+  state.profile.trainingDays=4;
+  state.profile.equipment=state.profile.equipment||'Academia Panobianco · musculação e máquinas';
+  state.profile.goal=state.profile.goal||seed().profile.goal;
+  state.personalPlanVersion=2;
   state.planNotes=seed().planNotes;
   save();
 }
