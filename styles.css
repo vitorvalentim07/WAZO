@@ -1518,3 +1518,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .w95-cancel-edit{background:#f2f0eb;color:#62645e}
 .w95-meal-form select,.w95-meal-form textarea,.w95-meal-form input{min-height:43px;touch-action:manipulation}
 .w95-meal-form select{appearance:auto;-webkit-appearance:menulist;position:relative;z-index:1;pointer-events:auto}
+
+/* WAZO 112 — controles de escolha por toque, compatíveis com iOS */
+.w95-choice-field{border:0;padding:0;margin:0;min-width:0}
+.w95-choice-field legend{font-size:10px;color:#77766f;font-weight:750;margin-bottom:7px}
+.w95-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.w95-choice-grid button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 8px;border:1px solid #e3dfd7;border-radius:11px;background:#fffefa;color:#555b59;font:700 11px inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.w95-choice-grid button.active{background:#b18b4d;border-color:#b18b4d;color:#fff;box-shadow:0 2px 7px #98713b30}
+.w95-choice-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.w95-meal-tiles button{touch-action:manipulation}
