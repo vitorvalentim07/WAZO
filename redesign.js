@@ -31,8 +31,9 @@ views.treino=function(){
  const ws=state.workouts||[];
  return '<section class="w95-page-intro"><div class="eyebrow">SEU PLANO DE TREINAMENTO</div><h2>Treinos</h2><p>Quatro sessões por semana, com força, técnica e recuperação.</p><div class="w95-tabs"><button class="active" data-page="treino">Semana</button><button data-page="biblioteca">Exercícios</button><button data-page="performance">Histórico</button></div></section>'+
  '<section class="w95-workout-list">'+ws.map(function(w,i){
-  const img=workoutArt(w),items=(w.items||[]).slice(0,4);
-  return '<article class="w95-workout-card"><img src="./assets/'+img+'" alt="Ilustração muscular do treino '+esc(w.id)+'"><div class="w95-workout-copy"><small>TREINO '+esc(w.id)+'</small><b>'+esc(w.name.replace(/^Treino [A-D] · /,''))+'</b><span>'+esc(w.focus||'Treinamento de força')+'</span><em>'+items.length+' exercícios em destaque</em><div class="w95-exercise-pills">'+items.map(function(it){return '<button type="button" data-wazo-exercise="'+esc(it[0])+'">'+esc(it[0])+'</button>';}).join('')+'</div><button data-action="start-workout" data-id="'+esc(w.id)+'">ABRIR TREINO <b>›</b></button></div></article>';
+  const items=(w.items||[]).slice(0,4),photoClass='w95-workout-photo-'+String(w.id||'a').toLowerCase();
+  const photoLabel='Fotografia dramática de atleta negro em treino de '+(w.focus||'força');
+  return '<article class="w95-workout-card"><div class="w95-workout-photo '+photoClass+'" role="img" aria-label="'+esc(photoLabel)+'"></div><div class="w95-workout-copy"><small>TREINO '+esc(w.id)+'</small><b>'+esc(w.name.replace(/^Treino [A-D] · /,''))+'</b><span>'+esc(w.focus||'Treinamento de força')+'</span><em>'+items.length+' exercícios em destaque</em><div class="w95-exercise-pills">'+items.map(function(it){return '<button type="button" data-wazo-exercise="'+esc(it[0])+'">'+esc(it[0])+'</button>';}).join('')+'</div><button data-action="start-workout" data-id="'+esc(w.id)+'">ABRIR TREINO <b>›</b></button></div></article>';
  }).join('')+'</section><section class="w95-panel"><b>Seu ritmo, sua evolução.</b><p>Registre as séries e cargas durante cada sessão. O WAZO acompanha seu histórico e sugere progressões graduais.</p></section>';
 };
 let wazoCurrentExercise=null;
