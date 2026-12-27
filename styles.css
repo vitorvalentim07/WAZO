@@ -942,3 +942,131 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .session-exercise-heading .checkline{flex:1;min-width:0}
 .exercise-library-visual{margin:10px 0}
 @media(max-width:520px){.exercise-visual{width:66px;height:56px;flex-basis:66px}.session-exercise-heading .exercise-visual{width:60px;height:52px;flex-basis:60px}}
+
+
+/* WAZO v91 — identidade clara: grafite suave + dourado */
+:root{
+ color-scheme:light;
+ --bg:#eef0f2;--panel:#ffffff;--panel2:#f6f7f8;--line:#d9dde1;
+ --muted:#707982;--silver:#9b793b;--white:#252b31;--lime:#b28a43;
+ --gold:#b28a43;--gold-soft:#f4ecdc;--radius:16px;
+}
+html,body{background:var(--bg)!important;color:#252b31!important}
+body{font-family:'DM Sans',sans-serif}
+.sidebar{background:#f8f9fa!important;border-color:#dfe3e6!important;box-shadow:4px 0 22px #27313b0a}
+.topbar{background:#f8f9fa!important;border-color:#dfe3e6!important}
+.brand-word b,.brand b{color:#252b31!important;text-shadow:none!important}
+.brand-word small,.brand small{color:#818991!important}
+.side-label,.eyebrow{color:#8b7448!important}
+.nav-item{color:#59636c!important}
+.nav-item i{color:#8b9298!important}
+.nav-item:hover,.nav-item.active{background:#f1eadc!important;color:#292d32!important}
+.nav-item.active:before{background:var(--gold)!important}
+.nav-item.active i{color:var(--gold)!important}
+.local-status{background:#fff;border-color:#e1e4e7!important}
+.status-dot{background:#b28a43!important;box-shadow:0 0 0 3px #b28a431c!important}
+.profile-mini{border-color:#e1e4e7!important}
+.avatar{background:#f1eadc!important;color:#8a682e!important;border-color:#e3d5b9!important}
+.main{background:var(--bg)!important}
+.content{max-width:1380px}
+.panel,.metric,.home-performance-card,.home-achievements-section,.home-next-card,.wazo-kitchen,.recipe-row,.shopping-list li{
+ background:#fff!important;border:1px solid #e0e4e7!important;color:#293038!important;
+ box-shadow:0 5px 18px #26313b08!important;
+}
+.panel{border-radius:16px!important;padding:19px}
+.panel-head{margin-bottom:13px}
+.panel-title{color:#30363c!important;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:800;letter-spacing:.2px}
+.metric-label,.overview-metric>small{color:#78818a!important}
+.metric-value,.overview-metric>strong{color:#262d33!important}
+.metric-foot,.overview-metric>span:last-child{color:#7e8790!important}
+.muted,.small,.side-label,.eyebrow{color:#737d86!important}
+.hero,.overview-hero,.run-hero{
+ background:linear-gradient(115deg,#fff 0%,#f5f2eb 100%)!important;
+ border:1px solid #e2d7c2!important;box-shadow:0 8px 26px #28323a0b!important;
+ color:#252b31!important;
+}
+.hero h2,.overview-hero h2,.run-hero h2{color:#252b31!important}
+.hero h2 span,.overview-hero h2 span,.run-hero h2 span{color:#a17b39!important}
+.hero p,.overview-hero p,.run-hero p{color:#68727a!important}
+.hero:after,.overview-hero:after{color:#b28a430d!important}
+.overview-week-ring{background:conic-gradient(#b28a43 var(--progress),#e7e9eb var(--progress))!important}
+.overview-week-ring:before{background:#fff!important;border-color:#e5e0d5!important}
+.overview-week-ring strong{color:#30363c!important}
+.overview-week-ring span{color:#7b838a!important}
+.overview-metric{background:#fff!important;border:1px solid #e0e4e7!important;border-radius:15px;padding:17px;box-shadow:0 5px 18px #26313b08}
+.overview-icon{color:#b28a43!important}
+.overview-focus,.overview-quick-links .quick-link{background:#fff!important;border:1px solid #e0e4e7!important;color:#30363c!important}
+.focus-title,.focus-detail b,.last-session-stats b,.overview-empty b{color:#30363c!important}
+.focus-detail,.last-session-stats{border-color:#e6e8ea!important;color:#77818a!important}
+.dash-workout{border-color:#eceef0!important}
+.dash-workout-mark{background:#f4efe5!important;border-color:#e4d8c1!important;color:#9a7434!important}
+.quick-link>span{color:#a7803c!important}
+.quick-link small{color:#7c858d!important}
+.btn{background:#f5f1e8!important;border:1px solid #dfd2b8!important;color:#7b5c28!important;border-radius:10px!important}
+.btn.primary,.hero .btn.primary{background:#b28a43!important;border:1px solid #a77e36!important;color:#fff!important;box-shadow:0 4px 12px #b28a4326!important}
+.btn.ghost{background:#fff!important;color:#59636b!important;border-color:#d9dfe3!important}
+.btn:hover{filter:brightness(.98)}
+.tag{background:#f7f8f9!important;border-color:#e0e4e7!important;color:#68727a!important}
+.tag.lime-tag{background:#f5efe3!important;border-color:#e5d7bb!important;color:#916d32!important}
+.progress{background:#e8ebed!important}.progress span{background:#b28a43!important}
+.workout-row,.exercise-row,.history-row{border-color:#e8ebed!important}
+.exercise-thumb{background:#f4efe5!important;color:#a17b3c!important}
+.field label{color:#626d76!important}
+.field input,.field select,.field textarea,input,select,textarea{
+ background:#fff!important;color:#293038!important;border:1px solid #d7dde1!important;
+ border-radius:10px!important;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#b28a43!important;box-shadow:0 0 0 3px #b28a431c!important;outline:0!important}
+.tabs .tab{background:#fff!important;border-color:#dfe3e6!important;color:#66717a!important}
+.tabs .tab.active{background:#f4ecdc!important;border-color:#d8c49e!important;color:#8b672e!important}
+.table th{color:#7c858c!important;border-color:#e3e7e9!important}
+.table td{color:#46515a!important;border-color:#edf0f1!important}
+.station,.set-exercise,.recipe-card{background:#fff!important;border-color:#e0e4e7!important;color:#30363c!important}
+.set-grid span,.set-grid label{color:#7d6a48!important}
+.set-grid input{background:#f8f9fa!important;color:#30363c!important;border-color:#dce1e4!important}
+.saved-set b{color:#30363c!important}.saved-set small{color:#737e86!important}
+.notice{background:#f7f1e5!important;border-left-color:#b28a43!important;color:#6d5936!important}
+.empty{color:#7d878f!important}
+.modal-backdrop{background:#1c232b77!important}
+.modal{background:#fff!important;border-color:#e0e4e7!important;color:#293038!important;box-shadow:0 18px 60px #1c263333!important}
+.modal h2{color:#293038!important}
+.checkline{color:#59646d!important}
+.checkline input{accent-color:#b28a43!important}
+.toast{background:#b28a43!important;color:#fff!important}
+.bottom-nav{background:#fbfcfc!important;border-color:#dfe3e6!important;box-shadow:0 -5px 20px #27313b0b!important}
+.bottom-nav button{color:#77818a!important}
+.bottom-nav button.active{color:#9a7435!important}
+.exercise-anatomy,.exercise-visual{background:#f5f2eb!important;border-color:#e2d7c2!important}
+.exercise-video-link{background:#f5f1e8!important;border-color:#dfd2b8!important;color:#795c2d!important}
+.recipe-card h3,.recipe-row h3{color:#30363c!important}
+.recipe-card summary,.recipe-row-tag{color:#987234!important}
+.recipe-row-main>p,.recipe-prep{color:#68727a!important}
+.recipe-visual{background:#f4f0e8!important;border-color:#e5dac5!important}
+.recipe-visual:after{border-color:#b28a4322!important}
+.wazo-coach-widget{filter:drop-shadow(0 6px 16px #25303b18)}
+.wazo-coach-launcher{background:#fff!important;color:#30363c!important;border-color:#e1d5bf!important;box-shadow:0 10px 28px #25303b1a!important}
+.wazo-coach-launcher-avatar,.wazo-coach-mini-avatar{background:radial-gradient(circle at 50% 25%,#f1e8d7,#d9d0c0 72%)!important;border-color:#d8c49e!important}
+.wazo-coach-popover,.wazo-ai-chat{background:#fff!important;border-color:#e0e4e7!important;color:#30363c!important}
+.wazo-coach-widget-head{border-color:#e7eaec!important}
+.wazo-coach-widget-head b{color:#30363c!important}
+.wazo-coach-widget-head small,.wazo-coach-disclaimer{color:#78828a!important}
+.wazo-coach-close{color:#59636c!important}
+.wazo-coach-popover .wazo-coach-messages,.wazo-coach-messages{background:#f6f7f8!important;border-color:#e1e5e8!important}
+.wazo-coach-message{background:#f0f2f3!important;border-color:#e1e5e8!important;color:#30363c!important}
+.wazo-coach-message.user{background:#f5efe3!important;border-color:#e7d9bc!important}
+.wazo-coach-message b{color:#967039!important}
+.wazo-coach-message p{color:#384149!important}
+.wazo-coach-consent{color:#69747d!important}
+.wazo-coach-launcher-label small{color:#77818a!important}
+.shopping-list li{background:#fff!important;border-color:#e1e5e8!important}
+.shopping-list li label{color:#384149!important}
+.shopping-list li input{accent-color:#b28a43!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #b28a43!important;outline-offset:2px}
+@media(max-width:720px){
+ .topbar{background:#fbfcfc!important}
+ .content{padding-top:15px}
+ .panel{padding:15px!important}
+ .overview-metrics{gap:9px}
+ .overview-metric{padding:13px!important}
+ .bottom-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
+}
